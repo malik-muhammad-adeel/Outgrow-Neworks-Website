@@ -6,7 +6,7 @@ export default function Home() {
 
   return (
     <main id="main-content" className="min-h-dvh">
-      <header className="mx-auto max-w-[1240px] px-6 py-16 lg:px-10 lg:py-24">
+      <div className="mx-auto max-w-[1240px] px-6 pb-16 pt-40 lg:px-10 lg:pb-24 lg:pt-48">
         <p className="text-eyebrow font-medium uppercase text-sage-300">{foundations.eyebrow}</p>
         <h1 className="mt-4 font-serif text-h2 text-cream-100">{foundations.title}</h1>
         <p className="mt-4 max-w-[62ch] text-body text-cream-100/70">{foundations.intro}</p>
@@ -14,7 +14,7 @@ export default function Home() {
           {foundations.signature.before}
           <em className="text-sage-300">{foundations.signature.accent}</em>
         </p>
-      </header>
+      </div>
 
       <section aria-labelledby="palette-title" className="border-t border-cream-100/[0.12] py-16 lg:py-24">
         <div className="mx-auto max-w-[1240px] px-6 lg:px-10">
@@ -104,11 +104,11 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="border-t border-cream-100/[0.12]">
+      <div className="border-t border-cream-100/[0.12]">
         <div className="mx-auto max-w-[1240px] px-6 py-10 text-sm text-cream-100/70 lg:px-10">
           <p>{foundations.footer}</p>
         </div>
-      </footer>
+      </div>
     </main>
   );
 }

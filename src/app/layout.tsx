@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Instrument_Serif } from "next/font/google";
 import { MotionProvider } from "@/components/layout/motion-provider";
+import { SiteLayout } from "@/components/layout/site-layout";
 import { siteCopy } from "@/content/site";
 import "@/styles/globals.css";
 
@@ -39,9 +40,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-sage-300 focus:px-4 focus:py-2 focus:text-ink-950"
         >
-          {siteCopy.foundations.skipLink}
+          {siteCopy.global.skipLink}
         </a>
-        <MotionProvider>{children}</MotionProvider>
+        <MotionProvider>
+          <SiteLayout>{children}</SiteLayout>
+        </MotionProvider>
       </body>
     </html>
   );

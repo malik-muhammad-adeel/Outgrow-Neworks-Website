@@ -12,9 +12,26 @@ export type TypeSpecimen = {
   className: string;
 };
 
+export type NavItem = {
+  label: string;
+  href: string;
+};
+
+export type HeadingCopy = {
+  before: string;
+  accent?: string;
+  after?: string;
+};
+
+export type PlaceholderPageCopy = {
+  h1: HeadingCopy;
+  intro: string;
+};
+
 export type SiteCopy = {
   global: {
     brandName: string;
+    skipLink: string;
     navCta: string;
     footerLine: string;
     footerContact: {
@@ -28,15 +45,30 @@ export type SiteCopy = {
       ogImage: string;
     };
   };
+  header: {
+    primaryLabel: string;
+    menuLabel: string;
+    openMenuLabel: string;
+    closeMenuLabel: string;
+    nav: readonly NavItem[];
+  };
+  footer: {
+    navLabel: string;
+    contactLabel: string;
+    privacyLabel: string;
+  };
+  pages: {
+    services: PlaceholderPageCopy;
+    approach: PlaceholderPageCopy;
+    about: PlaceholderPageCopy;
+    contact: PlaceholderPageCopy;
+    privacy: PlaceholderPageCopy;
+  };
   foundations: {
-    skipLink: string;
     eyebrow: string;
     title: string;
     intro: string;
-    signature: {
-      before: string;
-      accent: string;
-    };
+    signature: HeadingCopy;
     palette: {
       eyebrow: string;
       title: string;
@@ -65,6 +97,7 @@ export type SiteCopy = {
 export const siteCopy = {
   global: {
     brandName: "Outgrow Networks",
+    skipLink: "Skip to content",
     navCta: "Book a strategy call",
     footerLine:
       "Outgrow Networks is a performance growth partner for businesses that treat advertising as an investment.",
@@ -79,8 +112,64 @@ export const siteCopy = {
       ogImage: "[PLACEHOLDER: 1200x630 image]",
     },
   },
+  header: {
+    primaryLabel: "Primary navigation",
+    menuLabel: "Mobile navigation",
+    openMenuLabel: "Open menu",
+    closeMenuLabel: "Close menu",
+    nav: [
+      { label: "Services", href: "/services" },
+      { label: "Approach", href: "/approach" },
+      { label: "About", href: "/about" },
+      { label: "Contact", href: "/contact" },
+    ],
+  },
+  footer: {
+    navLabel: "Footer navigation",
+    contactLabel: "Contact",
+    privacyLabel: "Privacy",
+  },
+  pages: {
+    services: {
+      h1: {
+        before: "Paid media, run with ",
+        accent: "accountability.",
+      },
+      intro:
+        "Every campaign starts from your business objectives, audience, industry, and budget, not from a template.",
+    },
+    approach: {
+      h1: {
+        before: "A process built around ",
+        accent: "your",
+        after: " numbers.",
+      },
+      intro:
+        "A clear process, accountable to your numbers. [PLACEHOLDER: confirm reporting cadence]",
+    },
+    about: {
+      h1: {
+        before: "A growth partner, not another ",
+        accent: "vendor.",
+      },
+      intro: "[PLACEHOLDER: founder/company story]",
+    },
+    contact: {
+      h1: {
+        before: "Let's talk about your ",
+        accent: "growth.",
+      },
+      intro: "Tell us about your business. We reply within [PLACEHOLDER: response time].",
+    },
+    privacy: {
+      h1: {
+        before: "Privacy Policy",
+      },
+      intro:
+        "[PLACEHOLDER: privacy policy text. Use a reviewed template and have a lawyer check it.]",
+    },
+  },
   foundations: {
-    skipLink: "Skip to content",
     eyebrow: "TEMPORARY FOUNDATIONS REVIEW",
     title: "Foundations",
     intro: "Temporary review page for palette, typography, and logo treatments.",
@@ -193,6 +282,6 @@ export const siteCopy = {
       fullLabel: "Mark + wordmark",
       markLabel: "Mark only",
     },
-    footer: "Temporary foundations review page. Replace with the home page in Phase 1.",
+    footer: "Temporary foundations review page.",
   },
 } satisfies SiteCopy;
