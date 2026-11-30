@@ -28,6 +28,64 @@ export type PlaceholderPageCopy = {
   intro: string;
 };
 
+export type CardCopy = {
+  title: string;
+  body: string;
+};
+
+export type NumberedCopy = CardCopy & {
+  number: string;
+};
+
+export type HomeCopy = {
+  hero: {
+    eyebrow: string;
+    heading: HeadingCopy;
+    sub: string;
+    primaryCta: string;
+    secondaryCta: string;
+    stat: {
+      figure: string;
+      label: string;
+      caption: string;
+    };
+  };
+  platforms: {
+    label: string;
+    names: readonly string[];
+  };
+  philosophy: {
+    eyebrow: string;
+    heading: HeadingCopy;
+    body: string;
+    linkLabel: string;
+    linkHref: string;
+  };
+  services: {
+    eyebrow: string;
+    heading: HeadingCopy;
+    cards: readonly CardCopy[];
+    linkLabel: string;
+    linkHref: string;
+  };
+  approach: {
+    eyebrow: string;
+    heading: HeadingCopy;
+    steps: readonly NumberedCopy[];
+  };
+  audience: {
+    eyebrow: string;
+    heading: HeadingCopy;
+    items: readonly CardCopy[];
+  };
+  finalCta: {
+    heading: HeadingCopy;
+    body: string;
+    ctaLabel: string;
+    ctaHref: string;
+  };
+};
+
 export type SiteCopy = {
   global: {
     brandName: string;
@@ -64,6 +122,7 @@ export type SiteCopy = {
     contact: PlaceholderPageCopy;
     privacy: PlaceholderPageCopy;
   };
+  home: HomeCopy;
   foundations: {
     eyebrow: string;
     title: string;
@@ -167,6 +226,137 @@ export const siteCopy = {
       },
       intro:
         "[PLACEHOLDER: privacy policy text. Use a reviewed template and have a lawyer check it.]",
+    },
+  },
+  home: {
+    hero: {
+      eyebrow: "PERFORMANCE GROWTH PARTNER",
+      heading: {
+        before: "Advertising that turns spend into ",
+        accent: "growth.",
+      },
+      sub:
+        "We run paid media for established U.S. businesses that treat advertising as an investment, and expect it to be measured like one.",
+      primaryCta: "Book a strategy call",
+      secondaryCta: "Explore our approach",
+      stat: {
+        figure: "+[PLACEHOLDER: XX]%",
+        label: "[PLACEHOLDER: metric, e.g. qualified leads]",
+        caption: "[PLACEHOLDER: verified client result]",
+      },
+    },
+    platforms: {
+      label: "Platforms we advertise on",
+      names: ["Meta", "Google", "YouTube", "TikTok", "LinkedIn"],
+    },
+    philosophy: {
+      eyebrow: "OUR PHILOSOPHY",
+      heading: {
+        before: "Advertising should serve a clear ",
+        accent: "business purpose.",
+      },
+      body:
+        "We are not here to chase impressions, clicks, or engagement for their own sake. We build advertising that contributes to customer acquisition, qualified leads, sales growth, better return on investment, and sustainable long-term growth.",
+      linkLabel: "Our approach",
+      linkHref: "/approach",
+    },
+    services: {
+      eyebrow: "SERVICES",
+      heading: {
+        before: "Paid media across the platforms that move your buyers.",
+      },
+      cards: [
+        {
+          title: "Meta Ads",
+          body: "Facebook and Instagram campaigns built around buyers, not just audiences.",
+        },
+        {
+          title: "Google Search and Display",
+          body: "Capture high-intent demand and stay visible while prospects decide.",
+        },
+        {
+          title: "YouTube Ads",
+          body: "Video that builds trust before the first conversation.",
+        },
+        {
+          title: "TikTok Ads",
+          body: "Native creative that reaches new audiences.",
+        },
+        {
+          title: "LinkedIn Ads",
+          body: "Reach decision-makers by role, industry, and company.",
+        },
+        {
+          title: "Paid Media Strategy",
+          body: "Planning, monitoring, and optimization tied to business outcomes.",
+        },
+      ],
+      linkLabel: "All services",
+      linkHref: "/services",
+    },
+    approach: {
+      eyebrow: "OUR APPROACH",
+      heading: {
+        before: "A clear process, ",
+        accent: "accountable",
+        after: " to your numbers.",
+      },
+      steps: [
+        {
+          number: "01",
+          title: "Understand",
+          body: "We learn your business, margins, customers, and goals before we spend a dollar.",
+        },
+        {
+          number: "02",
+          title: "Strategize",
+          body: "A channel, audience, and budget plan built around qualified leads and sales.",
+        },
+        {
+          number: "03",
+          title: "Execute",
+          body: "Campaigns launch with tracking in place from day one.",
+        },
+        {
+          number: "04",
+          title: "Optimize",
+          body: "We monitor, test, and move budget toward what performs.",
+        },
+      ],
+    },
+    audience: {
+      eyebrow: "WHO WE WORK WITH",
+      heading: {
+        before: "Built for businesses where one customer is worth a lot.",
+      },
+      items: [
+        {
+          title: "Established",
+          body: "Companies with a track record and real operations behind the ads.",
+        },
+        {
+          title: "High-ticket",
+          body: "Products and services where a single client changes the month.",
+        },
+        {
+          title: "Investment mindset",
+          body: "Leaders who see advertising as growth capital, not an expense.",
+        },
+        {
+          title: "Ready to scale",
+          body: "Teams that want a partner they can hold to the numbers.",
+        },
+      ],
+    },
+    finalCta: {
+      heading: {
+        before: "Ready to treat advertising as an ",
+        accent: "investment?",
+      },
+      body:
+        "Tell us about your business and goals. We will tell you honestly whether paid advertising can deliver.",
+      ctaLabel: "Book a strategy call",
+      ctaHref: "/contact",
     },
   },
   foundations: {
