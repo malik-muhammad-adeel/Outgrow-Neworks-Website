@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/motion/reveal";
 import { AccentHeading } from "@/components/ui/accent-heading";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
@@ -10,7 +11,7 @@ export function ServicesOverview() {
   return (
     <Section variant="cream-alt" labelledBy="services-title">
       <Container>
-        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+        <Reveal className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-[44rem]">
             <p className="text-eyebrow font-medium uppercase text-green-900">{services.eyebrow}</p>
             <AccentHeading
@@ -23,9 +24,9 @@ export function ServicesOverview() {
           <TextLink href={services.linkHref} tone="cream">
             {services.linkLabel}
           </TextLink>
-        </div>
+        </Reveal>
 
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <Reveal className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" delay={0.08}>
           {services.cards.map((card, index) => (
             <li
               key={card.title}
@@ -38,7 +39,7 @@ export function ServicesOverview() {
               <p className="mt-3 text-sm leading-relaxed text-green-950/75">{card.body}</p>
             </li>
           ))}
-        </ul>
+        </Reveal>
       </Container>
     </Section>
   );

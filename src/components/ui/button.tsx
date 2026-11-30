@@ -1,5 +1,11 @@
+"use client";
+
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { m } from "motion/react";
+import type { ComponentProps, ReactNode } from "react";
+import { EASE } from "@/components/motion/config";
+
+const MotionLink = m.create<ComponentProps<typeof Link>, "a">(Link);
 
 type ButtonProps = {
   href?: string;
@@ -12,9 +18,19 @@ type ButtonProps = {
   disabled?: boolean;
 };
 
+const buttonVariants = {
+  rest: { y: 0 },
+  hover: { y: -2 },
+};
+
+const arrowVariants = {
+  rest: { x: 0 },
+  hover: { x: 3 },
+};
+
 function ArrowIcon() {
   return (
-    <svg
+    <m.svg
       className="h-4 w-4 shrink-0"
       viewBox="0 0 20 20"
       fill="none"
@@ -23,9 +39,11 @@ function ArrowIcon() {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
+      variants={arrowVariants}
+      transition={{ duration: 0.2, ease: EASE }}
     >
       <path d="M4 10h12M11 5l5 5-5 5" />
-    </svg>
+    </m.svg>
   );
 }
 
@@ -55,18 +73,27 @@ export function Button({
       <ArrowIcon />
     </>
   );
+  const motionProps = {
+    "data-motion-static": "",
+    className: classes,
+    initial: "rest",
+    animate: "rest",
+    whileHover: disabled ? undefined : "hover",
+    variants: buttonVariants,
+    transition: { duration: 0.2, ease: EASE },
+  } as const;
 
   if (href) {
     return (
-      <Link href={href} className={classes}>
+      <MotionLink href={href} {...motionProps}>
         {content}
-      </Link>
+      </MotionLink>
     );
   }
 
   return (
-    <button type={type} className={classes} onClick={onClick} disabled={disabled}>
+    <m.button type={type} onClick={onClick} disabled={disabled} {...motionProps}>
       {content}
-    </button>
+    </m.button>
   );
 }

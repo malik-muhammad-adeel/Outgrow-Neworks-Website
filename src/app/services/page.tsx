@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Reveal } from "@/components/motion/reveal";
 import { FinalCta } from "@/components/sections/final-cta";
 import { AccentHeading } from "@/components/ui/accent-heading";
 import { Container } from "@/components/ui/container";
@@ -22,8 +23,10 @@ export default function ServicesPage() {
     <main id="main-content" className="min-h-dvh">
       <Section className="pt-40 lg:pt-48">
         <Container>
-          <PageHeading copy={copy.h1} />
-          <p className="mt-8 max-w-[62ch] text-body text-cream-100/75">{copy.intro}</p>
+          <Reveal>
+            <PageHeading copy={copy.h1} />
+            <p className="mt-8 max-w-[62ch] text-body text-cream-100/75">{copy.intro}</p>
+          </Reveal>
         </Container>
       </Section>
 
@@ -34,38 +37,40 @@ export default function ServicesPage() {
         return (
           <Section key={offering.title} variant={variant} labelledBy={id}>
             <Container>
-              <AccentHeading
-                id={id}
-                copy={{ before: offering.title }}
-                tone="cream"
-                className="max-w-[32ch]"
-              />
-              <dl className="mt-10 grid gap-8 lg:grid-cols-3">
-                <div>
-                  <dt className="text-eyebrow font-medium uppercase text-green-900">
-                    {copy.labels.whatItIs}
-                  </dt>
-                  <dd className="mt-3 text-sm leading-relaxed text-green-950/80">
-                    {offering.whatItIs}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-eyebrow font-medium uppercase text-green-900">
-                    {copy.labels.bestFor}
-                  </dt>
-                  <dd className="mt-3 text-sm leading-relaxed text-green-950/80">
-                    {offering.bestFor}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-eyebrow font-medium uppercase text-green-900">
-                    {copy.labels.whatWeManage}
-                  </dt>
-                  <dd className="mt-3 text-sm leading-relaxed text-green-950/80">
-                    {offering.whatWeManage}
-                  </dd>
-                </div>
-              </dl>
+              <Reveal>
+                <AccentHeading
+                  id={id}
+                  copy={{ before: offering.title }}
+                  tone="cream"
+                  className="max-w-[32ch]"
+                />
+                <dl className="mt-10 grid gap-8 lg:grid-cols-3">
+                  <div>
+                    <dt className="text-eyebrow font-medium uppercase text-green-900">
+                      {copy.labels.whatItIs}
+                    </dt>
+                    <dd className="mt-3 text-sm leading-relaxed text-green-950/80">
+                      {offering.whatItIs}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-eyebrow font-medium uppercase text-green-900">
+                      {copy.labels.bestFor}
+                    </dt>
+                    <dd className="mt-3 text-sm leading-relaxed text-green-950/80">
+                      {offering.bestFor}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-eyebrow font-medium uppercase text-green-900">
+                      {copy.labels.whatWeManage}
+                    </dt>
+                    <dd className="mt-3 text-sm leading-relaxed text-green-950/80">
+                      {offering.whatWeManage}
+                    </dd>
+                  </div>
+                </dl>
+              </Reveal>
             </Container>
           </Section>
         );

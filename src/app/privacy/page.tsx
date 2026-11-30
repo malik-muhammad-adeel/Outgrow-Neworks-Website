@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Reveal } from "@/components/motion/reveal";
 import { Container } from "@/components/ui/container";
 import { PageHeading } from "@/components/ui/page-heading";
 import { Section } from "@/components/ui/section";
@@ -16,13 +17,17 @@ export default function PrivacyPage() {
     <main id="main-content" className="min-h-dvh">
       <Section className="pt-40 lg:pt-48">
         <Container>
-          <PageHeading copy={copy.h1} />
+          <Reveal>
+            <PageHeading copy={copy.h1} />
+          </Reveal>
         </Container>
       </Section>
 
       <Section variant="cream" id="privacy-policy">
         <Container>
-          <p className="max-w-[72ch] text-body text-green-950/80">{copy.intro}</p>
+          <Reveal>
+            <p className="max-w-[72ch] text-body text-green-950/80">{copy.intro}</p>
+          </Reveal>
         </Container>
       </Section>
     </main>

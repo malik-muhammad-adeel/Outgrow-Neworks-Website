@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/motion/reveal";
 import { AccentHeading } from "@/components/ui/accent-heading";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
@@ -10,7 +11,7 @@ export function Philosophy() {
   return (
     <Section variant="cream" labelledBy="philosophy-title">
       <Container>
-        <div className="grid gap-10 lg:grid-cols-[0.6fr_1.4fr] lg:gap-16">
+        <Reveal className="grid gap-10 lg:grid-cols-[0.6fr_1.4fr] lg:gap-16">
           <div>
             <p className="text-eyebrow font-medium uppercase text-green-900">{philosophy.eyebrow}</p>
             <AccentHeading
@@ -28,7 +29,7 @@ export function Philosophy() {
               </TextLink>
             </div>
           </div>
-        </div>
+        </Reveal>
       </Container>
     </Section>
   );

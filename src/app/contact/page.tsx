@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Reveal } from "@/components/motion/reveal";
 import { ContactForm } from "@/components/forms/contact-form";
 import { Container } from "@/components/ui/container";
 import { PageHeading } from "@/components/ui/page-heading";
@@ -17,8 +18,10 @@ export default function ContactPage() {
     <main id="main-content" className="min-h-dvh">
       <Section className="pt-40 lg:pt-48">
         <Container>
-          <PageHeading copy={copy.h1} />
-          <p className="mt-8 max-w-[62ch] text-body text-cream-100/75">{copy.intro}</p>
+          <Reveal>
+            <PageHeading copy={copy.h1} />
+            <p className="mt-8 max-w-[62ch] text-body text-cream-100/75">{copy.intro}</p>
+          </Reveal>
         </Container>
       </Section>
 
@@ -27,7 +30,9 @@ export default function ContactPage() {
           <h2 id="contact-form-title" className="sr-only">
             {copy.submitLabel}
           </h2>
-          <ContactForm />
+          <Reveal>
+            <ContactForm />
+          </Reveal>
         </Container>
       </Section>
     </main>

@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { m, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
+import { EASE } from "@/components/motion/config";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Logo } from "@/components/ui/logo";
@@ -26,6 +28,7 @@ function MenuIcon({ open }: { open: boolean }) {
 
 export function Header() {
   const pathname = usePathname();
+  const reduceMotion = useReducedMotion();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -91,11 +94,14 @@ export function Header() {
   const isActive = (href: string) => pathname === href;
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 ${
-        scrolled || menuOpen ? "border-b border-cream-100/[0.12] bg-ink-950/80 backdrop-blur" : "border-b border-transparent bg-transparent"
-      }`}
-    >
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-transparent">
+      <m.div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 border-b border-cream-100/[0.12] bg-ink-950/80 backdrop-blur"
+        initial={false}
+        animate={{ opacity: scrolled || menuOpen ? 1 : 0 }}
+        transition={{ duration: reduceMotion ? 0 : 0.2, ease: EASE }}
+      />
       <div className="relative z-50">
         <Container className="flex h-20 items-center justify-between gap-6">
           <Link href="/" aria-label={siteCopy.global.brandName} className="inline-flex items-center">
