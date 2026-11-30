@@ -33,6 +33,23 @@ export async function Footer() {
           <p className="text-eyebrow font-medium uppercase text-sage-300">{siteCopy.footer.contactLabel}</p>
           <p className="mt-4 text-sm text-cream-100/70">{siteCopy.global.footerContact.email}</p>
           <p className="mt-1 text-sm text-cream-100/70">{siteCopy.global.footerContact.phone}</p>
+          <p className="mt-6 text-eyebrow font-medium uppercase text-sage-300">
+            {siteCopy.footer.socialLabel}
+          </p>
+          <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+            {siteCopy.global.footerContact.socials.map((social) => (
+              <li key={social.href}>
+                <a
+                  href={social.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-sm text-cream-100/70 hover:text-cream-100"
+                >
+                  {social.label}
+                </a>
+              </li>
+            ))}
+          </ul>
           <p className="mt-6 text-sm text-cream-100/70">
             {siteCopy.global.copyright(new Date().getFullYear())}
           </p>

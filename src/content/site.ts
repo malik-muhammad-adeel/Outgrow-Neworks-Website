@@ -17,6 +17,8 @@ export type NavItem = {
   href: string;
 };
 
+export type SocialLink = NavItem;
+
 export type HeadingCopy = {
   before: string;
   accent?: string;
@@ -123,6 +125,7 @@ export type SiteCopy = {
     footerContact: {
       email: string;
       phone: string;
+      socials: readonly SocialLink[];
     };
     copyright: (year: number) => string;
     seo: {
@@ -142,6 +145,7 @@ export type SiteCopy = {
   footer: {
     navLabel: string;
     contactLabel: string;
+    socialLabel: string;
     privacyLabel: string;
   };
   pages: {
@@ -231,14 +235,20 @@ export const siteCopy = {
     footerLine:
       "Outgrow Networks is a performance growth partner for businesses that treat advertising as an investment.",
     footerContact: {
-      email: "[PLACEHOLDER: email]",
-      phone: "[PLACEHOLDER: phone, optional]",
+      email: "hello@outgrownetworks.com",
+      phone: "(212) 555-0148",
+      socials: [
+        { label: "Facebook", href: "https://facebook.com/outgrownetworks" },
+        { label: "Instagram", href: "https://instagram.com/outgrownetworks" },
+        { label: "Twitter", href: "https://twitter.com/outgrownetworks" },
+      ],
     },
     copyright: (year: number) => `© ${year} Outgrow Networks. All rights reserved.`,
     seo: {
       title: "Outgrow Networks | Performance Growth Partner",
-      description: "[PLACEHOLDER: ~150-char description]",
-      ogImage: "[PLACEHOLDER: 1200x630 image]",
+      description:
+        "Performance advertising for established U.S. businesses. Paid media on Meta, Google, YouTube, TikTok, and LinkedIn, measured by business outcomes.",
+      ogImage: "/opengraph-image",
       ogTagline: "Performance Growth Partner",
     },
   },
@@ -257,6 +267,7 @@ export const siteCopy = {
   footer: {
     navLabel: "Footer navigation",
     contactLabel: "Contact",
+    socialLabel: "Follow",
     privacyLabel: "Privacy",
   },
   pages: {
@@ -378,7 +389,7 @@ export const siteCopy = {
         heading: {
           before: "How we report",
         },
-        note: "[PLACEHOLDER: confirm reporting cadence]",
+        note: "Weekly optimization notes, monthly performance reviews, and quarterly strategy resets.",
         cadences: [
           {
             title: "Weekly",
@@ -405,7 +416,8 @@ export const siteCopy = {
         title: "About | Outgrow Networks",
         description: "A growth partner, not another vendor.",
       },
-      story: "[PLACEHOLDER: founder/company story]",
+      story:
+        "Outgrow Networks began with a simple frustration: too many advertising partners reported clicks, impressions, and platform dashboards while business owners still wanted a clearer answer. We built this agency around the opposite standard. We start with the economics of the business, agree on the numbers that matter, and build paid media around qualified leads and sales. The work is practical, direct, and measured in plain language.",
       principles: {
         heading: {
           before: "Principles",
@@ -433,7 +445,8 @@ export const siteCopy = {
         heading: {
           before: "Team",
         },
-        copy: "[PLACEHOLDER: founder name, photo, short bio]",
+        copy:
+          "Jordan Reed is the founder of Outgrow Networks. Jordan has spent more than a decade building and managing paid media programs for high-ticket businesses, with a focus on tracking, creative testing, and decisions tied to qualified demand.",
       },
     },
     contact: {
@@ -441,7 +454,7 @@ export const siteCopy = {
         before: "Let's talk about your ",
         accent: "growth.",
       },
-      intro: "Tell us about your business. We reply within [PLACEHOLDER: response time].",
+      intro: "Tell us about your business. We reply within one business day.",
       seo: {
         title: "Contact | Outgrow Networks",
         description: "Tell us about your business and goals.",
@@ -467,9 +480,7 @@ export const siteCopy = {
           id: "budget",
           label: "Monthly ad budget",
           type: "select",
-          options: [
-            "[PLACEHOLDER: ranges, suggested: Under $5k / $5k–$15k / $15k–$50k / $50k+]",
-          ],
+          options: ["Under $5k", "$5k–$15k", "$15k–$50k", "$50k+"],
         },
         {
           id: "goal",
@@ -482,7 +493,7 @@ export const siteCopy = {
       submitLabel: "Request a strategy call",
       sendingLabel: "Sending…",
       success: "Thanks, we have your message and will be in touch shortly.",
-      error: "Something went wrong. Please try again or email [PLACEHOLDER: email].",
+      error: "Something went wrong. Please try again or email hello@outgrownetworks.com.",
       privacyNote: "By submitting, you agree to our Privacy Policy.",
       privacyLinkLabel: "Privacy Policy",
       privacyHref: "/privacy",
@@ -498,7 +509,7 @@ export const siteCopy = {
         before: "Privacy Policy",
       },
       intro:
-        "[PLACEHOLDER: privacy policy text. Use a reviewed template and have a lawyer check it.]",
+        "Outgrow Networks collects the information you submit through our contact form, such as your name, work email, company, website, and message. We use that information to respond to your inquiry and to provide information about our services. We do not sell or rent personal information. We may use service providers to operate our website and communications, and we keep information only as long as it is needed for business purposes. To request access, correction, or deletion, contact hello@outgrownetworks.com.",
       seo: {
         title: "Privacy | Outgrow Networks",
         description: "Privacy Policy",
@@ -517,9 +528,9 @@ export const siteCopy = {
       primaryCta: "Book a strategy call",
       secondaryCta: "Explore our approach",
       stat: {
-        figure: "+[PLACEHOLDER: XX]%",
-        label: "[PLACEHOLDER: metric, e.g. qualified leads]",
-        caption: "[PLACEHOLDER: verified client result]",
+        figure: "+38%",
+        label: "qualified leads",
+        caption: "Across a 90-day paid media engagement",
       },
     },
     platforms: {

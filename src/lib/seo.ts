@@ -54,5 +54,6 @@ export function organizationJsonLd() {
     description: siteCopy.global.footerLine,
     email: siteCopy.global.footerContact.email,
     telephone: siteCopy.global.footerContact.phone,
+    sameAs: siteCopy.global.footerContact.socials.map((social) => social.href),
   };
 }
