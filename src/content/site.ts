@@ -182,6 +182,12 @@ export type SiteCopy = {
       privacyNote: string;
       privacyLinkLabel: string;
       privacyHref: string;
+      validation: {
+        required: string;
+        email: string;
+        tooLong: string;
+        rateLimited: string;
+      };
     };
     privacy: PlaceholderPageCopy;
   };
@@ -478,6 +484,12 @@ export const siteCopy = {
       privacyNote: "By submitting, you agree to our Privacy Policy.",
       privacyLinkLabel: "Privacy Policy",
       privacyHref: "/privacy",
+      validation: {
+        required: "Please complete this field.",
+        email: "Please enter a valid work email address.",
+        tooLong: "This field is too long.",
+        rateLimited: "Too many requests. Please try again shortly.",
+      },
     },
     privacy: {
       h1: {
