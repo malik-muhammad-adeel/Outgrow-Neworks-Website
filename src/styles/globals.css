@@ -48,3 +48,37 @@
     stroke-dashoffset: 0 !important;
   }
 }
+
+@media (hover: hover) and (pointer: fine) {
+  html {
+    cursor: url("/cursors/default.svg") 1 1, auto;
+  }
+
+  a,
+  button,
+  [role="button"],
+  summary,
+  label[for],
+  select {
+    cursor: url("/cursors/pointer.svg") 11 1, pointer;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="url"],
+  input[type="search"],
+  input[type="tel"],
+  input[type="password"],
+  textarea,
+  [contenteditable="true"] {
+    cursor: url("/cursors/text.svg") 16 16, text;
+  }
+
+  button:disabled,
+  input:disabled,
+  select:disabled,
+  textarea:disabled,
+  [aria-busy="true"] {
+    cursor: not-allowed;
+  }
+}

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { Spinner } from "@/components/ui/spinner";
 import { siteCopy, type ContactFieldCopy } from "@/content/site";
 
 function Field({ field }: { field: ContactFieldCopy }) {
@@ -52,7 +53,7 @@ function Field({ field }: { field: ContactFieldCopy }) {
   );
 }
 
-export function ContactForm() {
+export function ContactForm({ pending = false }: { pending?: boolean }) {
   const copy = siteCopy.pages.contact;
 
   return (
@@ -76,7 +77,17 @@ export function ContactForm() {
       />
 
       <div className="sm:col-span-2">
-        <Button type="submit">{copy.submitLabel}</Button>
+        <Button type="submit" disabled={pending}>
+          {pending ? (
+            <Spinner
+              label={copy.sendingLabel}
+              reducedLabel={copy.sendingLabel}
+              tone="cream"
+            />
+          ) : (
+            copy.submitLabel
+          )}
+        </Button>
         <p role="status" className="mt-6 hidden text-sm text-green-900">
           {copy.success}
         </p>

@@ -176,6 +176,7 @@ export type SiteCopy = {
       fields: readonly ContactFieldCopy[];
       honeypotName: string;
       submitLabel: string;
+      sendingLabel: string;
       success: string;
       error: string;
       privacyNote: string;
@@ -471,6 +472,7 @@ export const siteCopy = {
       ],
       honeypotName: "company_website_confirm",
       submitLabel: "Request a strategy call",
+      sendingLabel: "Sending…",
       success: "Thanks, we have your message and will be in touch shortly.",
       error: "Something went wrong. Please try again or email [PLACEHOLDER: email].",
       privacyNote: "By submitting, you agree to our Privacy Policy.",
