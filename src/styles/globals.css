@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink-950: #07100b;
+  --color-green-950: #012815;
+  --color-green-900: #053422;
+  --color-green-800: #0b4a31;
+  --color-sage-300: #b2d0b2;
+  --color-sage-200: #cbe0cb;
+  --color-cream-100: #fcf4e3;
+  --color-cream-200: #f1e8d2;
+
+  --text-h1: clamp(3.25rem, 9vw, 7.5rem);
+  --text-h1--line-height: 0.95;
+  --text-h1--letter-spacing: -0.02em;
+  --text-h2: clamp(2.25rem, 5vw, 4.25rem);
+  --text-h2--line-height: 1.02;
+  --text-h3: 1.625rem;
+  --text-h3--line-height: 1.2;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.6;
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--letter-spacing: 0.16em;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist);
+  --font-serif: var(--font-instrument-serif);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-sage-300);
+  outline-offset: 3px;
+}
+
+.on-cream :focus-visible {
+  outline-color: var(--color-green-900);
+}
