@@ -1,17 +1,28 @@
+import type { Metadata } from "next";
 import { Container } from "@/components/ui/container";
 import { PageHeading } from "@/components/ui/page-heading";
 import { Section } from "@/components/ui/section";
 import { siteCopy } from "@/content/site";
 
-export default function PrivacyPage() {
-  const copy = siteCopy.pages.privacy;
+const copy = siteCopy.pages.privacy;
 
+export const metadata: Metadata = {
+  title: copy.seo.title,
+  description: copy.seo.description,
+};
+
+export default function PrivacyPage() {
   return (
-    <main id="main-content">
+    <main id="main-content" className="min-h-dvh">
       <Section className="pt-40 lg:pt-48">
         <Container>
           <PageHeading copy={copy.h1} />
-          <p className="mt-8 max-w-[62ch] text-body text-cream-100/70">{copy.intro}</p>
+        </Container>
+      </Section>
+
+      <Section variant="cream" id="privacy-policy">
+        <Container>
+          <p className="max-w-[72ch] text-body text-green-950/80">{copy.intro}</p>
         </Container>
       </Section>
     </main>

@@ -26,6 +26,12 @@ export type HeadingCopy = {
 export type PlaceholderPageCopy = {
   h1: HeadingCopy;
   intro: string;
+  seo: SeoCopy;
+};
+
+export type SeoCopy = {
+  title: string;
+  description: string;
 };
 
 export type CardCopy = {
@@ -35,6 +41,28 @@ export type CardCopy = {
 
 export type NumberedCopy = CardCopy & {
   number: string;
+};
+
+export type ExpandedStepCopy = NumberedCopy & {
+  details: string;
+};
+
+export type OfferingCopy = {
+  title: string;
+  whatItIs: string;
+  bestFor: string;
+  whatWeManage: string;
+};
+
+export type ReportCadenceCopy = CardCopy;
+
+export type ContactFieldCopy = {
+  id: string;
+  label: string;
+  type: "text" | "email" | "url" | "textarea" | "select";
+  required?: boolean;
+  autoComplete?: string;
+  options?: readonly string[];
 };
 
 export type HomeCopy = {
@@ -116,10 +144,44 @@ export type SiteCopy = {
     privacyLabel: string;
   };
   pages: {
-    services: PlaceholderPageCopy;
-    approach: PlaceholderPageCopy;
-    about: PlaceholderPageCopy;
-    contact: PlaceholderPageCopy;
+    services: PlaceholderPageCopy & {
+      labels: {
+        whatItIs: string;
+        bestFor: string;
+        whatWeManage: string;
+      };
+      offerings: readonly OfferingCopy[];
+    };
+    approach: PlaceholderPageCopy & {
+      steps: readonly ExpandedStepCopy[];
+      reporting: {
+        eyebrow: string;
+        heading: HeadingCopy;
+        note: string;
+        cadences: readonly ReportCadenceCopy[];
+      };
+    };
+    about: PlaceholderPageCopy & {
+      story: string;
+      principles: {
+        heading: HeadingCopy;
+        items: readonly CardCopy[];
+      };
+      team: {
+        heading: HeadingCopy;
+        copy: string;
+      };
+    };
+    contact: PlaceholderPageCopy & {
+      fields: readonly ContactFieldCopy[];
+      honeypotName: string;
+      submitLabel: string;
+      success: string;
+      error: string;
+      privacyNote: string;
+      privacyLinkLabel: string;
+      privacyHref: string;
+    };
     privacy: PlaceholderPageCopy;
   };
   home: HomeCopy;
@@ -196,6 +258,70 @@ export const siteCopy = {
       },
       intro:
         "Every campaign starts from your business objectives, audience, industry, and budget, not from a template.",
+      seo: {
+        title: "Services | Outgrow Networks",
+        description: "Paid media across the platforms that move your buyers.",
+      },
+      labels: {
+        whatItIs: "What it is",
+        bestFor: "Best for",
+        whatWeManage: "What we manage",
+      },
+      offerings: [
+        {
+          title: "Meta Ads",
+          whatItIs:
+            "Facebook and Instagram campaigns built around buyers, not just audiences.",
+          bestFor: "Businesses with a clear customer profile and a high-value offer.",
+          whatWeManage:
+            "Audience strategy, creative direction, campaign structure, monitoring, and optimization.",
+        },
+        {
+          title: "Google Search Ads",
+          whatItIs:
+            "Search campaigns that capture high-intent demand when prospects are looking for what you sell.",
+          bestFor: "Businesses with buyers who already search for their problem or solution.",
+          whatWeManage:
+            "Keyword and intent research, ad copy, landing page alignment, tracking, and ongoing optimization.",
+        },
+        {
+          title: "Google Display Ads",
+          whatItIs:
+            "Display campaigns that keep your brand visible while prospects consider a decision.",
+          bestFor: "Businesses that need to stay present beyond active search moments.",
+          whatWeManage:
+            "Audience planning, creative coordination, placements, exclusions, and performance reviews.",
+        },
+        {
+          title: "YouTube Ads",
+          whatItIs: "Video campaigns that build trust before the first conversation.",
+          bestFor: "Businesses with a story worth explaining and a clear next step.",
+          whatWeManage:
+            "Audience targeting, creative direction, campaign setup, tracking, and optimization.",
+        },
+        {
+          title: "TikTok Ads",
+          whatItIs: "Native creative that reaches new audiences on TikTok.",
+          bestFor: "Businesses that can show their offer in a direct, platform-native way.",
+          whatWeManage:
+            "Creative planning, audience setup, campaign management, and budget optimization.",
+        },
+        {
+          title: "LinkedIn Ads",
+          whatItIs: "Campaigns that reach decision-makers by role, industry, and company.",
+          bestFor: "Businesses selling to a defined professional audience.",
+          whatWeManage:
+            "Audience definition, message testing, lead form or landing page coordination, and optimization.",
+        },
+        {
+          title: "Paid Media Strategy & Optimization",
+          whatItIs: "Planning, monitoring, and optimization tied to business outcomes.",
+          bestFor:
+            "Teams that want paid media measured against qualified leads and sales, not platform metrics alone.",
+          whatWeManage:
+            "Channel planning, budget allocation, measurement setup, reporting, and continuous improvement.",
+        },
+      ],
     },
     approach: {
       h1: {
@@ -203,15 +329,103 @@ export const siteCopy = {
         accent: "your",
         after: " numbers.",
       },
-      intro:
-        "A clear process, accountable to your numbers. [PLACEHOLDER: confirm reporting cadence]",
+      intro: "A clear process, accountable to your numbers.",
+      seo: {
+        title: "Approach | Outgrow Networks",
+        description: "A clear process, accountable to your numbers.",
+      },
+      steps: [
+        {
+          number: "01",
+          title: "Understand",
+          body: "We learn your business, margins, customers, and goals before we spend a dollar.",
+          details:
+            "We start by learning how your business makes money, who your buyers are, and what a good customer looks like. We review the numbers available to us and agree on what the campaigns should be measured against before any spend begins.",
+        },
+        {
+          number: "02",
+          title: "Strategize",
+          body: "A channel, audience, and budget plan built around qualified leads and sales.",
+          details:
+            "We translate what we learn into a channel, audience, and budget plan. The plan is built around qualified leads and sales, with clear decisions about where we will and will not spend.",
+        },
+        {
+          number: "03",
+          title: "Execute",
+          body: "Campaigns launch with tracking in place from day one.",
+          details:
+            "Campaigns launch with tracking in place from day one. Creative, landing pages, and targeting are checked against the plan before we go live.",
+        },
+        {
+          number: "04",
+          title: "Optimize",
+          body: "We monitor, test, and move budget toward what performs.",
+          details:
+            "We monitor performance, test what matters, and move budget toward what performs. Reporting stays in plain language and ties platform activity back to your business targets.",
+        },
+      ],
+      reporting: {
+        eyebrow: "HOW WE REPORT",
+        heading: {
+          before: "How we report",
+        },
+        note: "[PLACEHOLDER: confirm reporting cadence]",
+        cadences: [
+          {
+            title: "Weekly",
+            body: "Optimization and budget moves",
+          },
+          {
+            title: "Monthly",
+            body: "Results against your business targets in plain language",
+          },
+          {
+            title: "Quarterly",
+            body: "Strategy and budget reset",
+          },
+        ],
+      },
     },
     about: {
       h1: {
         before: "A growth partner, not another ",
         accent: "vendor.",
       },
-      intro: "[PLACEHOLDER: founder/company story]",
+      intro: "A growth partner, not another vendor.",
+      seo: {
+        title: "About | Outgrow Networks",
+        description: "A growth partner, not another vendor.",
+      },
+      story: "[PLACEHOLDER: founder/company story]",
+      principles: {
+        heading: {
+          before: "Principles",
+        },
+        items: [
+          {
+            title: "Accountable to outcomes",
+            body: "We measure the work against your business goals, not platform vanity metrics.",
+          },
+          {
+            title: "Clear in plain language",
+            body: "You get direct explanations of what is working, what is not, and what we will do next.",
+          },
+          {
+            title: "Strategic before tactical",
+            body: "We decide why, where, and for whom before we build campaigns.",
+          },
+          {
+            title: "Built for the long term",
+            body: "We plan for sustainable growth, not a short burst of activity.",
+          },
+        ],
+      },
+      team: {
+        heading: {
+          before: "Team",
+        },
+        copy: "[PLACEHOLDER: founder name, photo, short bio]",
+      },
     },
     contact: {
       h1: {
@@ -219,6 +433,49 @@ export const siteCopy = {
         accent: "growth.",
       },
       intro: "Tell us about your business. We reply within [PLACEHOLDER: response time].",
+      seo: {
+        title: "Contact | Outgrow Networks",
+        description: "Tell us about your business and goals.",
+      },
+      fields: [
+        { id: "name", label: "Name", type: "text", required: true, autoComplete: "name" },
+        {
+          id: "email",
+          label: "Work email",
+          type: "email",
+          required: true,
+          autoComplete: "email",
+        },
+        {
+          id: "company",
+          label: "Company",
+          type: "text",
+          required: true,
+          autoComplete: "organization",
+        },
+        { id: "website", label: "Website", type: "url", autoComplete: "url" },
+        {
+          id: "budget",
+          label: "Monthly ad budget",
+          type: "select",
+          options: [
+            "[PLACEHOLDER: ranges, suggested: Under $5k / $5k–$15k / $15k–$50k / $50k+]",
+          ],
+        },
+        {
+          id: "goal",
+          label: "What are you trying to achieve?",
+          type: "textarea",
+          required: true,
+        },
+      ],
+      honeypotName: "company_website_confirm",
+      submitLabel: "Request a strategy call",
+      success: "Thanks, we have your message and will be in touch shortly.",
+      error: "Something went wrong. Please try again or email [PLACEHOLDER: email].",
+      privacyNote: "By submitting, you agree to our Privacy Policy.",
+      privacyLinkLabel: "Privacy Policy",
+      privacyHref: "/privacy",
     },
     privacy: {
       h1: {
@@ -226,6 +483,10 @@ export const siteCopy = {
       },
       intro:
         "[PLACEHOLDER: privacy policy text. Use a reviewed template and have a lawyer check it.]",
+      seo: {
+        title: "Privacy | Outgrow Networks",
+        description: "Privacy Policy",
+      },
     },
   },
   home: {
