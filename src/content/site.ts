@@ -129,6 +129,7 @@ export type SiteCopy = {
       title: string;
       description: string;
       ogImage: string;
+      ogTagline: string;
     };
   };
   header: {
@@ -238,6 +239,7 @@ export const siteCopy = {
       title: "Outgrow Networks | Performance Growth Partner",
       description: "[PLACEHOLDER: ~150-char description]",
       ogImage: "[PLACEHOLDER: 1200x630 image]",
+      ogTagline: "Performance Growth Partner",
     },
   },
   header: {

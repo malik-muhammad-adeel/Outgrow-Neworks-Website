@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { Reveal } from "@/components/motion/reveal";
 import { STAGGER } from "@/components/motion/config";
 import { FinalCta } from "@/components/sections/final-cta";
@@ -7,13 +6,11 @@ import { Container } from "@/components/ui/container";
 import { PageHeading } from "@/components/ui/page-heading";
 import { Section } from "@/components/ui/section";
 import { siteCopy } from "@/content/site";
+import { createPageMetadata } from "@/lib/seo";
 
 const copy = siteCopy.pages.about;
 
-export const metadata: Metadata = {
-  title: copy.seo.title,
-  description: copy.seo.description,
-};
+export const metadata = createPageMetadata("/about", copy.seo);
 
 export default function AboutPage() {
   return (

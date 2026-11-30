@@ -5,6 +5,10 @@ import { Hero } from "@/components/sections/hero";
 import { Philosophy } from "@/components/sections/philosophy";
 import { PlatformStrip } from "@/components/sections/platform-strip";
 import { ServicesOverview } from "@/components/sections/services-overview";
+import { siteCopy } from "@/content/site";
+import { createPageMetadata } from "@/lib/seo";
+
+export const metadata = createPageMetadata("/", siteCopy.global.seo);
 
 export default function Home() {
   return (

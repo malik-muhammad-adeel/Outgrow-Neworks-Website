@@ -26,20 +26,22 @@ export function ServicesOverview() {
           </TextLink>
         </Reveal>
 
-        <Reveal className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" delay={0.08}>
+        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {services.cards.map((card, index) => (
-            <li
+            <Reveal
+              as="li"
               key={card.title}
               className="rounded-3xl border border-green-950/[0.12] bg-cream-100 p-6 lg:p-7"
+              delay={0.08}
             >
               <p className="text-eyebrow font-medium text-green-900/70">
                 {String(index + 1).padStart(2, "0")}
               </p>
               <h3 className="mt-6 font-serif text-h3 text-green-950">{card.title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-green-950/75">{card.body}</p>
-            </li>
+            </Reveal>
           ))}
-        </Reveal>
+        </ul>
       </Container>
     </Section>
   );

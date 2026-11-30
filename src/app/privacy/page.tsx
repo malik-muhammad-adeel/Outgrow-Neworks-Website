@@ -1,16 +1,13 @@
-import type { Metadata } from "next";
 import { Reveal } from "@/components/motion/reveal";
 import { Container } from "@/components/ui/container";
 import { PageHeading } from "@/components/ui/page-heading";
 import { Section } from "@/components/ui/section";
 import { siteCopy } from "@/content/site";
+import { createPageMetadata } from "@/lib/seo";
 
 const copy = siteCopy.pages.privacy;
 
-export const metadata: Metadata = {
-  title: copy.seo.title,
-  description: copy.seo.description,
-};
+export const metadata = createPageMetadata("/privacy", copy.seo);
 
 export default function PrivacyPage() {
   return (

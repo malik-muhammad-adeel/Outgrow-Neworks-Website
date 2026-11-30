@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { Reveal } from "@/components/motion/reveal";
 import { FinalCta } from "@/components/sections/final-cta";
 import { AccentHeading } from "@/components/ui/accent-heading";
@@ -6,13 +5,11 @@ import { Container } from "@/components/ui/container";
 import { PageHeading } from "@/components/ui/page-heading";
 import { Section } from "@/components/ui/section";
 import { siteCopy } from "@/content/site";
+import { createPageMetadata } from "@/lib/seo";
 
 const copy = siteCopy.pages.services;
 
-export const metadata: Metadata = {
-  title: copy.seo.title,
-  description: copy.seo.description,
-};
+export const metadata = createPageMetadata("/services", copy.seo);
 
 function slug(title: string) {
   return title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
