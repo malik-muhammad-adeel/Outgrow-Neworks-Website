@@ -43,7 +43,7 @@ export default function ApproachPage() {
                 className="rounded-3xl border border-green-950/[0.12] bg-cream-200/60 p-6 lg:p-8"
                 delay={index * STAGGER}
               >
-                <p className="text-eyebrow font-medium text-green-900/70">{step.number}</p>
+                <p className="text-eyebrow font-medium text-green-900/80">{step.number}</p>
                 <h3 className="mt-6 font-serif text-h3 text-green-950">{step.title}</h3>
                 <p className="mt-3 text-sm text-green-950/75">{step.body}</p>
                 <p className="mt-4 text-sm leading-relaxed text-green-950/70">{step.details}</p>

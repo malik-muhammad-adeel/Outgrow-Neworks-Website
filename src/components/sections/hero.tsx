@@ -1,5 +1,3 @@
-import { CountUp } from "@/components/motion/count-up";
-import { DrawPath } from "@/components/motion/draw-path";
 import { HeroArt } from "@/components/motion/hero-art";
 import { Reveal } from "@/components/motion/reveal";
 import { WordReveal } from "@/components/motion/word-reveal";
@@ -7,26 +5,26 @@ import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { siteCopy } from "@/content/site";
 
-function StatCard() {
-  const { stat } = siteCopy.home.hero;
+function ReportingPanel() {
+  const { panel } = siteCopy.home.hero;
 
   return (
     <Reveal delay={0.2}>
       <div className="w-full max-w-[22rem] rounded-3xl border border-cream-100/[0.12] bg-green-950/60 p-6 shadow-[0_30px_80px_rgba(7,16,11,0.35)] lg:ml-auto">
-        <DrawPath
-          className="h-16 w-full text-sage-300"
-          viewBox="0 0 280 64"
-          d="M4 52 44 44 78 50 112 30 148 36 184 18 220 24 276 6"
-          strokeWidth={2}
-          delay={0.3}
-        />
-        <p className="mt-6 text-h3 font-medium text-cream-100">
-          <CountUp value={stat.figure} />
-        </p>
-        <p className="mt-2 text-sm text-sage-300">{stat.label}</p>
-        <p className="mt-4 text-xs uppercase tracking-[0.14em] text-cream-100/60">
-          {stat.caption}
-        </p>
+        <p className="text-eyebrow font-medium uppercase text-sage-300">{panel.label}</p>
+        <ul className="mt-5">
+          {panel.items.map((item, index) => (
+            <li
+              key={item.title}
+              className={`border-cream-100/[0.12] py-4 ${index > 0 ? "border-t" : "pt-0"} ${
+                index === panel.items.length - 1 ? "pb-0" : ""
+              }`}
+            >
+              <p className="font-serif text-h3 text-cream-100">{item.title}</p>
+              <p className="mt-1 text-sm leading-relaxed text-cream-100/75">{item.body}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </Reveal>
   );
@@ -55,7 +53,7 @@ export function Hero() {
             </div>
           </Reveal>
           <div className="lg:pb-4">
-            <StatCard />
+            <ReportingPanel />
           </div>
         </div>
       </Container>

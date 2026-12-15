@@ -1,3 +1,18 @@
+import {
+  demoAboutStory,
+  demoBudgetRanges,
+  demoContactError,
+  demoEmail,
+  demoOgImage,
+  demoPhone,
+  demoPrivacyIntro,
+  demoReportingNote,
+  demoResponseTime,
+  demoSeoDescription,
+  demoSocials,
+  demoTeamCopy,
+} from "@/content/demo";
+
 export type ColorSwatch = {
   token: string;
   hex: string;
@@ -61,7 +76,7 @@ export type ReportCadenceCopy = CardCopy;
 export type ContactFieldCopy = {
   id: string;
   label: string;
-  type: "text" | "email" | "url" | "textarea" | "select";
+  type: "text" | "email" | "url" | "tel" | "textarea" | "select";
   required?: boolean;
   autoComplete?: string;
   options?: readonly string[];
@@ -74,10 +89,9 @@ export type HomeCopy = {
     sub: string;
     primaryCta: string;
     secondaryCta: string;
-    stat: {
-      figure: string;
+    panel: {
       label: string;
-      caption: string;
+      items: readonly CardCopy[];
     };
   };
   platforms: {
@@ -94,7 +108,8 @@ export type HomeCopy = {
   services: {
     eyebrow: string;
     heading: HeadingCopy;
-    cards: readonly CardCopy[];
+    cards: readonly (CardCopy & { href: string })[];
+    cardLinkLabel: string;
     linkLabel: string;
     linkHref: string;
   };
@@ -154,6 +169,16 @@ export type SiteCopy = {
         whatItIs: string;
         bestFor: string;
         whatWeManage: string;
+      };
+      index: {
+        eyebrow: string;
+        heading: HeadingCopy;
+      };
+      interlude: {
+        heading: HeadingCopy;
+        body: string;
+        ctaLabel: string;
+        ctaHref: string;
       };
       offerings: readonly OfferingCopy[];
     };
@@ -235,20 +260,15 @@ export const siteCopy = {
     footerLine:
       "Outgrow Networks is a performance growth partner for businesses that treat advertising as an investment.",
     footerContact: {
-      email: "hello@outgrownetworks.com",
-      phone: "(212) 555-0148",
-      socials: [
-        { label: "Facebook", href: "https://facebook.com/outgrownetworks" },
-        { label: "Instagram", href: "https://instagram.com/outgrownetworks" },
-        { label: "Twitter", href: "https://twitter.com/outgrownetworks" },
-      ],
+      email: demoEmail,
+      phone: demoPhone,
+      socials: demoSocials,
     },
     copyright: (year: number) => `© ${year} Outgrow Networks. All rights reserved.`,
     seo: {
       title: "Outgrow Networks | Performance Growth Partner",
-      description:
-        "Performance advertising for established U.S. businesses. Paid media on Meta, Google, YouTube, TikTok, and LinkedIn, measured by business outcomes.",
-      ogImage: "/opengraph-image",
+      description: demoSeoDescription,
+      ogImage: demoOgImage,
       ogTagline: "Performance Growth Partner",
     },
   },
@@ -286,6 +306,23 @@ export const siteCopy = {
         whatItIs: "What it is",
         bestFor: "Best for",
         whatWeManage: "What we manage",
+      },
+      index: {
+        eyebrow: "SERVICES AT A GLANCE",
+        heading: {
+          before: "Explore the channels and how we ",
+          accent: "run them.",
+        },
+      },
+      interlude: {
+        heading: {
+          before: "Start with the business, not the ",
+          accent: "platform.",
+        },
+        body:
+          "We match channels and budget to your goals, margins, and buying cycle. If a channel does not fit your stage, we will say so.",
+        ctaLabel: "Book a strategy call",
+        ctaHref: "/contact",
       },
       offerings: [
         {
@@ -389,7 +426,7 @@ export const siteCopy = {
         heading: {
           before: "How we report",
         },
-        note: "Weekly optimization notes, monthly performance reviews, and quarterly strategy resets.",
+        note: demoReportingNote,
         cadences: [
           {
             title: "Weekly",
@@ -416,8 +453,7 @@ export const siteCopy = {
         title: "About | Outgrow Networks",
         description: "A growth partner, not another vendor.",
       },
-      story:
-        "Outgrow Networks began with a simple frustration: too many advertising partners reported clicks, impressions, and platform dashboards while business owners still wanted a clearer answer. We built this agency around the opposite standard. We start with the economics of the business, agree on the numbers that matter, and build paid media around qualified leads and sales. The work is practical, direct, and measured in plain language.",
+      story: demoAboutStory,
       principles: {
         heading: {
           before: "Principles",
@@ -445,8 +481,7 @@ export const siteCopy = {
         heading: {
           before: "Team",
         },
-        copy:
-          "Jordan Reed is the founder of Outgrow Networks. Jordan has spent more than a decade building and managing paid media programs for high-ticket businesses, with a focus on tracking, creative testing, and decisions tied to qualified demand.",
+        copy: demoTeamCopy,
       },
     },
     contact: {
@@ -454,7 +489,7 @@ export const siteCopy = {
         before: "Let's talk about your ",
         accent: "growth.",
       },
-      intro: "Tell us about your business. We reply within one business day.",
+      intro: `Tell us about your business. We reply within ${demoResponseTime}.`,
       seo: {
         title: "Contact | Outgrow Networks",
         description: "Tell us about your business and goals.",
@@ -477,10 +512,24 @@ export const siteCopy = {
         },
         { id: "website", label: "Website", type: "url", autoComplete: "url" },
         {
+          id: "role",
+          label: "Role / job title",
+          type: "text",
+          required: true,
+          autoComplete: "organization-title",
+        },
+        {
+          id: "phone",
+          label: "Contact number",
+          type: "tel",
+          required: true,
+          autoComplete: "tel",
+        },
+        {
           id: "budget",
           label: "Monthly ad budget",
           type: "select",
-          options: ["Under $5k", "$5k–$15k", "$15k–$50k", "$50k+"],
+          options: demoBudgetRanges,
         },
         {
           id: "goal",
@@ -493,7 +542,7 @@ export const siteCopy = {
       submitLabel: "Request a strategy call",
       sendingLabel: "Sending…",
       success: "Thanks, we have your message and will be in touch shortly.",
-      error: "Something went wrong. Please try again or email hello@outgrownetworks.com.",
+      error: demoContactError,
       privacyNote: "By submitting, you agree to our Privacy Policy.",
       privacyLinkLabel: "Privacy Policy",
       privacyHref: "/privacy",
@@ -508,8 +557,7 @@ export const siteCopy = {
       h1: {
         before: "Privacy Policy",
       },
-      intro:
-        "Outgrow Networks collects the information you submit through our contact form, such as your name, work email, company, website, and message. We use that information to respond to your inquiry and to provide information about our services. We do not sell or rent personal information. We may use service providers to operate our website and communications, and we keep information only as long as it is needed for business purposes. To request access, correction, or deletion, contact hello@outgrownetworks.com.",
+      intro: demoPrivacyIntro,
       seo: {
         title: "Privacy | Outgrow Networks",
         description: "Privacy Policy",
@@ -527,10 +575,16 @@ export const siteCopy = {
         "We run paid media for established U.S. businesses that treat advertising as an investment, and expect it to be measured like one.",
       primaryCta: "Book a strategy call",
       secondaryCta: "Explore our approach",
-      stat: {
-        figure: "+38%",
-        label: "qualified leads",
-        caption: "Across a 90-day paid media engagement",
+      panel: {
+        label: "How we report",
+        items: [
+          { title: "Weekly", body: "Optimization and budget moves" },
+          {
+            title: "Monthly",
+            body: "Results against your business targets in plain language",
+          },
+          { title: "Quarterly", body: "Strategy and budget reset" },
+        ],
       },
     },
     platforms: {
@@ -557,28 +611,35 @@ export const siteCopy = {
         {
           title: "Meta Ads",
           body: "Facebook and Instagram campaigns built around buyers, not just audiences.",
+          href: "/services#offering-meta-ads",
         },
         {
           title: "Google Search and Display",
           body: "Capture high-intent demand and stay visible while prospects decide.",
+          href: "/services#offering-google-search-ads",
         },
         {
           title: "YouTube Ads",
           body: "Video that builds trust before the first conversation.",
+          href: "/services#offering-youtube-ads",
         },
         {
           title: "TikTok Ads",
           body: "Native creative that reaches new audiences.",
+          href: "/services#offering-tiktok-ads",
         },
         {
           title: "LinkedIn Ads",
           body: "Reach decision-makers by role, industry, and company.",
+          href: "/services#offering-linkedin-ads",
         },
         {
           title: "Paid Media Strategy",
           body: "Planning, monitoring, and optimization tied to business outcomes.",
+          href: "/services#offering-paid-media-strategy-optimization",
         },
       ],
+      cardLinkLabel: "View service",
       linkLabel: "All services",
       linkHref: "/services",
     },

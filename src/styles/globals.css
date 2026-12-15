@@ -51,18 +51,20 @@
 
 @media (hover: hover) and (pointer: fine) {
   html {
-    cursor: url("/cursors/default.svg") 1 1, auto;
+    cursor: url("/cursors/default.svg") 2 2, auto;
   }
 
   a,
+  a *,
   button,
+  button *,
   [role="button"],
   summary,
   label[for],
   select,
   [data-cursor="pointer"],
   [tabindex]:not([tabindex="-1"]) {
-    cursor: url("/cursors/pointer.svg") 11 1, pointer;
+    cursor: url("/cursors/pointer.svg") 10 2, pointer;
   }
 
   input[type="text"],

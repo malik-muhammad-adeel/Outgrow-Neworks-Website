@@ -9,7 +9,7 @@ export function PlatformStrip() {
     <section className="border-b border-cream-100/[0.12] bg-ink-950 py-8">
       <Container>
         <Reveal className="flex flex-wrap items-center gap-x-6 gap-y-4">
-          <p className="text-eyebrow font-medium uppercase text-cream-100/60">{platforms.label}</p>
+          <p className="text-eyebrow font-medium uppercase text-cream-100/75">{platforms.label}</p>
           <ul className="flex flex-wrap items-center gap-x-3 gap-y-2">
             {platforms.names.map((name, index) => (
               <li key={name} className="flex items-center gap-3 text-sm text-cream-100/85">

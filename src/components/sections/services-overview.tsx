@@ -1,9 +1,27 @@
+import Link from "next/link";
 import { Reveal } from "@/components/motion/reveal";
 import { AccentHeading } from "@/components/ui/accent-heading";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { TextLink } from "@/components/ui/text-link";
 import { siteCopy } from "@/content/site";
+
+function CardArrow() {
+  return (
+    <svg
+      aria-hidden="true"
+      className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1 group-focus-visible:translate-x-1"
+      viewBox="0 0 20 20"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M4 10h12M11 5l5 5-5 5" />
+    </svg>
+  );
+}
 
 export function ServicesOverview() {
   const { services } = siteCopy.home;
@@ -28,17 +46,21 @@ export function ServicesOverview() {
 
         <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {services.cards.map((card, index) => (
-            <Reveal
-              as="li"
-              key={card.title}
-              className="rounded-3xl border border-green-950/[0.12] bg-cream-100 p-6 lg:p-7"
-              delay={0.08}
-            >
-              <p className="text-eyebrow font-medium text-green-900/70">
-                {String(index + 1).padStart(2, "0")}
-              </p>
-              <h3 className="mt-6 font-serif text-h3 text-green-950">{card.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-green-950/75">{card.body}</p>
+            <Reveal as="li" key={card.title} className="h-full" delay={0.08}>
+              <Link
+                href={card.href}
+                className="group flex h-full flex-col rounded-3xl border border-green-950/[0.12] bg-cream-100 p-6 transition-colors hover:border-green-950/30 hover:bg-cream-200/60 focus-visible:border-green-950/30 lg:p-7"
+              >
+                <p className="text-eyebrow font-medium text-green-900/80">
+                  {String(index + 1).padStart(2, "0")}
+                </p>
+                <h3 className="mt-6 font-serif text-h3 text-green-950">{card.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-green-950/75">{card.body}</p>
+                <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-green-900">
+                  {services.cardLinkLabel}
+                  <CardArrow />
+                </span>
+              </Link>
             </Reveal>
           ))}
         </ul>

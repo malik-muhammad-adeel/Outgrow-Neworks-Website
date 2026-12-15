@@ -1,13 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
-  <defs>
-    <clipPath id="arrowClip">
-      <path d="M1 1v26.5l6.7-6.1 4.3 9 4-1.9-4.2-8.7h9.4L1 1Z"/>
-    </clipPath>
-  </defs>
-  <path d="M1 1v26.5l6.7-6.1 4.3 9 4-1.9-4.2-8.7h9.4L1 1Z" fill="#0A351E" stroke="#FFF3DF" stroke-width="1.5" stroke-linejoin="round"/>
-  <g clip-path="url(#arrowClip)" transform="translate(3.2 4) scale(0.011)" fill="#FFF3DF">
-    <path d="M0 0H807V752H720V267L540 87H0Z"/>
-    <path d="M0 187H516L642 313V752H555V394L418 257H0Z"/>
-    <path d="M0 347H388L473 432V752H386V523L280 417H0Z"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><path d="M2.89 2.00 L2.06 2.53 L2.00 3.54 L8.70 29.70 L9.30 30.00 L10.13 29.41 L16.00 21.69 L26.20 17.19 L27.21 16.53 L27.27 16.06 L26.50 15.35 L4.67 2.77Z" fill="#FCF5DF" stroke="#012815" stroke-width="1.1" stroke-linejoin="round"/><path d="M3.78 4.08 L5.97 13.45 L9.65 27.57 L14.99 20.57 L24.84 16.18Z M9.36 16.12 L11.73 16.06 L12.56 16.89 L12.56 18.79 L11.67 18.79 L11.67 17.42 L11.19 16.95 L9.42 16.95Z M9.36 14.58 L12.86 14.52 L14.16 15.76 L14.16 18.79 L13.21 18.79 L13.21 16.30 L12.32 15.47 L9.42 15.41Z M9.36 12.86 L15.76 12.80 L15.82 18.79 L14.81 18.79 L14.81 15.23 L13.27 13.81 L9.42 13.81Z" fill="#012815" fill-rule="evenodd"/></svg>

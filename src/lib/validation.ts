@@ -5,6 +5,8 @@ export const FIELD_LIMITS = {
   email: 254,
   company: 160,
   website: 500,
+  role: 120,
+  phone: 40,
   budget: 120,
   goal: 2000,
 } as const;

@@ -2,6 +2,12 @@ import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { siteCopy } from "@/content/site";
 
+const cursorFiles = [
+  { file: "default.svg", label: "Default" },
+  { file: "pointer.svg", label: "Pointer" },
+  { file: "text.svg", label: "Text" },
+] as const;
+
 function Panel({ cream = false }: { cream?: boolean }) {
   const sendingLabel = siteCopy.pages.contact.sendingLabel;
   const borderClass = cream ? "border-green-950/20" : "border-cream-100/20";
@@ -12,6 +18,21 @@ function Panel({ cream = false }: { cream?: boolean }) {
     >
       <h2 className="font-serif text-h3">{cream ? "Cream backgrounds" : "Dark backgrounds"}</h2>
       <p className="mt-3 max-w-prose text-sm opacity-80">Default cursor over this text.</p>
+      <div className="mt-6 flex gap-6">
+        {cursorFiles.map(({ file, label }) => (
+          <div key={file}>
+            <div
+              aria-hidden="true"
+              className="h-8 w-8"
+              style={{
+                backgroundImage: `url("/cursors/${file}")`,
+                backgroundRepeat: "no-repeat",
+              }}
+            />
+            <span className="mt-2 block text-xs opacity-70">{label}</span>
+          </div>
+        ))}
+      </div>
       <div className="mt-6 flex flex-wrap items-center gap-3">
         <Button href="/contact" tone={cream ? "cream" : "dark"}>
           Target link
