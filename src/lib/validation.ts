@@ -13,7 +13,7 @@ export const FIELD_LIMITS = {
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const requiredFields = siteCopy.pages.contact.fields
-  .filter((field) => field.required)
+  .filter((field) => "required" in field && Boolean((field as { required?: boolean }).required))
   .map((field) => field.id);
 
 export type LeadValues = Record<string, string>;

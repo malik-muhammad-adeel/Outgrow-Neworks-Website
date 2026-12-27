@@ -30,19 +30,19 @@ export function WordReveal({ copy, level = 1, tone = "dark", className = "" }: W
   return (
     <Tag className={`font-serif ${level === 1 ? "text-h1" : "text-h2"} ${headingClass} ${className}`}>
       {segments.map((segment, index) => (
-        <m.span
-          key={`${segment.text}-${index}`}
-          data-motion-word
-          className={`inline ${index < segments.length - 1 ? "mr-[0.24em]" : ""}`}
-          initial={{ opacity: 0, y: REVEAL_DISTANCE }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: REVEAL_DURATION, delay: index * 0.06, ease: EASE }}
-        >
-          {segment.accent ? <em className={accentClass}>{segment.text}</em> : segment.text}
-        </m.span>
+        <span key={`${segment.text}-${index}`}>
+          <m.span
+            data-motion-word
+            className="inline-block"
+            initial={{ opacity: 0, y: REVEAL_DISTANCE }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: REVEAL_DURATION, delay: index * 0.06, ease: EASE }}
+          >
+            {segment.accent ? <em className={accentClass}>{segment.text}</em> : segment.text}
+          </m.span>
+          {index < segments.length - 1 ? " " : ""}
+        </span>
       ))}
     </Tag>
   );
 }
-
-
