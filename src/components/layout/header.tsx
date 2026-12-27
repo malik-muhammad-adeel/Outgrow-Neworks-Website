@@ -68,13 +68,13 @@ export function Header() {
           <Link href="/" aria-label={siteCopy.global.brandName} className="inline-flex min-h-11 items-center text-primary">
             <Logo />
           </Link>
-          <nav aria-label={siteCopy.header.primaryLabel} className="hidden items-center gap-8 lg:flex">
+          <nav aria-label={siteCopy.header.primaryLabel} className="hidden items-center gap-6 lg:flex">
             {siteCopy.header.nav.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 aria-current={isActive(item.href) ? "page" : undefined}
-                className={`inline-flex min-h-11 items-center text-sm font-medium transition-colors ${isActive(item.href) ? "text-accent" : "text-primary/75 hover:text-primary"}`}
+                className={`inline-flex min-h-11 min-w-11 items-center justify-center text-sm font-medium transition-colors ${isActive(item.href) ? "text-accent" : "text-primary/75 hover:text-primary"}`}
               >
                 {item.label}
               </Link>
@@ -122,5 +122,7 @@ export function Header() {
     </header>
   );
 }
+
+
 
 
