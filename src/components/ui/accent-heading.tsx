@@ -1,4 +1,4 @@
-import type { HeadingCopy } from "@/content/site";
+﻿import type { HeadingCopy } from "@/content/site";
 
 type AccentHeadingProps = {
   copy: HeadingCopy;
@@ -16,8 +16,8 @@ export function AccentHeading({
   className = "",
 }: AccentHeadingProps) {
   const Tag = level === 1 ? "h1" : "h2";
-  const headingClass = tone === "dark" ? "text-cream-100" : "text-green-950";
-  const accentClass = tone === "dark" ? "text-sage-300" : "text-green-900";
+  const headingClass = tone === "dark" ? "text-white" : "text-primary";
+  const accentClass = tone === "dark" ? "text-[#9EC2F0]" : "text-accent";
 
   return (
     <Tag

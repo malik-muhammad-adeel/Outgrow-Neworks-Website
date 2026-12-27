@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { m } from "motion/react";
@@ -7,15 +7,8 @@ import { EASE } from "@/components/motion/config";
 
 const MotionLink = m.create<ComponentProps<typeof Link>, "a">(Link);
 
-const linkVariants = {
-  rest: { y: 0 },
-  hover: { y: -2 },
-};
-
-const underlineVariants = {
-  rest: { scaleX: 0 },
-  hover: { scaleX: 1 },
-};
+const linkVariants = { rest: { y: 0 }, hover: { y: -2 } };
+const underlineVariants = { rest: { scaleX: 0 }, hover: { scaleX: 1 } };
 
 type TextLinkProps = {
   href: string;
@@ -25,16 +18,14 @@ type TextLinkProps = {
 
 export function TextLink({ href, tone = "dark", children }: TextLinkProps) {
   const textClass =
-    tone === "dark"
-      ? "text-sage-300 hover:text-sage-200"
-      : "text-green-900 hover:text-green-950";
-  const lineClass = tone === "dark" ? "bg-sage-300" : "bg-green-900";
+    tone === "dark" ? "text-[#9EC2F0] hover:text-white" : "text-accent hover:text-accent-hover";
+  const lineClass = tone === "dark" ? "bg-[#9EC2F0]" : "bg-accent";
 
   return (
     <MotionLink
       href={href}
       data-motion-static
-      className={`inline-flex items-center gap-3 text-sm font-medium ${textClass}`}
+      className={`inline-flex min-h-11 items-center gap-3 text-sm font-semibold ${textClass}`}
       initial="rest"
       animate="rest"
       whileHover="hover"
@@ -51,16 +42,7 @@ export function TextLink({ href, tone = "dark", children }: TextLinkProps) {
           transition={{ duration: 0.2, ease: EASE }}
         />
       </span>
-      <svg
-        className="h-4 w-4 shrink-0"
-        viewBox="0 0 20 20"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-      >
+      <svg className="h-4 w-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M4 10h12M11 5l5 5-5 5" />
       </svg>
     </MotionLink>

@@ -1,11 +1,11 @@
-import type { ReactNode } from "react";
+﻿import type { ReactNode } from "react";
 
 type SectionVariant = "dark" | "cream" | "cream-alt";
 
 const variantClasses: Record<SectionVariant, string> = {
-  dark: "border-cream-100/[0.12] bg-ink-950 text-cream-100",
-  cream: "on-cream border-green-950/[0.12] bg-cream-100 text-green-950",
-  "cream-alt": "on-cream border-green-950/[0.12] bg-cream-200 text-green-950",
+  dark: "border-white/10 bg-primary text-white",
+  cream: "on-light border-border bg-background text-primary",
+  "cream-alt": "on-light border-border bg-surface text-primary",
 };
 
 type SectionProps = {

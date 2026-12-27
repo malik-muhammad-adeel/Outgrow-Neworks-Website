@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { m } from "motion/react";
@@ -18,15 +18,8 @@ type ButtonProps = {
   disabled?: boolean;
 };
 
-const buttonVariants = {
-  rest: { y: 0 },
-  hover: { y: -2 },
-};
-
-const arrowVariants = {
-  rest: { x: 0 },
-  hover: { x: 3 },
-};
+const buttonVariants = { rest: { y: 0 }, hover: { y: -2 } };
+const arrowVariants = { rest: { x: 0 }, hover: { x: 3 } };
 
 function ArrowIcon() {
   return (
@@ -60,13 +53,13 @@ export function Button({
   const variantClass =
     variant === "primary"
       ? tone === "dark"
-        ? "bg-sage-300 text-ink-950 hover:bg-sage-200"
-        : "bg-green-900 text-cream-100 hover:bg-green-800"
+        ? "bg-accent text-white hover:bg-accent-hover"
+        : "bg-primary text-white hover:bg-dark"
       : tone === "dark"
-        ? "border border-cream-100/30 text-cream-100 hover:border-cream-100/60"
-        : "border border-green-950/30 text-green-950 hover:border-green-950/60";
+        ? "border border-white/35 text-white hover:border-white/70 hover:bg-white/5"
+        : "border border-primary/25 text-primary hover:border-primary/50 hover:bg-primary/5";
 
-  const classes = `inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-5 text-sm font-medium ${variantClass} disabled:cursor-not-allowed disabled:opacity-60 ${className}`;
+  const classes = `inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition-colors ${variantClass} disabled:cursor-not-allowed disabled:opacity-60 ${className}`;
   const content = (
     <>
       <span>{children}</span>
