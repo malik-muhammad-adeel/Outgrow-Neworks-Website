@@ -1,4 +1,4 @@
-import { Reveal } from "@/components/motion/reveal";
+﻿import { Reveal } from "@/components/motion/reveal";
 import { STAGGER } from "@/components/motion/config";
 import { FinalCta } from "@/components/sections/final-cta";
 import { AccentHeading } from "@/components/ui/accent-heading";
@@ -19,7 +19,7 @@ export default function AboutPage() {
         <Container>
           <Reveal>
             <PageHeading copy={copy.h1} />
-            <p className="mt-8 max-w-[62ch] text-body text-cream-100/75">{copy.intro}</p>
+            <p className="mt-8 max-w-[62ch] text-body text-white/76">{copy.intro}</p>
           </Reveal>
         </Container>
       </Section>
@@ -28,7 +28,7 @@ export default function AboutPage() {
         <Container>
           <Reveal>
             <AccentHeading id="story-title" copy={{ before: "Our story" }} tone="cream" />
-            <p className="mt-8 max-w-[68ch] text-body text-green-950/80">{copy.story}</p>
+            <p className="mt-8 max-w-[68ch] text-body text-primary/78">{copy.story}</p>
           </Reveal>
         </Container>
       </Section>
@@ -43,11 +43,11 @@ export default function AboutPage() {
               <Reveal
                 key={principle.title}
                 as="li"
-                className="rounded-3xl border border-green-950/[0.12] bg-cream-100 p-6 lg:p-7"
+                className="rounded-3xl border border-border bg-surface p-6 lg:p-7"
                 delay={index * STAGGER}
               >
-                <h3 className="font-serif text-h3 text-green-950">{principle.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-green-950/75">{principle.body}</p>
+                <h3 className="font-serif text-h3 text-primary">{principle.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-primary/72">{principle.body}</p>
               </Reveal>
             ))}
           </ul>
@@ -58,7 +58,7 @@ export default function AboutPage() {
         <Container>
           <Reveal>
             <AccentHeading id="team-title" copy={copy.team.heading} tone="cream" />
-            <p className="mt-8 max-w-[68ch] text-body text-green-950/80">{copy.team.copy}</p>
+            <p className="mt-8 max-w-[68ch] text-body text-primary/78">{copy.team.copy}</p>
           </Reveal>
         </Container>
       </Section>
@@ -67,3 +67,4 @@ export default function AboutPage() {
     </main>
   );
 }
+

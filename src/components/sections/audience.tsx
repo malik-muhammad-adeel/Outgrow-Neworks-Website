@@ -1,4 +1,4 @@
-import { Reveal } from "@/components/motion/reveal";
+﻿import { Reveal } from "@/components/motion/reveal";
 import { STAGGER } from "@/components/motion/config";
 import { AccentHeading } from "@/components/ui/accent-heading";
 import { Container } from "@/components/ui/container";
@@ -12,7 +12,7 @@ export function Audience() {
     <Section variant="cream" labelledBy="audience-title">
       <Container>
         <Reveal className="max-w-[50rem]">
-          <p className="text-eyebrow font-medium uppercase text-green-900">{audience.eyebrow}</p>
+          <p className="text-eyebrow font-medium uppercase text-accent">{audience.eyebrow}</p>
           <AccentHeading
             id="audience-title"
             copy={audience.heading}
@@ -26,11 +26,11 @@ export function Audience() {
             <Reveal
               key={item.title}
               as="li"
-              className="rounded-3xl border border-green-950/[0.12] bg-cream-200/60 p-6 lg:p-7"
+              className="rounded-3xl border border-border bg-background p-6 lg:p-7"
               delay={index * STAGGER}
             >
-              <h3 className="font-serif text-h3 text-green-950">{item.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-green-950/75">{item.body}</p>
+              <h3 className="font-serif text-h3 text-primary">{item.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-primary/72">{item.body}</p>
             </Reveal>
           ))}
         </ul>
@@ -38,3 +38,4 @@ export function Audience() {
     </Section>
   );
 }
+

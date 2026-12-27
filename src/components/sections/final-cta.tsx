@@ -1,4 +1,4 @@
-import { Reveal } from "@/components/motion/reveal";
+﻿import { Reveal } from "@/components/motion/reveal";
 import { AccentHeading } from "@/components/ui/accent-heading";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
@@ -17,7 +17,7 @@ export function FinalCta() {
             copy={finalCta.heading}
             className="max-w-[26ch] lg:mx-auto"
           />
-          <p className="mt-6 max-w-[62ch] text-body text-cream-100/75">{finalCta.body}</p>
+          <p className="mt-6 max-w-[62ch] text-body text-white/76">{finalCta.body}</p>
           <div className="mt-10">
             <Button href={finalCta.ctaHref}>{finalCta.ctaLabel}</Button>
           </div>
@@ -26,3 +26,4 @@ export function FinalCta() {
     </Section>
   );
 }
+

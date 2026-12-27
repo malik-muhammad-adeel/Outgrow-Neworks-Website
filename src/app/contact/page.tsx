@@ -1,4 +1,4 @@
-import { Reveal } from "@/components/motion/reveal";
+﻿import { Reveal } from "@/components/motion/reveal";
 import { ContactForm } from "@/components/forms/contact-form";
 import { Container } from "@/components/ui/container";
 import { PageHeading } from "@/components/ui/page-heading";
@@ -17,7 +17,7 @@ export default function ContactPage() {
         <Container>
           <Reveal>
             <PageHeading copy={copy.h1} />
-            <p className="mt-8 max-w-[62ch] text-body text-cream-100/75">{copy.intro}</p>
+            <p className="mt-8 max-w-[62ch] text-body text-white/76">{copy.intro}</p>
           </Reveal>
         </Container>
       </Section>
@@ -35,3 +35,4 @@ export default function ContactPage() {
     </main>
   );
 }
+

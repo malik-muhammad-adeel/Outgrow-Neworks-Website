@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
@@ -18,13 +18,13 @@ function Field({ field, error }: { field: ContactFieldCopy; error?: string }) {
   const errorId = `${field.id}-error`;
   const limit = FIELD_LIMITS[field.id as keyof typeof FIELD_LIMITS];
   const baseClass =
-    "mt-2 w-full rounded-2xl border bg-cream-100 px-4 py-3 text-sm text-green-950 outline-none focus:border-green-900 focus:ring-1 focus:ring-green-900";
+    "mt-2 w-full rounded-2xl border bg-surface px-4 py-3 text-sm text-primary outline-none focus:border-green-900 focus:ring-1 focus:ring-green-900";
   const fieldClass = `${baseClass} ${error ? "border-green-900" : "border-green-950/20"}`;
   const describedBy = error ? errorId : undefined;
 
   return (
     <div className={field.type === "textarea" ? "sm:col-span-2" : ""}>
-      <label htmlFor={field.id} className="text-sm font-medium text-green-950">
+      <label htmlFor={field.id} className="text-sm font-medium text-primary">
         {field.label}
         {field.required ? <span aria-hidden="true"> *</span> : null}
       </label>
@@ -72,7 +72,7 @@ function Field({ field, error }: { field: ContactFieldCopy; error?: string }) {
       )}
 
       {error ? (
-        <p id={errorId} className="mt-2 text-xs text-green-900">
+        <p id={errorId} className="mt-2 text-xs text-accent">
           {error}
         </p>
       ) : null}
@@ -198,14 +198,14 @@ export function ContactForm() {
           role={status === "error" ? "alert" : "status"}
           aria-live="polite"
           aria-atomic="true"
-          className="mt-6 min-h-6 text-sm text-green-900 outline-none"
+          className="mt-6 min-h-6 text-sm text-accent outline-none"
         >
           {message}
         </div>
 
-        <p className="mt-6 text-sm text-green-950/70">
+        <p className="mt-6 text-sm text-primary/70">
           {copy.privacyNote}{" "}
-          <Link href={copy.privacyHref} className="underline underline-offset-4 hover:text-green-900">
+          <Link href={copy.privacyHref} className="underline underline-offset-4 hover:text-accent">
             {copy.privacyLinkLabel}
           </Link>
         </p>
@@ -213,3 +213,4 @@ export function ContactForm() {
     </form>
   );
 }
+

@@ -1,4 +1,4 @@
-import { Reveal } from "@/components/motion/reveal";
+﻿import { Reveal } from "@/components/motion/reveal";
 import { Container } from "@/components/ui/container";
 import { PageHeading } from "@/components/ui/page-heading";
 import { Section } from "@/components/ui/section";
@@ -23,10 +23,11 @@ export default function PrivacyPage() {
       <Section variant="cream" id="privacy-policy">
         <Container>
           <Reveal>
-            <p className="max-w-[72ch] text-body text-green-950/80">{copy.intro}</p>
+            <p className="max-w-[72ch] text-body text-primary/78">{copy.intro}</p>
           </Reveal>
         </Container>
       </Section>
     </main>
   );
 }
+

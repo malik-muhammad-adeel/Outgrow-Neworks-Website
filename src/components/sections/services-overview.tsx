@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { Reveal } from "@/components/motion/reveal";
 import { AccentHeading } from "@/components/ui/accent-heading";
 import { Container } from "@/components/ui/container";
@@ -31,7 +31,7 @@ export function ServicesOverview() {
       <Container>
         <Reveal className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-[44rem]">
-            <p className="text-eyebrow font-medium uppercase text-green-900">{services.eyebrow}</p>
+            <p className="text-eyebrow font-medium uppercase text-accent">{services.eyebrow}</p>
             <AccentHeading
               id="services-title"
               copy={services.heading}
@@ -49,14 +49,14 @@ export function ServicesOverview() {
             <Reveal as="li" key={card.title} className="h-full" delay={0.08}>
               <Link
                 href={card.href}
-                className="group flex h-full flex-col rounded-3xl border border-green-950/[0.12] bg-cream-100 p-6 transition-colors hover:border-green-950/30 hover:bg-cream-200/60 focus-visible:border-green-950/30 lg:p-7"
+                className="group flex h-full flex-col rounded-3xl border border-border bg-surface p-6 transition-colors hover:border-primary/30 hover:bg-background focus-visible:border-primary/30 lg:p-7"
               >
-                <p className="text-eyebrow font-medium text-green-900/80">
+                <p className="text-eyebrow font-medium text-accent/80">
                   {String(index + 1).padStart(2, "0")}
                 </p>
-                <h3 className="mt-6 font-serif text-h3 text-green-950">{card.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-green-950/75">{card.body}</p>
-                <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-green-900">
+                <h3 className="mt-6 font-serif text-h3 text-primary">{card.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-primary/72">{card.body}</p>
+                <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-accent">
                   {services.cardLinkLabel}
                   <CardArrow />
                 </span>
@@ -68,3 +68,4 @@ export function ServicesOverview() {
     </Section>
   );
 }
+

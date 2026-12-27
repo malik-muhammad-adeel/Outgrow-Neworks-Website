@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { Fragment } from "react";
 import { Reveal } from "@/components/motion/reveal";
 import { FinalCta } from "@/components/sections/final-cta";
@@ -33,7 +33,7 @@ function ServicesInterlude() {
               copy={copy.interlude.heading}
               className="max-w-[24ch]"
             />
-            <p className="mt-5 max-w-[60ch] text-body text-cream-100/75">{copy.interlude.body}</p>
+            <p className="mt-5 max-w-[60ch] text-body text-white/76">{copy.interlude.body}</p>
           </div>
           <Button href={copy.interlude.ctaHref}>{copy.interlude.ctaLabel}</Button>
         </Reveal>
@@ -49,7 +49,7 @@ export default function ServicesPage() {
         <Container>
           <Reveal>
             <PageHeading copy={copy.h1} />
-            <p className="mt-8 max-w-[62ch] text-body text-cream-100/75">{copy.intro}</p>
+            <p className="mt-8 max-w-[62ch] text-body text-white/76">{copy.intro}</p>
           </Reveal>
         </Container>
       </Section>
@@ -57,7 +57,7 @@ export default function ServicesPage() {
       <Section variant="cream" labelledBy="services-index-title">
         <Container>
           <Reveal>
-            <p className="text-eyebrow font-medium uppercase text-green-900">
+            <p className="text-eyebrow font-medium uppercase text-accent">
               {copy.index.eyebrow}
             </p>
             <AccentHeading
@@ -72,17 +72,17 @@ export default function ServicesPage() {
               <li key={offering.title}>
                 <Link
                   href={`#${anchorId(offering.title)}`}
-                  className="group flex h-full items-center justify-between gap-4 rounded-2xl border border-green-950/[0.12] bg-cream-200/50 px-5 py-4 transition-colors hover:border-green-950/30 hover:bg-cream-200"
+                  className="group flex h-full items-center justify-between gap-4 rounded-2xl border border-border bg-[#EEF3F9]/50 px-5 py-4 transition-colors hover:border-primary/30 hover:bg-[#EEF3F9]"
                 >
                   <span className="flex items-baseline gap-3">
-                    <span className="text-eyebrow font-medium text-green-900/80">
+                    <span className="text-eyebrow font-medium text-accent/80">
                       {String(index + 1).padStart(2, "0")}
                     </span>
-                    <span className="text-sm font-medium text-green-950">{offering.title}</span>
+                    <span className="text-sm font-medium text-primary">{offering.title}</span>
                   </span>
                   <svg
                     aria-hidden="true"
-                    className="h-4 w-4 shrink-0 text-green-900/70 transition-transform duration-200 group-hover:translate-y-0.5"
+                    className="h-4 w-4 shrink-0 text-accent/70 transition-transform duration-200 group-hover:translate-y-0.5"
                     viewBox="0 0 20 20"
                     fill="none"
                     stroke="currentColor"
@@ -101,7 +101,7 @@ export default function ServicesPage() {
 
       <nav
         aria-label="Services on this page"
-        className="sticky top-20 z-30 border-y border-green-950/[0.12] bg-cream-100/95 backdrop-blur"
+        className="sticky top-20 z-30 border-y border-border bg-surface/95 backdrop-blur"
       >
         <Container>
           <ul className="flex gap-6 overflow-x-auto py-1.5">
@@ -109,7 +109,7 @@ export default function ServicesPage() {
               <li key={offering.title} className="shrink-0">
                 <Link
                   href={`#${anchorId(offering.title)}`}
-                  className="inline-flex items-center whitespace-nowrap py-1.5 text-sm text-green-950/70 hover:text-green-950"
+                  className="inline-flex items-center whitespace-nowrap py-1.5 text-sm text-primary/70 hover:text-primary"
                 >
                   {offering.title}
                 </Link>
@@ -137,26 +137,26 @@ export default function ServicesPage() {
                   />
                   <dl className="mt-10 grid gap-8 lg:grid-cols-3">
                     <div>
-                      <dt className="text-eyebrow font-medium uppercase text-green-900">
+                      <dt className="text-eyebrow font-medium uppercase text-accent">
                         {copy.labels.whatItIs}
                       </dt>
-                      <dd className="mt-3 text-sm leading-relaxed text-green-950/80">
+                      <dd className="mt-3 text-sm leading-relaxed text-primary/78">
                         {offering.whatItIs}
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-eyebrow font-medium uppercase text-green-900">
+                      <dt className="text-eyebrow font-medium uppercase text-accent">
                         {copy.labels.bestFor}
                       </dt>
-                      <dd className="mt-3 text-sm leading-relaxed text-green-950/80">
+                      <dd className="mt-3 text-sm leading-relaxed text-primary/78">
                         {offering.bestFor}
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-eyebrow font-medium uppercase text-green-900">
+                      <dt className="text-eyebrow font-medium uppercase text-accent">
                         {copy.labels.whatWeManage}
                       </dt>
-                      <dd className="mt-3 text-sm leading-relaxed text-green-950/80">
+                      <dd className="mt-3 text-sm leading-relaxed text-primary/78">
                         {offering.whatWeManage}
                       </dd>
                     </div>
@@ -173,3 +173,4 @@ export default function ServicesPage() {
     </main>
   );
 }
+

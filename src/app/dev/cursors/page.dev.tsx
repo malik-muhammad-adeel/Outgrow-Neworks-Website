@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/button";
+﻿import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { siteCopy } from "@/content/site";
 
@@ -14,7 +14,7 @@ function Panel({ cream = false }: { cream?: boolean }) {
 
   return (
     <div
-      className={`${cream ? "on-cream bg-cream-100 text-green-950" : "bg-ink-950 text-cream-100"} min-h-[22rem] rounded-3xl border p-6 ${cream ? "border-green-950/15" : "border-cream-100/15"}`}
+      className={`${cream ? "on-cream bg-surface text-primary" : "bg-primary text-white"} min-h-[22rem] rounded-3xl border p-6 ${cream ? "border-green-950/15" : "border-cream-100/15"}`}
     >
       <h2 className="font-serif text-h3">{cream ? "Cream backgrounds" : "Dark backgrounds"}</h2>
       <p className="mt-3 max-w-prose text-sm opacity-80">Default cursor over this text.</p>
@@ -74,10 +74,10 @@ function Panel({ cream = false }: { cream?: boolean }) {
 
 export default function CursorLabPage() {
   return (
-    <main id="main-content" className="min-h-dvh bg-ink-950 px-6 py-28 text-cream-100">
+    <main id="main-content" className="min-h-dvh bg-primary px-6 py-28 text-white">
       <div className="mx-auto max-w-[1100px]">
         <h1 className="font-serif text-h2">Cursor and spinner test</h1>
-        <p className="mt-4 max-w-prose text-sm text-cream-100/70">
+        <p className="mt-4 max-w-prose text-sm text-white/72">
           Temporary development-only page. Test pointer hotspots, disabled states, and reduced motion.
         </p>
         <div className="mt-10 grid gap-6 lg:grid-cols-2">
@@ -88,3 +88,4 @@ export default function CursorLabPage() {
     </main>
   );
 }
+

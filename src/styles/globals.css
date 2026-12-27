@@ -6,6 +6,7 @@
   --color-background: #F7F9FC;
   --color-dark: #0B1426;
   --color-surface: #FFFFFF;
+  --color-white: #FFFFFF;
   --color-text: #101D35;
   --color-text-muted: #536176;
   --color-border: #DCE3ED;
@@ -50,6 +51,7 @@
   --color-background: #F7F9FC;
   --color-dark: #0B1426;
   --color-surface: #FFFFFF;
+  --color-white: #FFFFFF;
   --color-text: #101D35;
   --color-text-muted: #536176;
   --color-border: #DCE3ED;
@@ -71,7 +73,6 @@ body {
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
-  color: var(--color-primary);
 }
 
 :focus-visible {

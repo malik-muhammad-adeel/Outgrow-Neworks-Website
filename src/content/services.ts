@@ -6,6 +6,8 @@ export type ServiceNavItem = {
   href: string;
   group: ServiceGroup;
   description: string;
+  bestFor?: string;
+  whatWeManage?: string;
 };
 
 export const serviceGroups: { name: ServiceGroup; description: string }[] = [
