@@ -97,6 +97,56 @@ h1, h2, h3, h4, h5, h6 {
     stroke-dashoffset: 0 !important;
   }
 }
+@media (hover: hover) and (pointer: fine) {
+  cursor: url("/cursors/default.svg") 1 1, auto;
+}
+
+a,
+button,
+[role="button"],
+summary,
+label[for],
+select {
+  cursor: url("/cursors/pointer.svg") 11 1, auto;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="url"],
+textarea,
+[contenteditable] {
+  cursor: url("/cursors/text.svg") 16 16, text;
+}
+
+.sr-only,
+[disabled],
+[aria-busy="true"] {
+  cursor: not-allowed !important;
+}
+
+.sr-only::before,
+[disabled]::before,
+[aria-busy="true"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.sr-only:not(:focus-visible),
+[disabled]:not(:focus-visible),
+[aria-busy="true"]:not(:focus-visible) {
+  cursor: inherit;
+}
+
+.sr-only:focus-visible,
+[disabled]:focus-visible,
+[aria-busy="true"]:focus-visible {
+  cursor: not-allowed;
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
