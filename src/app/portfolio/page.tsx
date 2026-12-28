@@ -7,8 +7,7 @@ import { Section } from "@/components/ui/section";
 import {
   portfolioPageCopy,
   portfolioProjects,
-  projectDisciplines,
-  projectIndustries,
+  projectCategories,
 } from "@/content/portfolio";
 import { createPageMetadata } from "@/lib/seo";
 
@@ -33,11 +32,7 @@ export default function PortfolioPage() {
           <h2 id="portfolio-grid-title" className="sr-only">
             {copy.gridHeading}
           </h2>
-          <PortfolioGrid
-            projects={portfolioProjects}
-            disciplines={projectDisciplines}
-            industries={projectIndustries}
-          />
+          <PortfolioGrid projects={portfolioProjects} categories={projectCategories} />
         </Container>
       </Section>
 

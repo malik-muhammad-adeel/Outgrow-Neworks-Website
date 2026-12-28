@@ -40,7 +40,26 @@ export type HomeCopy = {
   services: { eyebrow: string; heading: HeadingCopy; cards: readonly (CardCopy & { href: string })[]; cardLinkLabel: string; linkLabel: string; linkHref: string };
   approach: { eyebrow: string; heading: HeadingCopy; steps: readonly NumberedCopy[] };
   audience: { eyebrow: string; heading: HeadingCopy; items: readonly CardCopy[] };
-  portfolio: { eyebrow: string; heading: HeadingCopy; body: string; linkLabel: string; linkHref: string; cardLinkLabel: string };
+  portfolio: {
+    eyebrow: string;
+    heading: HeadingCopy;
+    body: string;
+    linkLabel: string;
+    linkHref: string;
+    cardLinkLabel: string;
+    shelf: {
+      tabsLabel: string;
+      hint: string;
+      previousLabel: string;
+      nextLabel: string;
+      positionLabel: (position: number, total: number) => string;
+      conceptLabel: string;
+      liveWebsitesSingular: string;
+      liveWebsitesPlural: string;
+      screensSingular: string;
+      screensPlural: string;
+    };
+  };
   pricing: { eyebrow: string; heading: HeadingCopy; body: string; linkLabel: string; linkHref: string; tabLabel: string; cardLinkLabel: string };
   testimonials: { eyebrow: string; heading: HeadingCopy };
   faq: { eyebrow: string; heading: HeadingCopy; linkLabel: string; linkHref: string; items: readonly FaqCopy[] };
@@ -197,7 +216,26 @@ export const siteCopy = {
     services: { eyebrow: "SERVICES", heading: { before: "Ads, builds, and growth systems under one roof." }, cards: [{ title: "Meta Ads", body: "Reach buyers on Facebook and Instagram.", href: "/services/meta-ads" }, { title: "Google Search & Display", body: "Capture demand and stay visible.", href: "/services/google-search-display" }, { title: "Custom Websites", body: "Fast sites built to convert.", href: "/services/custom-websites" }, { title: "Mobile Apps", body: "iOS and Android products built for real use.", href: "/services/mobile-apps" }, { title: "SEO & AI Search", body: "Visibility across search and AI answers.", href: "/services/seo-ai-search" }, { title: "Brand Identity", body: "A brand people recognize and trust.", href: "/services/brand-identity" }], cardLinkLabel: "View service", linkLabel: "All services", linkHref: "/services" },
     approach: { eyebrow: "OUR APPROACH", heading: { before: "A clear process, ", accent: "accountable", after: " to outcomes." }, steps: [{ number: "01", title: "Understand", body: "We learn your business, customers, and goals first." }, { number: "02", title: "Strategize", body: "We plan the right mix of channels and build work." }, { number: "03", title: "Execute", body: "We launch with tracking and quality checks in place." }, { number: "04", title: "Optimize", body: "We improve what works and cut what doesn't." }] },
     audience: { eyebrow: "WHO WE WORK WITH", heading: { before: "Built for businesses that want measurable growth." }, items: [{ title: "Established", body: "Teams with real operations behind the offer." }, { title: "High-value", body: "Products and services where quality leads matter." }, { title: "Investment mindset", body: "Leaders who treat growth work as an investment." }, { title: "Ready to scale", body: "Businesses that want a partner accountable to outcomes." }] },
-    portfolio: { eyebrow: "SELECTED WORK", heading: { before: "Work built to ", accent: "perform." }, body: "A look at the kind of websites, apps, and campaigns we build for growth-focused businesses.", linkLabel: "View all work", linkHref: "/portfolio", cardLinkLabel: "View project" },
+    portfolio: {
+      eyebrow: "SELECTED WORK",
+      heading: { before: "Work built to ", accent: "perform." },
+      body: "Explore live websites, app builds, and self-initiated design concepts from our portfolio.",
+      linkLabel: "View all work",
+      linkHref: "/portfolio",
+      cardLinkLabel: "View project",
+      shelf: {
+        tabsLabel: "Featured projects",
+        hint: "Pick a spine, use the arrow keys, or swipe the preview.",
+        previousLabel: "Previous project",
+        nextLabel: "Next project",
+        positionLabel: (position: number, total: number) => `Project ${position} of ${total}`,
+        conceptLabel: "Concept project",
+        liveWebsitesSingular: "live website",
+        liveWebsitesPlural: "live websites",
+        screensSingular: "screen",
+        screensPlural: "screens",
+      },
+    },
     pricing: { eyebrow: "PACKAGES", heading: { before: "Starting prices for ", accent: "every stage." }, body: "Explore starting prices across advertising, build, and growth packages. Every engagement is scoped to your goals before work begins.", linkLabel: "Compare all packages", linkHref: "/packages", tabLabel: "Package category", cardLinkLabel: "See package details" },
     testimonials: { eyebrow: "CLIENT FEEDBACK", heading: { before: "What it is like to ", accent: "work with us." } },
     faq: {

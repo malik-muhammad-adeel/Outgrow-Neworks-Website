@@ -6,7 +6,7 @@ import { FinalCta } from "@/components/sections/final-cta";
 import { Hero } from "@/components/sections/hero";
 import { Philosophy } from "@/components/sections/philosophy";
 import { PlatformStrip } from "@/components/sections/platform-strip";
-import { PortfolioTeaser } from "@/components/sections/portfolio-teaser";
+import { PortfolioShelf } from "@/components/sections/portfolio-shelf";
 import { ServicesOverview } from "@/components/sections/services-overview";
 import { Testimonials } from "@/components/sections/testimonials";
 import { TextLink } from "@/components/ui/text-link";
@@ -24,7 +24,7 @@ export default function Home() {
       <ServicesOverview />
       <Approach />
       <Audience />
-      <PortfolioTeaser />
+      <PortfolioShelf />
       <PricingPreview />
       <Testimonials />
       <FaqSection
