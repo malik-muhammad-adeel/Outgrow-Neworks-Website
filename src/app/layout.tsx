@@ -2,6 +2,7 @@
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { MotionProvider } from "@/components/layout/motion-provider";
 import { SiteLayout } from "@/components/layout/site-layout";
+import { CustomCursor } from "@/components/ui/custom-cursor";
 import { siteCopy } from "@/content/site";
 import { createPageMetadata, organizationJsonLd } from "@/lib/seo";
 import "@/styles/globals.css";
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <MotionProvider>
           <SiteLayout>{children}</SiteLayout>
         </MotionProvider>
+        <CustomCursor />
       </body>
     </html>
   );

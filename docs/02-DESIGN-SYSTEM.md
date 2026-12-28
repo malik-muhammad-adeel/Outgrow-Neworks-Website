@@ -1,6 +1,6 @@
 # 02 — Design System
 
-Mood: premium, calm, confident. Deep green and cream, with one sage accent. **Colors come from the green concept and the logo only.** The lavender concept is a reference for layout, type style, and text treatment only (ignore its colors).
+Mood: premium, calm, confident. **Deep green and cream with sage accent, plus new brand blue.** Colors come from the green concept and the logo only. The lavender concept is a reference for layout, type style, and text treatment only (ignore its colors).
 
 ## Color tokens (define in `globals.css`, expose to Tailwind)
 | Token | Hex | Use |
@@ -13,6 +13,8 @@ Mood: premium, calm, confident. Deep green and cream, with one sage accent. **Co
 | `sage-200` | `#CBE0CB` | Derived: accent hover |
 | `cream-100` | `#FCF4E3` | Light sections, text on dark, logo on dark |
 | `cream-200` | `#F1E8D2` | Derived: alt surface and borders on cream |
+| `--blue-500` | `#3B82F6` | New brand blue: links, interactive elements, cursors |
+| `--blue-600` | `#2563EB` | Derived: blue hover, active states |
 
 Derived tokens (`green-800`, `sage-200`, `cream-200`) may be tuned by eye; keep them in the same hue family.
 
@@ -39,7 +41,7 @@ Hairline borders: dark `cream-100/12%`, cream `green-950/12%`.
 Container max 1240px; side padding 24px (mobile) / 40px (desktop). Section padding 96px (mobile) to 140px (desktop). Mobile-first. Breakpoints: 390, 768, 1024, 1440 must all look intentional.
 
 ## Shape
-Buttons: pill (fully rounded). Cards: 24px radius, 1px hairline border. No heavy shadows; depth comes from layered surfaces (ink-950 → green-950 → green-900).
+Buttons: pill (fully rounded). Cards: 24px radius, 1px hairline border. No heavy shadows; depth comes from layered surfaces (ink-950 → green-950 → green-900). **Cursor: trailing `--blue-500` ring + dot; `--blue-600` on hover/active.**
 
 ## Components
 - **Button primary (on dark):** sage-300 fill, ink-950 text. Hover: sage-200 + 2px lift + arrow nudges right 3px.

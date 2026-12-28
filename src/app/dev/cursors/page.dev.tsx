@@ -2,12 +2,6 @@
 import { Spinner } from "@/components/ui/spinner";
 import { siteCopy } from "@/content/site";
 
-const cursorFiles = [
-  { file: "default.svg", label: "Default" },
-  { file: "pointer.svg", label: "Pointer" },
-  { file: "text.svg", label: "Text" },
-] as const;
-
 function Panel({ cream = false }: { cream?: boolean }) {
   const sendingLabel = siteCopy.pages.contact.sendingLabel;
   const borderClass = cream ? "border-green-950/20" : "border-cream-100/20";
@@ -17,22 +11,7 @@ function Panel({ cream = false }: { cream?: boolean }) {
       className={`${cream ? "on-cream bg-surface text-primary" : "bg-primary text-white"} min-h-[22rem] rounded-3xl border p-6 ${cream ? "border-green-950/15" : "border-cream-100/15"}`}
     >
       <h2 className="font-serif text-h3">{cream ? "Cream backgrounds" : "Dark backgrounds"}</h2>
-      <p className="mt-3 max-w-prose text-sm opacity-80">Default cursor over this text.</p>
-      <div className="mt-6 flex gap-6">
-        {cursorFiles.map(({ file, label }) => (
-          <div key={file}>
-            <div
-              aria-hidden="true"
-              className="h-8 w-8"
-              style={{
-                backgroundImage: `url("/cursors/${file}")`,
-                backgroundRepeat: "no-repeat",
-              }}
-            />
-            <span className="mt-2 block text-xs opacity-70">{label}</span>
-          </div>
-        ))}
-      </div>
+      <p className="mt-3 max-w-prose text-sm opacity-80">Move over the text to see the ring and dot follower.</p>
       <div className="mt-6 flex flex-wrap items-center gap-3">
         <Button href="/contact" tone={cream ? "cream" : "dark"}>
           Target link
@@ -78,7 +57,7 @@ export default function CursorLabPage() {
       <div className="mx-auto max-w-[1100px]">
         <h1 className="font-serif text-h2">Cursor and spinner test</h1>
         <p className="mt-4 max-w-prose text-sm text-white/72">
-          Temporary development-only page. Test pointer hotspots, disabled states, and reduced motion.
+          Temporary development-only page. Test the ring cursor hover, click, disabled, busy, and reduced-motion states.
         </p>
         <div className="mt-10 grid gap-6 lg:grid-cols-2">
           <Panel />
