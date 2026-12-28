@@ -24,7 +24,7 @@ const jsonLd = JSON.stringify(organizationJsonLd()).replace(/</g, "\\u003c");
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} ${plusJakarta.variable} h-full`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${inter.variable} ${plusJakarta.variable} h-full`}>
       <body className="min-h-full bg-background font-sans text-text antialiased">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
         <a

@@ -1,222 +1,263 @@
 import Link from "next/link";
+import { STAGGER } from "@/components/motion/config";
 import { Reveal } from "@/components/motion/reveal";
+import { FaqSection } from "@/components/sections/faq-section";
+import { FinalCta } from "@/components/sections/final-cta";
 import { AccentHeading } from "@/components/ui/accent-heading";
 import { Container } from "@/components/ui/container";
 import { PageHeading } from "@/components/ui/page-heading";
 import { Section } from "@/components/ui/section";
+import { Tabs } from "@/components/ui/tabs";
+import {
+  packageComparisonMarkers,
+  packagesPageCopy,
+  type ComparisonGroupCopy,
+  type PackageCopy,
+} from "@/content/packages";
 import { createPageMetadata } from "@/lib/seo";
 
-function Tab({
-  tab,
-  tabLabel,
-}: {
-  tab: "Advertise" | "Build" | "Grow";
-  tabLabel: string;
-}) {
-  // Inline package data for each tab
-  const tabPackages = {
-    Advertise: [
-      {
-        name: "Meta Ads",
-        priceFrom: "$800",
-        priceMonthly: true,
-        features: [
-          "Facebook and Instagram campaigns built around buyers",
-          "Audience strategy and creative direction",
-          "Monitoring and optimization of campaign performance",
-          "Monthly reporting tied to business outcomes"
-        ],
-        bestFor: "Businesses with a clear customer profile",
-        whatWeManage: "Audience strategy, creative direction, campaign structure"
-      },
-      {
-        name: "Google Search",
-        priceFrom: "$1000",
-        priceMonthly: true,
-        features: [
-          "Search and display campaigns that capture demand",
-          "Keyword and intent research, ads, landing alignment",
-          "Tracking and optimization setup",
-          "Monthly performance reporting"
-        ],
-        bestFor: "Businesses with buyers actively searching",
-        whatWeManage: "Keyword and intent research, ads, landing alignment"
-      },
-      {
-        name: "YouTube Ads",
-        priceFrom: "$800",
-        priceMonthly: true,
-        features: [
-          "Video campaigns that build trust before conversation",
-          "Audience targeting and creative direction",
-          "Campaign setup, tracking, and optimization",
-          "Monthly performance reporting"
-        ],
-        bestFor: "Businesses with a story to explain",
-        whatWeManage: "Audience targeting, creative direction, campaign setup"
-      }
-    ],
-    Build: [
-      {
-        name: "Custom Websites",
-        priceFrom: "$799",
-        priceMonthly: false,
-        features: [
-          "Fast, custom-built sites made to convert",
-          "Professional design and development from discovery to launch",
-          "Full site build includes discovery, strategy, and implementation",
-          "One-time setup fee"
-        ],
-        bestFor: "Businesses needing a professional online presence",
-        whatWeManage: "Full site build from discovery to launch"
-      },
-      {
-        name: "WordPress",
-        priceFrom: "$749",
-        priceMonthly: true,
-        features: [
-          "Flexible CMS and store builds on proven platforms",
-          "Content management system setup and configuration",
-          "Ongoing monthly management and updates",
-          "Plugin and extension selection"
-        ],
-        bestFor: "Businesses needing a CMS-based website",
-        whatWeManage: "CMS setup, content migration, and ongoing management"
-      },
-      {
-        name: "iOS Android Apps",
-        priceFrom: "$1749",
-        priceMonthly: false,
-        features: [
-          "Mobile products designed for real use",
-          "iOS or Android development from concept to store launch",
-          "Full app build includes UI/UX, development, and testing",
-          "One-time setup fee"
-        ],
-        bestFor: "Businesses needing iOS or Android mobile products",
-        whatWeManage: "Full app build from concept to store launch"
-      }
-    ],
-    Grow: [
-      {
-        name: "SEO AI Search",
-        priceFrom: "$749",
-        priceMonthly: true,
-        features: [
-          "Organic visibility across search and AI answers",
-          "Keyword research and AI optimization",
-          "Monthly monitoring and optimization",
-          "Performance reporting in plain language"
-        ],
-        bestFor: "Businesses wanting visibility in search and AI answers",
-        whatWeManage: "Keyword research, AI optimization, and ongoing monitoring"
-      },
-      {
-        name: "Social Media Management",
-        priceFrom: "",
-        priceMonthly: true,
-        features: [
-          "Consistent social presence with a clear point of view",
-          "Content calendar and posting schedule",
-          "Community management and engagement",
-          "Monthly performance reporting"
-        ],
-        bestFor: "Businesses wanting a consistent social media presence",
-        whatWeManage: "Content calendar, posting, and community management"
-      },
-      {
-        name: "2D Animation Motion",
-        priceFrom: "",
-        priceMonthly: false,
-        features: [
-          "Motion that explains, launches, and stands out",
-          "Storyboard, animation production, and video delivery",
-          "One-time delivery project"
-        ],
-        bestFor: "Businesses wanting expressive motion design",
-        whatWeManage: "Storyboard, animation production, and ongoing motion updates"
-      }
-    ],
-  }[tab];
+const copy = packagesPageCopy;
+const sectionOffset = "scroll-mt-[calc(var(--header-height)+3rem)]";
 
-  // Build list items separately to avoid JSX parsing issues
-  const listItems = tabPackages.map((pkg) => (
-    <li key={pkg.name} className="rounded-3xl border border-border bg-surface p-6 transition-colors hover:border-primary/30">
-      <p className="text-eyebrow font-medium uppercase text-accent/80">{pkg.name}</p>
-      <p className="mt-2 text-lg font-medium">
-        {pkg.priceFrom}{pkg.priceMonthly ? " / month" : pkg.priceFrom === "" ? " (Get a quote)" : ""}
-      </p>
-      <ul className="mt-4 space-y-3">
-        {pkg.features.map((feature) => (
-          <li key={feature} className="text-sm text-primary/70">
-            • {feature}
-          </li>
-        ))}
-        {pkg.bestFor && <p className="mt-3 text-xs text-primary/60">{pkg.bestFor}</p>}
-        {pkg.whatWeManage && <p className="mt-2 text-xs text-primary/60">{pkg.whatWeManage}</p>}
-      </ul>
-    </li>
-  ));
+export const metadata = createPageMetadata("/packages", copy.seo);
+
+function priceLabel(pkg: PackageCopy) {
+  if (!pkg.priceFrom) return copy.priceFallback;
+  return `${pkg.priceFrom}${pkg.priceMonthly ? copy.priceSuffix.monthly : copy.priceSuffix.oneTime}`;
+}
+
+function ComparisonTable({ group }: { group: ComparisonGroupCopy }) {
+  const { comparison, labels } = copy;
 
   return (
-    <Section variant="cream" labelledBy={`tab-${tab}-title`}>
-      <Container>
-        <Reveal>
-          <p className="text-eyebrow font-medium uppercase text-accent">{tabLabel}</p>
-<AccentHeading
-  tone="cream"
-  copy={{ before: tabLabel, accent: "", after: " Packages" }}
->
-</AccentHeading>
-        </Reveal>
-        <ul className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {listItems}
-        </ul>
-      </Container>
-    </Section>
+    <div className="relative overflow-x-auto rounded-3xl border border-border bg-surface">
+      <table className="w-full min-w-[46rem] border-collapse text-left text-sm">
+        <caption className="sr-only">
+          {comparison.caption}: {group.tab}
+        </caption>
+        <thead>
+          <tr className="border-b border-border bg-background/70">
+            <th scope="col" className="w-[21%] px-5 py-4">
+              <span className="sr-only">{comparison.criteriaLabel}</span>
+            </th>
+            {group.columns.map((column) => (
+              <th key={column} scope="col" className="px-5 py-4 font-serif text-base text-primary">
+                {column}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {group.rows.map((row) => (
+            <tr key={row.label} className="border-b border-border last:border-b-0">
+              <th scope="row" className="px-5 py-4 align-top font-medium text-primary">
+                {row.label}
+              </th>
+              {row.values.map((value, index) => (
+                <td key={`${row.label}-${index}`} className="px-5 py-4 align-top text-primary/78">
+                  {value === packageComparisonMarkers.included ? (
+                    <span className="inline-flex items-center gap-2 text-primary">
+                      <svg
+                        aria-hidden="true"
+                        className="h-4 w-4 shrink-0 text-accent"
+                        viewBox="0 0 20 20"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.75"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <path d="M4 10.5l4 4 8-9" />
+                      </svg>
+                      {labels.included}
+                    </span>
+                  ) : value === packageComparisonMarkers.notIncluded ? (
+                    <>
+                      <span aria-hidden="true">{value}</span>
+                      <span className="sr-only">{labels.notIncluded}</span>
+                    </>
+                  ) : (
+                    value
+                  )}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 
 export default function PackagesPage() {
+  const comparisonItems = copy.comparison.groups.map((group) => ({
+    id: group.tab.toLowerCase(),
+    label: group.tab,
+    content: <ComparisonTable group={group} />,
+  }));
+
+  const jumpLinks = [
+    { href: "#packages-advertise", label: copy.nav.packages },
+    { href: "#compare", label: copy.nav.compare },
+    { href: "#standards", label: copy.nav.standards },
+    { href: "#add-ons", label: copy.nav.addOns },
+    { href: "#faqs", label: copy.nav.faqs },
+  ];
+
   return (
     <main id="main-content" className="min-h-dvh">
       <Section className="pt-40 lg:pt-48">
         <Container>
           <Reveal>
-            <PageHeading copy={{ before: "Service Packages", accent: "for your business" }} />
-            <p className="mt-8 max-w-[62ch] text-body text-white/76">
-              Outgrow Networks builds and grows digital systems for businesses that want clear outcomes.
-            </p>
+            <PageHeading copy={copy.h1} />
+            <p className="mt-8 max-w-[62ch] text-body text-white/76">{copy.intro}</p>
           </Reveal>
         </Container>
       </Section>
 
-      <Section className="pt-24">
+      <nav
+        aria-label={copy.navLabel}
+        className="sticky top-[var(--header-height)] z-30 border-y border-border bg-surface/95 backdrop-blur"
+      >
         <Container>
-          <Reveal>
-            <h2 className="text-2xl font-bold mb-6">Advertise</h2>
-            <Tab tab="Advertise" tabLabel="Advertise" />
+          <ul className="flex gap-6 overflow-x-auto py-1.5">
+            {jumpLinks.map((link) => (
+              <li key={link.href} className="shrink-0">
+                <Link
+                  href={link.href}
+                  className="inline-flex items-center whitespace-nowrap py-1.5 text-sm text-primary/70 hover:text-primary"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </nav>
+
+      {copy.groups.map((group, index) => {
+        const id = `packages-${group.tab.toLowerCase()}`;
+        const titleId = `${id}-title`;
+        const variant = index % 2 === 0 ? "cream" : "cream-alt";
+
+        return (
+          <Section key={group.tab} id={id} variant={variant} labelledBy={titleId} className={sectionOffset}>
+            <Container>
+              <Reveal>
+                <AccentHeading id={titleId} tone="cream" copy={group.heading} className="max-w-[24ch]" />
+                <p className="mt-4 max-w-[56ch] text-body text-primary/78">{group.description}</p>
+              </Reveal>
+              <ul className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {group.packages.map((pkg, packageIndex) => (
+                  <Reveal
+                    as="li"
+                    key={pkg.name}
+                    delay={packageIndex * STAGGER}
+                    className="flex flex-col rounded-3xl border border-border bg-surface p-6 transition-colors hover:border-primary/30 lg:p-7"
+                  >
+                    <h3 className="text-eyebrow font-semibold uppercase text-accent">{pkg.name}</h3>
+                    <p className={`mt-3 font-serif text-primary ${pkg.priceFrom ? "text-4xl" : "text-2xl"}`}>
+                      {priceLabel(pkg)}
+                    </p>
+                    <ul className="mt-6 space-y-3">
+                      {pkg.features.map((feature) => (
+                        <li key={feature} className="flex gap-3 text-sm leading-relaxed text-primary/78">
+                          <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                          <span>{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="mt-auto pt-6">
+                      <div className="space-y-2 border-t border-border pt-5 text-xs leading-relaxed text-text-muted">
+                        <p>
+                          <span className="font-semibold text-primary">{copy.labels.bestFor}:</span>{" "}
+                          {pkg.bestFor}
+                        </p>
+                        <p>
+                          <span className="font-semibold text-primary">{copy.labels.whatWeManage}:</span>{" "}
+                          {pkg.whatWeManage}
+                        </p>
+                      </div>
+                    </div>
+                  </Reveal>
+                ))}
+              </ul>
+            </Container>
+          </Section>
+        );
+      })}
+
+      <Section id="compare" variant="cream-alt" labelledBy="compare-title" className={sectionOffset}>
+        <Container>
+          <Reveal className="max-w-[44rem]">
+            <p className="text-eyebrow font-medium uppercase text-accent">{copy.comparison.eyebrow}</p>
+            <AccentHeading id="compare-title" copy={copy.comparison.heading} tone="cream" className="mt-5" />
+            <p className="mt-5 max-w-[56ch] text-body text-primary/78">{copy.comparison.body}</p>
           </Reveal>
+          <Tabs label={copy.comparison.tabLabel} items={comparisonItems} className="mt-10" />
         </Container>
       </Section>
 
-      <Section className="pt-24">
+      <Section id="standards" variant="dark" labelledBy="standards-title" className={sectionOffset}>
         <Container>
-          <Reveal>
-            <h2 className="text-2xl font-bold mb-6">Build</h2>
-            <Tab tab="Build" tabLabel="Build" />
+          <Reveal className="max-w-[44rem]">
+            <p className="text-eyebrow font-medium uppercase text-[#9EC2F0]">{copy.standards.eyebrow}</p>
+            <AccentHeading id="standards-title" copy={copy.standards.heading} className="mt-5" />
+            <p className="mt-5 max-w-[56ch] text-body text-white/76">{copy.standards.body}</p>
           </Reveal>
+          <ul className="mt-12 grid gap-4 md:grid-cols-3">
+            {copy.standards.items.map((item, index) => (
+              <Reveal
+                as="li"
+                key={item.title}
+                delay={index * STAGGER}
+                className="rounded-3xl border border-white/10 bg-white/5 p-6 lg:p-7"
+              >
+                <span className="text-eyebrow font-medium text-[#9EC2F0]">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <h3 className="mt-5 font-serif text-h3 text-white">{item.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-white/72">{item.body}</p>
+              </Reveal>
+            ))}
+          </ul>
         </Container>
       </Section>
 
-      <Section className="pt-24">
+      <Section id="add-ons" variant="cream" labelledBy="add-ons-title" className={sectionOffset}>
         <Container>
-          <Reveal>
-            <h2 className="text-2xl font-bold mb-6">Grow</h2>
-            <Tab tab="Grow" tabLabel="Grow" />
+          <Reveal className="max-w-[44rem]">
+            <p className="text-eyebrow font-medium uppercase text-accent">{copy.addOns.eyebrow}</p>
+            <AccentHeading id="add-ons-title" copy={copy.addOns.heading} tone="cream" className="mt-5" />
+            <p className="mt-5 max-w-[56ch] text-body text-primary/78">{copy.addOns.body}</p>
           </Reveal>
+          <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {copy.addOns.items.map((item, index) => (
+              <Reveal
+                as="li"
+                key={item.name}
+                delay={index * STAGGER}
+                className="flex flex-col rounded-3xl border border-border bg-surface p-6"
+              >
+                <p className="text-eyebrow font-semibold uppercase text-accent">{item.priceLabel}</p>
+                <h3 className="mt-4 font-serif text-[1.35rem] leading-snug text-primary">{item.name}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-primary/72">{item.body}</p>
+              </Reveal>
+            ))}
+          </ul>
         </Container>
       </Section>
+
+      <FaqSection
+        id="faqs"
+        variant="cream-alt"
+        eyebrow={copy.faqs.eyebrow}
+        heading={copy.faqs.heading}
+        items={copy.faqs.items}
+        className={sectionOffset}
+      />
+
+      <FinalCta />
     </main>
   );
 }

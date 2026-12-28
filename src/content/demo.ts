@@ -8,7 +8,7 @@ export const demoPhone = "(212) 555-0148";
 export const demoSocials = [{ label: "Facebook", href: "https://facebook.com/outgrownetworks" }, { label: "Instagram", href: "https://instagram.com/outgrownetworks" }, { label: "Twitter", href: "https://twitter.com/outgrownetworks" }] as const;
 
 // DEMO [PLACEHOLDER: ~150-char description]
-export const demoSeoDescription = "Performance advertising for established U.S. businesses. Paid media on Meta, Google, YouTube, TikTok, and LinkedIn, measured by business outcomes.";
+export const demoSeoDescription = "Outgrow Networks helps businesses run paid media, build fast websites and apps, and grow with search and brand systems.";
 
 // DEMO [PLACEHOLDER: 1200x630 image]
 export const demoOgImage = "/opengraph-image";
@@ -42,3 +42,43 @@ export const demoStatLabel = "qualified leads";
 
 // DEMO [PLACEHOLDER: verified client result]
 export const demoStatCaption = "Across a 90-day paid media engagement";
+
+// DEMO [PLACEHOLDER: verified client testimonials with permission to publish]
+export const demoTestimonials = [
+  {
+    quote:
+      "They rebuilt our campaigns around the services we actually want to sell. The monthly report finally tells us something useful.",
+    name: "Dana Whitfield",
+    role: "Owner, home services company",
+  },
+  {
+    quote:
+      "The new site loads fast, reads clearly, and makes it easy for patients to book. Our front desk noticed the difference in the first week.",
+    name: "Priya Raman",
+    role: "Practice manager, dental clinic",
+  },
+  {
+    quote:
+      "They told us which channel not to spend on. That honesty is why we have kept working with them.",
+    name: "Marcus Bell",
+    role: "Founder, B2B software company",
+  },
+  {
+    quote:
+      "Clear scope, clear price, no surprises. The build landed on the date they gave us.",
+    name: "Elena Sokolova",
+    role: "Operations lead, professional services firm",
+  },
+  {
+    quote:
+      "Our search visibility has grown steadily, and we can see exactly which pages are doing the work.",
+    name: "Tom Gallagher",
+    role: "General manager, plumbing company",
+  },
+  {
+    quote:
+      "They explain design decisions in plain language and always tie them back to what customers need to do.",
+    name: "Aisha Bello",
+    role: "Brand manager, retail brand",
+  },
+] as const;

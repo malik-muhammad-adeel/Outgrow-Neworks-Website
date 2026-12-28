@@ -13,6 +13,7 @@ export function Footer() {
   const [open, setOpen] = useState<Panel>("project");
   const footerLinks = [
     ...siteCopy.header.nav,
+    { label: siteCopy.footer.whiteLabelLabel, href: "/white-label" },
     { label: siteCopy.footer.privacyLabel, href: "/privacy" },
     { label: siteCopy.footer.termsLabel, href: "/terms" },
   ];

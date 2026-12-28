@@ -53,13 +53,13 @@ export async function sendLead(payload: LeadPayload) {
   ].join("\n");
 
   const html = [
-    '<div style="font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#012815;line-height:1.5">',
+    '<div style="font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#101D35;line-height:1.5">',
     '<h1 style="font-size:20px;margin:0 0 16px">New strategy call request</h1>',
     '<table cellpadding="0" cellspacing="0" style="border-collapse:collapse;width:100%">',
     rows
       .map(
         (row) =>
-          `<tr><td style="padding:8px 12px 8px 0;color:#0B4A31;vertical-align:top"><strong>${escapeHtml(
+          `<tr><td style="padding:8px 12px 8px 0;color:#101D35;vertical-align:top"><strong>${escapeHtml(
             row.label,
           )}</strong></td><td style="padding:8px 0;white-space:pre-wrap">${escapeHtml(
             row.value,
@@ -67,7 +67,7 @@ export async function sendLead(payload: LeadPayload) {
       )
       .join(""),
     "</table>",
-    `<p style="margin:16px 0 0;color:#0B4A31;font-size:12px">Received ${escapeHtml(
+    `<p style="margin:16px 0 0;color:#536176;font-size:12px">Received ${escapeHtml(
       payload.receivedAt,
     )}</p>`,
     "</div>",

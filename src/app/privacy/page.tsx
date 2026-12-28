@@ -1,33 +1,13 @@
-﻿import { Reveal } from "@/components/motion/reveal";
-import { Container } from "@/components/ui/container";
-import { PageHeading } from "@/components/ui/page-heading";
-import { Section } from "@/components/ui/section";
-import { siteCopy } from "@/content/site";
+﻿import { LegalDocument } from "@/components/sections/legal-document";
+import { privacyCopy } from "@/content/legal";
 import { createPageMetadata } from "@/lib/seo";
 
-const copy = siteCopy.pages.privacy;
-
-export const metadata = createPageMetadata("/privacy", copy.seo);
+export const metadata = createPageMetadata("/privacy", privacyCopy.seo);
 
 export default function PrivacyPage() {
   return (
     <main id="main-content" className="min-h-dvh">
-      <Section className="pt-40 lg:pt-48">
-        <Container>
-          <Reveal>
-            <PageHeading copy={copy.h1} />
-          </Reveal>
-        </Container>
-      </Section>
-
-      <Section variant="cream" id="privacy-policy">
-        <Container>
-          <Reveal>
-            <p className="max-w-[72ch] text-body text-primary/78">{copy.intro}</p>
-          </Reveal>
-        </Container>
-      </Section>
+      <LegalDocument copy={privacyCopy} />
     </main>
   );
 }
-

@@ -51,7 +51,7 @@ export function ServicesOverview() {
                 href={card.href}
                 className="group flex h-full flex-col rounded-3xl border border-border bg-surface p-6 transition-colors hover:border-primary/30 hover:bg-background focus-visible:border-primary/30 lg:p-7"
               >
-                <p className="text-eyebrow font-medium text-accent/80">
+                <p className="text-eyebrow font-medium text-accent">
                   {String(index + 1).padStart(2, "0")}
                 </p>
                 <h3 className="mt-6 font-serif text-h3 text-primary">{card.title}</h3>

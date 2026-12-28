@@ -2,7 +2,7 @@
 
 @theme {
   --color-primary: #101D35;
-  --color-accent: #4D83C5;
+  --color-accent: #2F63A8;
   --color-background: #F7F9FC;
   --color-dark: #0B1426;
   --color-surface: #FFFFFF;
@@ -10,7 +10,7 @@
   --color-text: #101D35;
   --color-text-muted: #536176;
   --color-border: #DCE3ED;
-  --color-accent-hover: #376BAE;
+  --color-accent-hover: #24508A;
   --color-focus: #4D83C5;
   --blue-500: #3B82F6;
   --blue-600: #2563EB;
@@ -21,9 +21,9 @@
   /* Compatibility aliases for existing components during rebuild */
   --color-ink-950: #101D35;
   --color-green-950: #101D35;
-  --color-green-900: #4D83C5;
-  --color-green-800: #376BAE;
-  --color-sage-300: #4D83C5;
+  --color-green-900: #2F63A8;
+  --color-green-800: #24508A;
+  --color-sage-300: #2F63A8;
   --color-sage-200: #DCECFB;
   --color-cream-100: #F7F9FC;
   --color-cream-200: #EEF3F9;
@@ -48,8 +48,9 @@
 }
 
 :root {
+  --header-height: 142px;
   --color-primary: #101D35;
-  --color-accent: #4D83C5;
+  --color-accent: #2F63A8;
   --color-background: #F7F9FC;
   --color-dark: #0B1426;
   --color-surface: #FFFFFF;
@@ -57,7 +58,7 @@
   --color-text: #101D35;
   --color-text-muted: #536176;
   --color-border: #DCE3ED;
-  --color-accent-hover: #376BAE;
+  --color-accent-hover: #24508A;
   --color-focus: #4D83C5;
   --blue-500: #3B82F6;
   --blue-600: #2563EB;

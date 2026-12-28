@@ -1,10 +1,15 @@
+import { FaqSection } from "@/components/sections/faq-section";
+import { PricingPreview } from "@/components/sections/pricing-preview";
 import { Approach } from "@/components/sections/approach";
 import { Audience } from "@/components/sections/audience";
 import { FinalCta } from "@/components/sections/final-cta";
 import { Hero } from "@/components/sections/hero";
 import { Philosophy } from "@/components/sections/philosophy";
 import { PlatformStrip } from "@/components/sections/platform-strip";
+import { PortfolioTeaser } from "@/components/sections/portfolio-teaser";
 import { ServicesOverview } from "@/components/sections/services-overview";
+import { Testimonials } from "@/components/sections/testimonials";
+import { TextLink } from "@/components/ui/text-link";
 import { siteCopy } from "@/content/site";
 import { createPageMetadata } from "@/lib/seo";
 
@@ -19,6 +24,20 @@ export default function Home() {
       <ServicesOverview />
       <Approach />
       <Audience />
+      <PortfolioTeaser />
+      <PricingPreview />
+      <Testimonials />
+      <FaqSection
+        id="home-faq"
+        variant="cream"
+        eyebrow={siteCopy.home.faq.eyebrow}
+        heading={siteCopy.home.faq.heading}
+        items={siteCopy.home.faq.items}
+      >
+        <TextLink href={siteCopy.home.faq.linkHref} tone="cream">
+          {siteCopy.home.faq.linkLabel}
+        </TextLink>
+      </FaqSection>
       <FinalCta />
     </main>
   );

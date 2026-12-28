@@ -30,6 +30,20 @@ export function Header() {
   const menuRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const servicesRef = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+    const syncHeight = () => {
+      document.documentElement.style.setProperty("--header-height", `${Math.round(header.getBoundingClientRect().height)}px`);
+    };
+    syncHeight();
+    const observer = new ResizeObserver(syncHeight);
+    observer.observe(header);
+    window.addEventListener("resize", syncHeight);
+    return () => { observer.disconnect(); window.removeEventListener("resize", syncHeight); };
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -69,11 +83,11 @@ export function Header() {
   const nav = siteCopy.header.nav.filter((i) => i.label !== "Services");
 
   return (
-    <header className="sticky top-0 z-50">
+    <header ref={headerRef} className="sticky top-0 z-50">
       <div className="border-b border-white/10 bg-primary text-white">
         <Container className="flex min-h-11 items-center justify-between gap-4 py-2 text-xs sm:text-sm">
           <p className="text-white/80">{siteCopy.announcement.text}</p>
-          <Link href={siteCopy.announcement.href} className="inline-flex min-h-11 items-center font-semibold text-[#B9D7FF] hover:text-white">
+          <Link href={siteCopy.announcement.href} onClick={() => { setMenuOpen(false); setDesktopServicesOpen(false); }} className="inline-flex min-h-11 shrink-0 items-center whitespace-nowrap font-semibold text-[#B9D7FF] hover:text-white">
             {siteCopy.announcement.ctaLabel}
           </Link>
         </Container>
@@ -81,15 +95,15 @@ export function Header() {
 
       <div className={`border-b transition-colors ${scrolled || menuOpen ? "border-border/80 bg-background/95 backdrop-blur" : "border-transparent bg-background/90"}`}>
         <Container className="flex h-20 items-center justify-between gap-4">
-          <Link href="/" aria-label={siteCopy.global.brandName} className="inline-flex min-h-11 items-center text-primary">
+          <Link href="/" aria-label={siteCopy.global.brandName} onClick={() => { setMenuOpen(false); setDesktopServicesOpen(false); }} className="inline-flex min-h-11 shrink-0 items-center text-primary">
             <Logo />
           </Link>
 
-          <nav aria-label={siteCopy.header.primaryLabel} className="hidden items-center gap-1 lg:flex">
+          <nav aria-label={siteCopy.header.primaryLabel} className="hidden items-center gap-1 xl:flex">
             <div ref={servicesRef} className="relative" onMouseEnter={() => setDesktopServicesOpen(true)} onMouseLeave={() => setDesktopServicesOpen(false)}>
               <button
                 type="button"
-                className={`inline-flex min-h-11 items-center gap-1.5 px-3 text-sm font-medium transition-colors ${isActive("/services") ? "text-accent" : "text-primary/80 hover:text-primary"}`}
+                className={`inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap px-3 text-sm font-medium transition-colors ${isActive("/services") ? "text-accent" : "text-primary/80 hover:text-primary"}`}
                 aria-expanded={desktopServicesOpen}
                 aria-haspopup="true"
                 onClick={() => setDesktopServicesOpen((v) => !v)}
@@ -127,24 +141,24 @@ export function Header() {
             </div>
 
             {nav.map((item) => (
-              <Link key={item.href} href={item.href} aria-current={isActive(item.href) ? "page" : undefined} className={`inline-flex min-h-11 items-center px-3 text-sm font-medium transition-colors ${isActive(item.href) ? "text-accent" : "text-primary/80 hover:text-primary"}`}>
+              <Link key={item.href} href={item.href} aria-current={isActive(item.href) ? "page" : undefined} className={`inline-flex min-h-11 items-center whitespace-nowrap px-3 text-sm font-medium transition-colors ${isActive(item.href) ? "text-accent" : "text-primary/80 hover:text-primary"}`}>
                 {item.label}
               </Link>
             ))}
           </nav>
 
-          <div className="hidden lg:block">
-            <Button href="/contact" tone="cream">{siteCopy.global.navCta}</Button>
+          <div className="hidden xl:block">
+            <Button href="/contact" tone="cream" className="whitespace-nowrap">{siteCopy.global.navCta}</Button>
           </div>
 
-          <button ref={toggleRef} type="button" className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-primary/20 text-primary lg:hidden" aria-label={menuOpen ? siteCopy.header.closeMenuLabel : siteCopy.header.openMenuLabel} aria-expanded={menuOpen} aria-controls="site-mobile-menu" onClick={() => setMenuOpen((open) => !open)}>
+          <button ref={toggleRef} type="button" className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-primary/20 text-primary xl:hidden" aria-label={menuOpen ? siteCopy.header.closeMenuLabel : siteCopy.header.openMenuLabel} aria-expanded={menuOpen} aria-controls="site-mobile-menu" onClick={() => setMenuOpen((open) => !open)}>
             <MenuIcon open={menuOpen} />
           </button>
         </Container>
       </div>
 
       {menuOpen ? (
-        <div id="site-mobile-menu" ref={menuRef} aria-label={siteCopy.header.menuLabel} className="fixed inset-0 top-[calc(2.75rem+5rem)] z-40 overflow-y-auto bg-background px-6 pb-10 lg:hidden">
+        <div id="site-mobile-menu" ref={menuRef} aria-label={siteCopy.header.menuLabel} className="fixed inset-x-0 bottom-0 top-[var(--header-height)] z-40 overflow-y-auto bg-background px-6 pb-10 xl:hidden">
           <nav aria-label={siteCopy.header.menuLabel} className="flex flex-col">
             <div className="border-b border-border">
               <button type="button" className="flex min-h-11 w-full items-center justify-between py-4 font-serif text-[1.75rem] text-primary" aria-expanded={mobileServicesOpen} onClick={() => setMobileServicesOpen((v) => !v)}>

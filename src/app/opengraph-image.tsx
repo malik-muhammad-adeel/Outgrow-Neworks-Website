@@ -15,12 +15,12 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#012815",
-          color: "#FCF4E3",
+          backgroundColor: "#101D35",
+          color: "#F7F9FC",
           padding: "80px",
         }}
       >
-        <svg width="150" height="140" viewBox="0 0 807 752" fill="#FCF4E3">
+        <svg width="150" height="140" viewBox="0 0 807 752" fill="#F7F9FC">
           <path d="M0 0H807V752H720V267L540 87H0Z" />
           <path d="M0 187H516L642 313V752H555V394L418 257H0Z" />
           <path d="M0 347H388L473 432V752H386V523L280 417H0Z" />
@@ -29,7 +29,7 @@ export default function OpengraphImage() {
           <div style={{ fontSize: "84px", letterSpacing: "-0.03em" }}>
             {siteCopy.global.brandName}
           </div>
-          <div style={{ fontSize: "34px", color: "#B2D0B2" }}>
+          <div style={{ fontSize: "34px", color: "#9EC2F0" }}>
             {siteCopy.global.seo.ogTagline}
           </div>
         </div>

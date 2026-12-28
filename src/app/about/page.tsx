@@ -19,7 +19,6 @@ export default function AboutPage() {
         <Container>
           <Reveal>
             <PageHeading copy={copy.h1} />
-            <p className="mt-8 max-w-[62ch] text-body text-white/76">{copy.intro}</p>
           </Reveal>
         </Container>
       </Section>

@@ -50,7 +50,7 @@ export function organizationJsonLd() {
     "@type": "Organization",
     name: siteCopy.global.brandName,
     url: absoluteUrl("/"),
-    logo: absoluteUrl("/brand/logo-mark-green.svg"),
+    logo: absoluteUrl("/brand/logo-mark-navy.svg"),
     description: siteCopy.global.footerLine,
     email: siteCopy.global.footerContact.email,
     telephone: siteCopy.global.footerContact.phone,

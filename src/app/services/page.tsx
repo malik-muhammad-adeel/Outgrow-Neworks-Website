@@ -1,5 +1,6 @@
 ﻿import Link from "next/link";
 import { Fragment } from "react";
+import { STAGGER } from "@/components/motion/config";
 import { Reveal } from "@/components/motion/reveal";
 import { FinalCta } from "@/components/sections/final-cta";
 import { AccentHeading } from "@/components/ui/accent-heading";
@@ -7,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { PageHeading } from "@/components/ui/page-heading";
 import { Section } from "@/components/ui/section";
+import { servicesByGroup } from "@/content/services";
 import { siteCopy } from "@/content/site";
 import { createPageMetadata } from "@/lib/seo";
 
@@ -14,12 +16,25 @@ const copy = siteCopy.pages.services;
 
 export const metadata = createPageMetadata("/services", copy.seo);
 
-function slug(title: string) {
-  return title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+function groupId(name: string) {
+  return `group-${name.toLowerCase()}`;
 }
 
-function anchorId(title: string) {
-  return `offering-${slug(title)}`;
+function CardArrow() {
+  return (
+    <svg
+      aria-hidden="true"
+      className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1 group-focus-visible:translate-x-1"
+      viewBox="0 0 20 20"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M4 10h12M11 5l5 5-5 5" />
+    </svg>
+  );
 }
 
 function ServicesInterlude() {
@@ -48,70 +63,29 @@ export default function ServicesPage() {
       <Section className="pt-40 lg:pt-48">
         <Container>
           <Reveal>
-            <PageHeading copy={copy.h1} />
+            <p className="text-eyebrow font-medium uppercase text-[#9EC2F0]">{copy.index.eyebrow}</p>
+            <PageHeading copy={copy.h1} className="mt-5" />
             <p className="mt-8 max-w-[62ch] text-body text-white/76">{copy.intro}</p>
           </Reveal>
         </Container>
       </Section>
 
-      <Section variant="cream" labelledBy="services-index-title">
-        <Container>
-          <Reveal>
-            <p className="text-eyebrow font-medium uppercase text-accent">
-              {copy.index.eyebrow}
-            </p>
-            <AccentHeading
-              id="services-index-title"
-              copy={copy.index.heading}
-              tone="cream"
-              className="mt-5 max-w-[30ch]"
-            />
-          </Reveal>
-          <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {copy.offerings.map((offering, index) => (
-              <li key={offering.title}>
-                <Link
-                  href={`#${anchorId(offering.title)}`}
-                  className="group flex h-full items-center justify-between gap-4 rounded-2xl border border-border bg-[#EEF3F9]/50 px-5 py-4 transition-colors hover:border-primary/30 hover:bg-[#EEF3F9]"
-                >
-                  <span className="flex items-baseline gap-3">
-                    <span className="text-eyebrow font-medium text-accent/80">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <span className="text-sm font-medium text-primary">{offering.title}</span>
-                  </span>
-                  <svg
-                    aria-hidden="true"
-                    className="h-4 w-4 shrink-0 text-accent/70 transition-transform duration-200 group-hover:translate-y-0.5"
-                    viewBox="0 0 20 20"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M10 4v12M5 11l5 5 5-5" />
-                  </svg>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </Section>
-
       <nav
-        aria-label="Services on this page"
-        className="sticky top-20 z-30 border-y border-border bg-surface/95 backdrop-blur"
+        aria-label={copy.index.navLabel}
+        className="sticky top-[var(--header-height)] z-30 border-y border-border bg-surface/95 backdrop-blur"
       >
         <Container>
           <ul className="flex gap-6 overflow-x-auto py-1.5">
-            {copy.offerings.map((offering) => (
-              <li key={offering.title} className="shrink-0">
+            {servicesByGroup.map((group) => (
+              <li key={group.name} className="shrink-0">
                 <Link
-                  href={`#${anchorId(offering.title)}`}
-                  className="inline-flex items-center whitespace-nowrap py-1.5 text-sm text-primary/70 hover:text-primary"
+                  href={`#${groupId(group.name)}`}
+                  className="inline-flex items-center gap-2 whitespace-nowrap py-1.5 text-sm text-primary/70 hover:text-primary"
                 >
-                  {offering.title}
+                  {group.name}
+                  <span className="text-xs text-text-muted">
+                    {String(group.items.length).padStart(2, "0")}
+                  </span>
                 </Link>
               </li>
             ))}
@@ -119,52 +93,55 @@ export default function ServicesPage() {
         </Container>
       </nav>
 
-      {copy.offerings.map((offering, index) => {
-        const id = anchorId(offering.title);
+      {servicesByGroup.map((group, index) => {
+        const id = groupId(group.name);
         const titleId = `${id}-title`;
+        const groupCopy = copy.groups[index] ?? { heading: { before: group.name } };
         const variant = index % 2 === 0 ? "cream" : "cream-alt";
 
         return (
-          <Fragment key={offering.title}>
-            <Section id={id} variant={variant} labelledBy={titleId} className="scroll-mt-32">
+          <Fragment key={group.name}>
+            <Section
+              id={id}
+              variant={variant}
+              labelledBy={titleId}
+              className="scroll-mt-[calc(var(--header-height)+3rem)]"
+            >
               <Container>
-                <Reveal>
-                  <AccentHeading
-                    id={titleId}
-                    copy={{ before: offering.title }}
-                    tone="cream"
-                    className="max-w-[32ch]"
-                  />
-                  <dl className="mt-10 grid gap-8 lg:grid-cols-3">
-                    <div>
-                      <dt className="text-eyebrow font-medium uppercase text-accent">
-                        {copy.labels.whatItIs}
-                      </dt>
-                      <dd className="mt-3 text-sm leading-relaxed text-primary/78">
-                        {offering.whatItIs}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt className="text-eyebrow font-medium uppercase text-accent">
-                        {copy.labels.bestFor}
-                      </dt>
-                      <dd className="mt-3 text-sm leading-relaxed text-primary/78">
-                        {offering.bestFor}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt className="text-eyebrow font-medium uppercase text-accent">
-                        {copy.labels.whatWeManage}
-                      </dt>
-                      <dd className="mt-3 text-sm leading-relaxed text-primary/78">
-                        {offering.whatWeManage}
-                      </dd>
-                    </div>
-                  </dl>
+                <Reveal className="max-w-[46rem]">
+                  <p className="text-eyebrow font-medium uppercase text-accent">{group.name}</p>
+                  <AccentHeading id={titleId} copy={groupCopy.heading} tone="cream" className="mt-5" />
+                  <p className="mt-5 max-w-[56ch] text-body text-primary/78">{group.description}</p>
                 </Reveal>
+
+                <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  {group.items.map((service, serviceIndex) => (
+                    <Reveal
+                      as="li"
+                      key={service.slug}
+                      delay={serviceIndex * STAGGER}
+                      className="h-full"
+                    >
+                      <Link
+                        href={service.href}
+                        className="group flex h-full flex-col rounded-3xl border border-border bg-surface p-6 transition-colors hover:border-primary/30 hover:bg-background focus-visible:border-primary/30 lg:p-7"
+                      >
+                        <h3 className="font-serif text-h3 text-primary">{service.name}</h3>
+                        <p className="mt-3 text-sm leading-relaxed text-primary/72">{service.description}</p>
+                        <p className="mt-5 text-eyebrow font-semibold uppercase text-accent">
+                          {service.priceLabel}
+                        </p>
+                        <span className="mt-auto inline-flex items-center gap-2 pt-8 text-sm font-medium text-accent">
+                          {copy.cardLinkLabel}
+                          <CardArrow />
+                        </span>
+                      </Link>
+                    </Reveal>
+                  ))}
+                </ul>
               </Container>
             </Section>
-            {index === 3 ? <ServicesInterlude /> : null}
+            {index === 1 ? <ServicesInterlude /> : null}
           </Fragment>
         );
       })}
@@ -173,4 +150,3 @@ export default function ServicesPage() {
     </main>
   );
 }
-
