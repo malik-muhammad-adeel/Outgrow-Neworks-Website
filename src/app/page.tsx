@@ -8,6 +8,7 @@ import { Philosophy } from "@/components/sections/philosophy";
 import { PlatformStrip } from "@/components/sections/platform-strip";
 import { PortfolioShelf } from "@/components/sections/portfolio-shelf";
 import { ServicesOverview } from "@/components/sections/services-overview";
+import { SpeedSection } from "@/components/sections/speed-section";
 import { Testimonials } from "@/components/sections/testimonials";
 import { TextLink } from "@/components/ui/text-link";
 import { siteCopy } from "@/content/site";
@@ -22,6 +23,7 @@ export default function Home() {
       <PlatformStrip />
       <Philosophy />
       <ServicesOverview />
+      <SpeedSection />
       <Approach />
       <Audience />
       <PortfolioShelf />

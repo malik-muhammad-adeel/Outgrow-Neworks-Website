@@ -11,6 +11,7 @@
   demoTeamCopy,
 } from "@/content/demo";
 import { servicesByGroup, type ServiceGroup } from "@/content/services";
+import type { SpeedErrorCode } from "@/lib/speed";
 
 export type NavItem = { label: string; href: string };
 export type SocialLink = NavItem;
@@ -33,11 +34,57 @@ export type ServiceDetailCopy = {
   primaryCtaLabel: string;
   secondaryCtaLabel: string;
 };
+export type SpeedIllustrationCopy = {
+  label: string;
+  title: string;
+  note: string;
+  fastLabel: string;
+  slowLabel: string;
+  loadingLabel: string;
+  loadedLabel: string;
+  replayLabel: string;
+  replayAriaLabel: string;
+  fastDescription: string;
+  slowDescription: string;
+};
+
+export type SpeedTestCopy = {
+  title: string;
+  body: string;
+  urlLabel: string;
+  placeholder: string;
+  hint: string;
+  submitLabel: string;
+  loadingLabel: string;
+  loadingNote: string;
+  resultTitle: string;
+  testedLabel: string;
+  previewLabel: string;
+  scoreLabel: string;
+  scoreUnitLabel: string;
+  scoreHint: string;
+  lcpLabel: string;
+  lcpHint: string;
+  clsLabel: string;
+  clsHint: string;
+  sourceNote: string;
+};
+
+export type SpeedCopy = {
+  eyebrow: string;
+  heading: HeadingCopy;
+  body: string;
+  illustration: SpeedIllustrationCopy;
+  test: SpeedTestCopy;
+  errors: Record<SpeedErrorCode, string>;
+};
+
 export type HomeCopy = {
   hero: { eyebrow: string; heading: HeadingCopy; sub: string; primaryCta: string; secondaryCta: string; panel: { label: string; items: readonly CardCopy[] } };
   platforms: { label: string; names: readonly string[] };
   philosophy: { eyebrow: string; heading: HeadingCopy; body: string; linkLabel: string; linkHref: string };
   services: { eyebrow: string; heading: HeadingCopy; cards: readonly (CardCopy & { href: string })[]; cardLinkLabel: string; linkLabel: string; linkHref: string };
+  speed: SpeedCopy;
   approach: { eyebrow: string; heading: HeadingCopy; steps: readonly NumberedCopy[] };
   audience: { eyebrow: string; heading: HeadingCopy; items: readonly CardCopy[] };
   portfolio: {
@@ -214,6 +261,56 @@ export const siteCopy = {
     platforms: { label: "Platforms and channels", names: ["Meta", "Google", "YouTube", "TikTok", "LinkedIn", "SEO"] },
     philosophy: { eyebrow: "OUR PHILOSOPHY", heading: { before: "Every move should serve a clear ", accent: "business purpose." }, body: "We focus on work that contributes to qualified leads, sales, and sustainable growth.", linkLabel: "Our approach", linkHref: "/approach" },
     services: { eyebrow: "SERVICES", heading: { before: "Ads, builds, and growth systems under one roof." }, cards: [{ title: "Meta Ads", body: "Reach buyers on Facebook and Instagram.", href: "/services/meta-ads" }, { title: "Google Search & Display", body: "Capture demand and stay visible.", href: "/services/google-search-display" }, { title: "Custom Websites", body: "Fast sites built to convert.", href: "/services/custom-websites" }, { title: "Mobile Apps", body: "iOS and Android products built for real use.", href: "/services/mobile-apps" }, { title: "SEO & AI Search", body: "Visibility across search and AI answers.", href: "/services/seo-ai-search" }, { title: "Brand Identity", body: "A brand people recognize and trust.", href: "/services/brand-identity" }], cardLinkLabel: "View service", linkLabel: "All services", linkHref: "/services" },
+    speed: {
+      eyebrow: "SPEED",
+      heading: { before: "Fast pages feel ", accent: "effortless." },
+      body: "Nobody enjoys waiting for a page to load. See how a quick load compares with a slow one, then test a real URL with Google PageSpeed Insights.",
+      illustration: {
+        label: "Illustration",
+        title: "Same page, two different waits.",
+        note: "A visual comparison only. Not measured data.",
+        fastLabel: "Fast page",
+        slowLabel: "Slow page",
+        loadingLabel: "Loading",
+        loadedLabel: "Loaded",
+        replayLabel: "Replay",
+        replayAriaLabel: "Replay the page load illustration",
+        fastDescription: "The page appears in a few quick steps.",
+        slowDescription: "The page trickles in one piece at a time.",
+      },
+      test: {
+        title: "Test a real page",
+        body: "Enter a public URL for a mobile speed check from Google PageSpeed Insights. Slow tests can take a minute or more, so we'll keep you posted.",
+        urlLabel: "Page URL",
+        placeholder: "yourwebsite.com",
+        hint: "Any public web page. No login required.",
+        submitLabel: "Run speed test",
+        loadingLabel: "Testing page...",
+        loadingNote: "Running a mobile test with Google PageSpeed Insights. Slow tests can take a minute or more, so please hang tight.",
+        resultTitle: "Latest result",
+        testedLabel: "Tested URL",
+        previewLabel: "What you'll see",
+        scoreLabel: "Performance score",
+        scoreUnitLabel: "out of 100",
+        scoreHint: "Overall mobile performance rating from 0 to 100.",
+        lcpLabel: "Largest Contentful Paint",
+        lcpHint: "How soon the main content appears.",
+        clsLabel: "Cumulative Layout Shift",
+        clsHint: "How much the layout moves while loading.",
+        sourceNote: "Mobile Lighthouse lab data from Google PageSpeed Insights. Results vary by network, location, and page state.",
+      },
+      errors: {
+        empty: "Enter a page URL to test.",
+        invalidUrl: "Enter a valid public page URL, like yourwebsite.com.",
+        rateLimited: "You've run several tests in a short time. Wait a minute, then try again.",
+        notConfigured: "The speed test isn't available right now. Please try again later.",
+        dailyLimit: "The daily speed test limit has been reached. Please try again tomorrow.",
+        busy: "The speed test service is busy right now. Please wait a minute and try again.",
+        timeout: "The test took too long and timed out. Please try again.",
+        unreachable: "Google PageSpeed Insights couldn't test that page. Check that the URL is public and reachable, then try again.",
+        unavailable: "We couldn't run the speed test right now. Please try again in a moment.",
+      },
+    },
     approach: { eyebrow: "OUR APPROACH", heading: { before: "A clear process, ", accent: "accountable", after: " to outcomes." }, steps: [{ number: "01", title: "Understand", body: "We learn your business, customers, and goals first." }, { number: "02", title: "Strategize", body: "We plan the right mix of channels and build work." }, { number: "03", title: "Execute", body: "We launch with tracking and quality checks in place." }, { number: "04", title: "Optimize", body: "We improve what works and cut what doesn't." }] },
     audience: { eyebrow: "WHO WE WORK WITH", heading: { before: "Built for businesses that want measurable growth." }, items: [{ title: "Established", body: "Teams with real operations behind the offer." }, { title: "High-value", body: "Products and services where quality leads matter." }, { title: "Investment mindset", body: "Leaders who treat growth work as an investment." }, { title: "Ready to scale", body: "Businesses that want a partner accountable to outcomes." }] },
     portfolio: {
