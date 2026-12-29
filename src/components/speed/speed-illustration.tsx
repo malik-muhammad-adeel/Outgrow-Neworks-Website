@@ -1,8 +1,9 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { m, useInView, useReducedMotion } from "motion/react";
+import { m, useInView } from "motion/react";
 import { EASE } from "@/components/motion/config";
+import { usePrefersReducedMotion } from "@/components/motion/use-prefers-reduced-motion";
 import type { SpeedIllustrationCopy } from "@/content/site";
 
 type Timing = {
@@ -137,7 +138,7 @@ function ReplayIcon() {
 export function SpeedIllustration({ copy }: { copy: SpeedIllustrationCopy }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const inView = useInView(rootRef, { once: true, amount: 0.25 });
-  const reduce = useReducedMotion() ?? false;
+  const reduce = usePrefersReducedMotion();
   const [runId, setRunId] = useState(0);
   const started = inView;
 

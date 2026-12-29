@@ -1,8 +1,8 @@
 ﻿"use client";
 
 import Link from "next/link";
-import { m } from "motion/react";
-import type { ComponentProps, ReactNode } from "react";
+import { m, useMotionValue, useSpring } from "motion/react";
+import { useEffect, useState, type ComponentProps, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { EASE } from "@/components/motion/config";
 
 const MotionLink = m.create<ComponentProps<typeof Link>, "a">(Link);
@@ -18,7 +18,7 @@ type ButtonProps = {
   disabled?: boolean;
 };
 
-const buttonVariants = { rest: { y: 0 }, hover: { y: -2 } };
+const buttonVariants = { rest: {}, hover: {} };
 const arrowVariants = { rest: { x: 0 }, hover: { x: 3 } };
 
 function ArrowIcon() {
@@ -50,6 +50,41 @@ export function Button({
   onClick,
   disabled = false,
 }: ButtonProps) {
+  const [magnetic, setMagnetic] = useState(false);
+  const rawX = useMotionValue(0);
+  const rawY = useMotionValue(0);
+  const x = useSpring(rawX, { stiffness: 320, damping: 22, mass: 0.35 });
+  const y = useSpring(rawY, { stiffness: 320, damping: 22, mass: 0.35 });
+
+  useEffect(() => {
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setMagnetic(finePointer.matches && !reducedMotion.matches);
+
+    sync();
+    finePointer.addEventListener("change", sync);
+    reducedMotion.addEventListener("change", sync);
+    return () => {
+      finePointer.removeEventListener("change", sync);
+      reducedMotion.removeEventListener("change", sync);
+    };
+  }, []);
+
+  function handlePointerMove(event: ReactPointerEvent<HTMLAnchorElement | HTMLButtonElement>) {
+    if (!magnetic || disabled || event.pointerType === "touch") return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return;
+    const dx = (event.clientX - (rect.left + rect.width / 2)) * 0.22;
+    const dy = (event.clientY - (rect.top + rect.height / 2)) * 0.3;
+    rawX.set(Math.max(-8, Math.min(8, dx)));
+    rawY.set(Math.max(-6, Math.min(6, dy)));
+  }
+
+  function resetMagnetic() {
+    rawX.set(0);
+    rawY.set(0);
+  }
+
   const variantClass =
     variant === "primary"
       ? tone === "dark"
@@ -74,18 +109,28 @@ export function Button({
     whileHover: disabled ? undefined : "hover",
     variants: buttonVariants,
     transition: { duration: 0.2, ease: EASE },
+    onPointerMove: handlePointerMove,
+    onPointerLeave: resetMagnetic,
+    onPointerCancel: resetMagnetic,
+    onBlur: resetMagnetic,
   } as const;
 
   if (href) {
     return (
-      <MotionLink href={href} {...motionProps}>
+      <MotionLink href={href} {...motionProps} style={{ x, y }}>
         {content}
       </MotionLink>
     );
   }
 
   return (
-    <m.button type={type} onClick={onClick} disabled={disabled} {...motionProps}>
+    <m.button
+      type={type}
+      onClick={onClick}
+      disabled={disabled}
+      {...motionProps}
+      style={{ x, y }}
+    >
       {content}
     </m.button>
   );

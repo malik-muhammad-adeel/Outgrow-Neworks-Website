@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Logo } from "@/components/ui/logo";
+import { SoundToggle } from "@/components/ui/sound-toggle";
 import { siteCopy } from "@/content/site";
 import { servicesByGroup } from "@/content/services";
 
@@ -147,13 +148,15 @@ export function Header() {
             ))}
           </nav>
 
-          <div className="hidden xl:block">
-            <Button href="/contact" tone="cream" className="whitespace-nowrap">{siteCopy.global.navCta}</Button>
+          <div className="flex items-center gap-2">
+            <SoundToggle />
+            <div className="hidden xl:block">
+              <Button href="/contact" tone="cream" className="whitespace-nowrap">{siteCopy.global.navCta}</Button>
+            </div>
+            <button ref={toggleRef} type="button" className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-primary/20 text-primary xl:hidden" aria-label={menuOpen ? siteCopy.header.closeMenuLabel : siteCopy.header.openMenuLabel} aria-expanded={menuOpen} aria-controls="site-mobile-menu" onClick={() => setMenuOpen((open) => !open)}>
+              <MenuIcon open={menuOpen} />
+            </button>
           </div>
-
-          <button ref={toggleRef} type="button" className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-primary/20 text-primary xl:hidden" aria-label={menuOpen ? siteCopy.header.closeMenuLabel : siteCopy.header.openMenuLabel} aria-expanded={menuOpen} aria-controls="site-mobile-menu" onClick={() => setMenuOpen((open) => !open)}>
-            <MenuIcon open={menuOpen} />
-          </button>
         </Container>
       </div>
 

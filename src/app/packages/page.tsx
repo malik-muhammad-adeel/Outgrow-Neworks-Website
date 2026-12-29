@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { STAGGER } from "@/components/motion/config";
+import { CountUp } from "@/components/motion/count-up";
 import { Reveal } from "@/components/motion/reveal";
+import { TiltCard } from "@/components/motion/tilt-card";
 import { FaqSection } from "@/components/sections/faq-section";
 import { FinalCta } from "@/components/sections/final-cta";
 import { AccentHeading } from "@/components/ui/accent-heading";
@@ -30,7 +32,12 @@ function ComparisonTable({ group }: { group: ComparisonGroupCopy }) {
   const { comparison, labels } = copy;
 
   return (
-    <div className="relative overflow-x-auto rounded-3xl border border-border bg-surface">
+    <div
+      role="region"
+      aria-label={`${comparison.caption}: ${group.tab}`}
+      tabIndex={0}
+      className="relative overflow-x-auto rounded-3xl border border-border bg-surface"
+    >
       <table className="w-full min-w-[46rem] border-collapse text-left text-sm">
         <caption className="sr-only">
           {comparison.caption}: {group.tab}
@@ -120,12 +127,12 @@ export default function PackagesPage() {
         className="sticky top-[var(--header-height)] z-30 border-y border-border bg-surface/95 backdrop-blur"
       >
         <Container>
-          <ul className="flex gap-6 overflow-x-auto py-1.5">
+          <ul className="flex gap-6 overflow-x-auto">
             {jumpLinks.map((link) => (
               <li key={link.href} className="shrink-0">
                 <Link
                   href={link.href}
-                  className="inline-flex items-center whitespace-nowrap py-1.5 text-sm text-primary/70 hover:text-primary"
+                  className="inline-flex min-h-11 min-w-11 items-center justify-center whitespace-nowrap text-sm text-primary/70 hover:text-primary"
                 >
                   {link.label}
                 </Link>
@@ -153,32 +160,35 @@ export default function PackagesPage() {
                     as="li"
                     key={pkg.name}
                     delay={packageIndex * STAGGER}
-                    className="flex flex-col rounded-3xl border border-border bg-surface p-6 transition-colors hover:border-primary/30 lg:p-7"
+                    className="h-full"
                   >
-                    <h3 className="text-eyebrow font-semibold uppercase text-accent">{pkg.name}</h3>
-                    <p className={`mt-3 font-serif text-primary ${pkg.priceFrom ? "text-4xl" : "text-2xl"}`}>
-                      {priceLabel(pkg)}
-                    </p>
-                    <ul className="mt-6 space-y-3">
-                      {pkg.features.map((feature) => (
-                        <li key={feature} className="flex gap-3 text-sm leading-relaxed text-primary/78">
-                          <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                          <span>{feature}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    <div className="mt-auto pt-6">
-                      <div className="space-y-2 border-t border-border pt-5 text-xs leading-relaxed text-text-muted">
-                        <p>
-                          <span className="font-semibold text-primary">{copy.labels.bestFor}:</span>{" "}
-                          {pkg.bestFor}
-                        </p>
-                        <p>
-                          <span className="font-semibold text-primary">{copy.labels.whatWeManage}:</span>{" "}
-                          {pkg.whatWeManage}
-                        </p>
+                    <TiltCard className="flex h-full flex-col rounded-3xl border border-border bg-surface p-6 transition-colors hover:border-primary/30 lg:p-7">
+                      <h3 className="text-eyebrow font-semibold uppercase text-accent">{pkg.name}</h3>
+                      <CountUp
+                        value={priceLabel(pkg)}
+                        className={`mt-3 font-serif text-primary ${pkg.priceFrom ? "text-4xl" : "text-2xl"}`}
+                      />
+                      <ul className="mt-6 space-y-3">
+                        {pkg.features.map((feature) => (
+                          <li key={feature} className="flex gap-3 text-sm leading-relaxed text-primary/78">
+                            <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                            <span>{feature}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      <div className="mt-auto pt-6">
+                        <div className="space-y-2 border-t border-border pt-5 text-xs leading-relaxed text-text-muted">
+                          <p>
+                            <span className="font-semibold text-primary">{copy.labels.bestFor}:</span>{" "}
+                            {pkg.bestFor}
+                          </p>
+                          <p>
+                            <span className="font-semibold text-primary">{copy.labels.whatWeManage}:</span>{" "}
+                            {pkg.whatWeManage}
+                          </p>
+                        </div>
                       </div>
-                    </div>
+                    </TiltCard>
                   </Reveal>
                 ))}
               </ul>

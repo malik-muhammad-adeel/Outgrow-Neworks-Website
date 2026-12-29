@@ -3,8 +3,9 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { m, useReducedMotion } from "motion/react";
+import { m } from "motion/react";
 import { EASE, REVEAL_DURATION } from "@/components/motion/config";
+import { usePrefersReducedMotion } from "@/components/motion/use-prefers-reduced-motion";
 import {
   portfolioPageCopy,
   type ProjectCategory,
@@ -81,7 +82,7 @@ function ChevronIcon({ direction }: { direction: "left" | "right" }) {
 
 export function ProjectGallery({ images, category }: ProjectGalleryProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
-  const reduce = useReducedMotion() ?? false;
+  const reduce = usePrefersReducedMotion();
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const closeRef = useRef<HTMLButtonElement | null>(null);
   const openerRef = useRef<HTMLButtonElement | null>(null);

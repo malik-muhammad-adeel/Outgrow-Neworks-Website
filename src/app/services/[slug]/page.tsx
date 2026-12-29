@@ -82,12 +82,12 @@ export default async function ServicePage({ params }: ServicePageProps) {
         className="sticky top-[var(--header-height)] z-30 border-y border-border bg-surface/95 backdrop-blur"
       >
         <Container>
-          <ul className="flex gap-6 overflow-x-auto py-1.5">
+          <ul className="flex gap-6 overflow-x-auto">
             {navItems.map((item) => (
               <li key={item.id} className="shrink-0">
                 <Link
                   href={`#${item.id}`}
-                  className="inline-flex items-center whitespace-nowrap py-1.5 text-sm text-primary/70 hover:text-primary"
+                  className="inline-flex min-h-11 min-w-11 items-center justify-center whitespace-nowrap text-sm text-primary/70 hover:text-primary"
                 >
                   {item.label}
                 </Link>

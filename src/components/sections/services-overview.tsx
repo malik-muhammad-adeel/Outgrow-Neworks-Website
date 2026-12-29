@@ -1,5 +1,6 @@
 ﻿import Link from "next/link";
 import { Reveal } from "@/components/motion/reveal";
+import { TiltCard } from "@/components/motion/tilt-card";
 import { AccentHeading } from "@/components/ui/accent-heading";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
@@ -47,20 +48,22 @@ export function ServicesOverview() {
         <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {services.cards.map((card, index) => (
             <Reveal as="li" key={card.title} className="h-full" delay={0.08}>
-              <Link
-                href={card.href}
-                className="group flex h-full flex-col rounded-3xl border border-border bg-surface p-6 transition-colors hover:border-primary/30 hover:bg-background focus-visible:border-primary/30 lg:p-7"
-              >
-                <p className="text-eyebrow font-medium text-accent">
-                  {String(index + 1).padStart(2, "0")}
-                </p>
-                <h3 className="mt-6 font-serif text-h3 text-primary">{card.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-primary/72">{card.body}</p>
-                <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-accent">
-                  {services.cardLinkLabel}
-                  <CardArrow />
-                </span>
-              </Link>
+              <TiltCard className="h-full rounded-3xl border border-border bg-surface transition-colors hover:border-primary/30 hover:bg-background">
+                <Link
+                  href={card.href}
+                  className="group flex h-full flex-col rounded-3xl p-6 lg:p-7"
+                >
+                  <p className="text-eyebrow font-medium text-accent">
+                    {String(index + 1).padStart(2, "0")}
+                  </p>
+                  <h3 className="mt-6 font-serif text-h3 text-primary">{card.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-primary/72">{card.body}</p>
+                  <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-accent">
+                    {services.cardLinkLabel}
+                    <CardArrow />
+                  </span>
+                </Link>
+              </TiltCard>
             </Reveal>
           ))}
         </ul>

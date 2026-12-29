@@ -10,7 +10,8 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
   type PointerEvent as ReactPointerEvent,
 } from "react";
-import { m, useReducedMotion } from "motion/react";
+import { m } from "motion/react";
+import { usePrefersReducedMotion } from "@/components/motion/use-prefers-reduced-motion";
 import { EASE, REVEAL_DURATION } from "@/components/motion/config";
 import { Reveal } from "@/components/motion/reveal";
 import { AccentHeading } from "@/components/ui/accent-heading";
@@ -65,7 +66,7 @@ export function PortfolioShelf() {
   const shelf = portfolio.shelf;
   const projects = shelfProjects;
   const count = projects.length;
-  const reduce = useReducedMotion() ?? false;
+  const reduce = usePrefersReducedMotion();
   const uid = useId();
   const baseId = `shelf-${uid.replace(/[^a-zA-Z0-9_-]/g, "")}`;
   const panelId = `${baseId}-panel`;

@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { STAGGER } from "@/components/motion/config";
+import { CountUp } from "@/components/motion/count-up";
 import { Reveal } from "@/components/motion/reveal";
+import { TiltCard } from "@/components/motion/tilt-card";
 import { AccentHeading } from "@/components/ui/accent-heading";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
@@ -43,33 +45,31 @@ export function PricingPreview() {
     content: (
       <ul className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6">
         {group.packages.map((pkg, index) => (
-          <Reveal
-            as="li"
-            key={pkg.name}
-            delay={index * STAGGER}
-            className="flex flex-col rounded-3xl border border-border bg-surface p-6 lg:p-7"
-          >
-            <h3 className="text-eyebrow font-semibold uppercase text-accent">{pkg.name}</h3>
-            <p className={`mt-3 font-serif text-primary ${pkg.priceFrom ? "text-3xl" : "text-2xl"}`}>
-              {priceLabel(pkg)}
-            </p>
-            <ul className="mt-5 space-y-2.5">
-              {pkg.features.slice(0, 3).map((feature) => (
-                <li key={feature} className="flex gap-3 text-sm leading-relaxed text-primary/78">
-                  <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                  <span>{feature}</span>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-auto pt-6">
-              <Link
-                href={`/packages#packages-${group.tab.toLowerCase()}`}
-                className="group inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent hover:text-accent-hover"
-              >
-                {copy.cardLinkLabel}
-                <CardArrow />
-              </Link>
-            </div>
+          <Reveal as="li" key={pkg.name} delay={index * STAGGER} className="h-full">
+            <TiltCard className="flex h-full flex-col rounded-3xl border border-border bg-surface p-6 lg:p-7">
+              <h3 className="text-eyebrow font-semibold uppercase text-accent">{pkg.name}</h3>
+              <CountUp
+                value={priceLabel(pkg)}
+                className={`mt-3 font-serif text-primary ${pkg.priceFrom ? "text-3xl" : "text-2xl"}`}
+              />
+              <ul className="mt-5 space-y-2.5">
+                {pkg.features.slice(0, 3).map((feature) => (
+                  <li key={feature} className="flex gap-3 text-sm leading-relaxed text-primary/78">
+                    <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                    <span>{feature}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-auto pt-6">
+                <Link
+                  href={`/packages#packages-${group.tab.toLowerCase()}`}
+                  className="group inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent hover:text-accent-hover"
+                >
+                  {copy.cardLinkLabel}
+                  <CardArrow />
+                </Link>
+              </div>
+            </TiltCard>
           </Reveal>
         ))}
       </ul>

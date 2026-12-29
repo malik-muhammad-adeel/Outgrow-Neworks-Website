@@ -2,6 +2,7 @@
 import { Fragment } from "react";
 import { STAGGER } from "@/components/motion/config";
 import { Reveal } from "@/components/motion/reveal";
+import { TiltCard } from "@/components/motion/tilt-card";
 import { FinalCta } from "@/components/sections/final-cta";
 import { AccentHeading } from "@/components/ui/accent-heading";
 import { Button } from "@/components/ui/button";
@@ -75,12 +76,12 @@ export default function ServicesPage() {
         className="sticky top-[var(--header-height)] z-30 border-y border-border bg-surface/95 backdrop-blur"
       >
         <Container>
-          <ul className="flex gap-6 overflow-x-auto py-1.5">
+          <ul className="flex gap-6 overflow-x-auto">
             {servicesByGroup.map((group) => (
               <li key={group.name} className="shrink-0">
                 <Link
                   href={`#${groupId(group.name)}`}
-                  className="inline-flex items-center gap-2 whitespace-nowrap py-1.5 text-sm text-primary/70 hover:text-primary"
+                  className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 whitespace-nowrap text-sm text-primary/70 hover:text-primary"
                 >
                   {group.name}
                   <span className="text-xs text-text-muted">
@@ -122,20 +123,22 @@ export default function ServicesPage() {
                       delay={serviceIndex * STAGGER}
                       className="h-full"
                     >
-                      <Link
-                        href={service.href}
-                        className="group flex h-full flex-col rounded-3xl border border-border bg-surface p-6 transition-colors hover:border-primary/30 hover:bg-background focus-visible:border-primary/30 lg:p-7"
-                      >
-                        <h3 className="font-serif text-h3 text-primary">{service.name}</h3>
-                        <p className="mt-3 text-sm leading-relaxed text-primary/72">{service.description}</p>
-                        <p className="mt-5 text-eyebrow font-semibold uppercase text-accent">
-                          {service.priceLabel}
-                        </p>
-                        <span className="mt-auto inline-flex items-center gap-2 pt-8 text-sm font-medium text-accent">
-                          {copy.cardLinkLabel}
-                          <CardArrow />
-                        </span>
-                      </Link>
+                      <TiltCard className="h-full rounded-3xl border border-border bg-surface transition-colors hover:border-primary/30 hover:bg-background">
+                        <Link
+                          href={service.href}
+                          className="group flex h-full flex-col rounded-3xl p-6 lg:p-7"
+                        >
+                          <h3 className="font-serif text-h3 text-primary">{service.name}</h3>
+                          <p className="mt-3 text-sm leading-relaxed text-primary/72">{service.description}</p>
+                          <p className="mt-5 text-eyebrow font-semibold uppercase text-accent">
+                            {service.priceLabel}
+                          </p>
+                          <span className="mt-auto inline-flex items-center gap-2 pt-8 text-sm font-medium text-accent">
+                            {copy.cardLinkLabel}
+                            <CardArrow />
+                          </span>
+                        </Link>
+                      </TiltCard>
                     </Reveal>
                   ))}
                 </ul>

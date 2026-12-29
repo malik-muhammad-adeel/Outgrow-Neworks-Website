@@ -149,6 +149,7 @@ export type SiteCopy = {
     brandName: string; skipLink: string; navCta: string; footerLine: string;
     footerContact: { email: string; phone: string; socials: readonly SocialLink[] };
     copyright: (year: number) => string; seo: { title: string; description: string; ogImage: string; ogTagline: string };
+    sound: { label: string; onLabel: string; offLabel: string };
   };
   announcement: { text: string; ctaLabel: string; href: string };
   header: { primaryLabel: string; menuLabel: string; openMenuLabel: string; closeMenuLabel: string; servicesLabel: string; nav: readonly NavItem[] };
@@ -180,6 +181,7 @@ export const siteCopy = {
     footerContact: { email: demoEmail, phone: demoPhone, socials: demoSocials },
     copyright: (year: number) => `© ${year} Outgrow Networks. All rights reserved.`,
     seo: { title: "Outgrow Networks | Performance Growth Partner", description: demoSeoDescription, ogImage: demoOgImage, ogTagline: "Build. Advertise. Grow." },
+    sound: { label: "Interface sounds", onLabel: "Turn sounds on", offLabel: "Turn sounds off" },
   },
   announcement: { text: "Accepting select web, app, ads, and SEO projects.", ctaLabel: "Start a project", href: "/contact" },
   header: {
