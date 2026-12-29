@@ -1,7 +1,7 @@
 ﻿"use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import {
@@ -14,43 +14,49 @@ import { siteCopy, type ContactFieldCopy } from "@/content/site";
 
 type FormStatus = "idle" | "submitting" | "success" | "error";
 
-function Field({ field, error }: { field: ContactFieldCopy; error?: string }) {
+type FieldProps = {
+  field: ContactFieldCopy;
+  error?: string;
+  onEdit: (id: string) => void;
+};
+
+function Field({ field, error, onEdit }: FieldProps) {
   const errorId = `${field.id}-error`;
   const limit = FIELD_LIMITS[field.id as keyof typeof FIELD_LIMITS];
   const baseClass =
-    "mt-2 w-full rounded-2xl border bg-surface px-4 py-3 text-sm text-primary outline-none focus:border-green-900 focus:ring-1 focus:ring-green-900";
-  const fieldClass = `${baseClass} ${error ? "border-green-900" : "border-green-950/20"}`;
-  const describedBy = error ? errorId : undefined;
+    "mt-2 w-full rounded-2xl border bg-surface px-4 py-3 text-sm text-primary outline-none transition-colors placeholder:text-text-muted/60 focus:border-accent focus:ring-1 focus:ring-accent";
+  const fieldClass = `${baseClass} ${
+    error ? "border-accent ring-1 ring-accent/25" : "border-border"
+  }`;
+  const sharedProps = {
+    id: field.id,
+    name: field.id,
+    required: field.required,
+    "aria-invalid": Boolean(error),
+    "aria-describedby": error ? errorId : undefined,
+    placeholder: field.placeholder,
+    onChange: () => onEdit(field.id),
+  };
 
   return (
     <div className={field.type === "textarea" ? "sm:col-span-2" : ""}>
       <label htmlFor={field.id} className="text-sm font-medium text-primary">
         {field.label}
-        {field.required ? <span aria-hidden="true"> *</span> : null}
+        {field.required ? (
+          <>
+            <span aria-hidden="true" className="text-accent"> *</span>
+            <span className="sr-only"> (required)</span>
+          </>
+        ) : null}
       </label>
 
       {field.type === "textarea" ? (
-        <textarea
-          id={field.id}
-          name={field.id}
-          required={field.required}
-          maxLength={limit}
-          rows={5}
-          aria-invalid={Boolean(error)}
-          aria-describedby={describedBy}
-          className={fieldClass}
-        />
+        <textarea {...sharedProps} rows={5} maxLength={limit} className={fieldClass} />
       ) : field.type === "select" ? (
-        <select
-          id={field.id}
-          name={field.id}
-          required={field.required}
-          defaultValue=""
-          aria-invalid={Boolean(error)}
-          aria-describedby={describedBy}
-          className={fieldClass}
-        >
-          <option value="" disabled />
+        <select {...sharedProps} defaultValue="" className={fieldClass}>
+          <option value="" disabled>
+            {field.placeholder ?? "Select an option"}
+          </option>
           {field.options?.map((option) => (
             <option key={option} value={option}>
               {option}
@@ -59,21 +65,29 @@ function Field({ field, error }: { field: ContactFieldCopy; error?: string }) {
         </select>
       ) : (
         <input
-          id={field.id}
-          name={field.id}
+          {...sharedProps}
           type={field.type}
-          required={field.required}
           maxLength={limit}
           autoComplete={field.autoComplete}
-          aria-invalid={Boolean(error)}
-          aria-describedby={describedBy}
           className={fieldClass}
         />
       )}
 
       {error ? (
-        <p id={errorId} className="mt-2 text-xs text-accent">
-          {error}
+        <p id={errorId} className="mt-2 flex items-start gap-1.5 text-xs font-medium text-accent">
+          <svg
+            aria-hidden="true"
+            className="mt-0.5 h-3.5 w-3.5 shrink-0"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+          >
+            <circle cx="10" cy="10" r="7.5" />
+            <path d="M10 6v4.5M10 13.5h.01" />
+          </svg>
+          <span>{error}</span>
         </p>
       ) : null}
     </div>
@@ -88,11 +102,31 @@ export function ContactForm() {
   const [status, setStatus] = useState<FormStatus>("idle");
   const [message, setMessage] = useState("");
 
-  useEffect(() => {
-    if (status === "success" || status === "error") {
+  function focusField(id: string) {
+    window.requestAnimationFrame(() => {
+      formRef.current?.querySelector<HTMLElement>(`[name="${id}"]`)?.focus();
+    });
+  }
+
+  function focusMessage() {
+    window.requestAnimationFrame(() => {
       messageRef.current?.focus();
+    });
+  }
+
+  function handleFieldEdit(id: string) {
+    setErrors((current) => {
+      if (!current[id]) return current;
+      const next = { ...current };
+      delete next[id];
+      return next;
+    });
+
+    if (status === "error" && message === copy.validation.summary) {
+      setStatus("idle");
+      setMessage("");
     }
-  }, [status, message]);
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -101,7 +135,8 @@ export function ContactForm() {
       return;
     }
 
-    const formData = new FormData(formRef.current ?? event.currentTarget);
+    const form = formRef.current ?? event.currentTarget;
+    const formData = new FormData(form);
     const values: LeadValues = {};
 
     for (const field of copy.fields) {
@@ -114,6 +149,7 @@ export function ContactForm() {
       setStatus("success");
       setMessage(copy.success);
       formRef.current?.reset();
+      focusMessage();
       return;
     }
 
@@ -122,7 +158,11 @@ export function ContactForm() {
     if (Object.keys(clientErrors).length > 0) {
       setErrors(clientErrors);
       setStatus("error");
-      setMessage(copy.error);
+      setMessage(copy.validation.summary);
+      const firstInvalid = copy.fields.find((field) => clientErrors[field.id]);
+      if (firstInvalid) {
+        focusField(firstInvalid.id);
+      }
       return;
     }
 
@@ -143,31 +183,42 @@ export function ContactForm() {
       };
 
       if (response.ok && data.ok) {
+        setErrors({});
         setStatus("success");
         setMessage(copy.success);
         formRef.current?.reset();
+        focusMessage();
         return;
       }
 
-      setErrors(data.errors ?? {});
+      const serverErrors = data.errors ?? {};
+      setErrors(serverErrors);
       setStatus("error");
       setMessage(data.message ?? copy.error);
+      const firstInvalid = copy.fields.find((field) => serverErrors[field.id]);
+      if (firstInvalid) {
+        focusField(firstInvalid.id);
+      } else {
+        focusMessage();
+      }
     } catch {
+      setErrors({});
       setStatus("error");
       setMessage(copy.error);
+      focusMessage();
     }
   }
 
   return (
     <form
       ref={formRef}
-      className="mt-12 grid gap-6 sm:grid-cols-2"
+      className="mt-6 grid gap-x-6 gap-y-5 sm:grid-cols-2"
       noValidate
       aria-busy={status === "submitting"}
       onSubmit={handleSubmit}
     >
       {copy.fields.map((field) => (
-        <Field key={field.id} field={field} error={errors[field.id]} />
+        <Field key={field.id} field={field} error={errors[field.id]} onEdit={handleFieldEdit} />
       ))}
 
       <input
@@ -185,7 +236,7 @@ export function ContactForm() {
             <Spinner
               label={copy.sendingLabel}
               reducedLabel={copy.sendingLabel}
-              tone="cream"
+              tone="dark"
             />
           ) : (
             copy.submitLabel
@@ -196,16 +247,21 @@ export function ContactForm() {
           ref={messageRef}
           tabIndex={-1}
           role={status === "error" ? "alert" : "status"}
-          aria-live="polite"
+          aria-live={status === "error" ? "assertive" : "polite"}
           aria-atomic="true"
-          className="mt-6 min-h-6 text-sm text-accent outline-none"
+          className={`mt-5 min-h-6 text-sm outline-none ${
+            status === "error" ? "font-medium text-accent" : "text-primary/80"
+          }`}
         >
           {message}
         </div>
 
-        <p className="mt-6 text-sm text-primary/70">
+        <p className="mt-4 text-sm leading-relaxed text-primary/70">
           {copy.privacyNote}{" "}
-          <Link href={copy.privacyHref} className="underline underline-offset-4 hover:text-accent">
+          <Link
+            href={copy.privacyHref}
+            className="inline-flex min-h-11 items-center font-medium text-accent underline underline-offset-4 hover:text-accent-hover"
+          >
             {copy.privacyLinkLabel}
           </Link>
         </p>
@@ -213,4 +269,3 @@ export function ContactForm() {
     </form>
   );
 }
-

@@ -66,19 +66,19 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ ok: true });
   }
 
-  if (isRateLimited(getClientKey(request))) {
-    return NextResponse.json(
-      { ok: false, message: copy.validation.rateLimited },
-      { status: 429 },
-    );
-  }
-
   const errors = validateLead(values);
 
   if (Object.keys(errors).length > 0) {
     return NextResponse.json(
-      { ok: false, errors, message: copy.error },
+      { ok: false, errors, message: copy.validation.summary },
       { status: 400 },
+    );
+  }
+
+  if (isRateLimited(getClientKey(request))) {
+    return NextResponse.json(
+      { ok: false, message: copy.validation.rateLimited },
+      { status: 429 },
     );
   }
 

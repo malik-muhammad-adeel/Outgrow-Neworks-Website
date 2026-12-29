@@ -1,16 +1,12 @@
 ﻿import {
-  demoAboutStory,
   demoBudgetRanges,
-  demoContactError,
   demoEmail,
   demoOgImage,
   demoPhone,
-  demoResponseTime,
   demoSeoDescription,
   demoSocials,
-  demoTeamCopy,
 } from "@/content/demo";
-import { servicesByGroup, type ServiceGroup } from "@/content/services";
+import { services, servicesByGroup, type ServiceGroup } from "@/content/services";
 import type { SpeedErrorCode } from "@/lib/speed";
 
 export type NavItem = { label: string; href: string };
@@ -21,8 +17,43 @@ export type CardCopy = { title: string; body: string };
 export type NumberedCopy = CardCopy & { number: string };
 export type ExpandedStepCopy = NumberedCopy & { details: string };
 export type FaqCopy = { question: string; answer: string };
-export type ContactFieldCopy = { id: string; label: string; type: "text" | "email" | "url" | "tel" | "textarea" | "select"; required?: boolean; autoComplete?: string; options?: readonly string[] };
+export type ContactFieldCopy = { id: string; label: string; type: "text" | "email" | "url" | "tel" | "textarea" | "select"; required?: boolean; autoComplete?: string; placeholder?: string; options?: readonly string[] };
 export type PlaceholderPageCopy = { h1: HeadingCopy; intro: string; seo: SeoCopy };
+export type AboutCopy = PlaceholderPageCopy & {
+  eyebrow: string;
+  principles: { eyebrow: string; heading: HeadingCopy; items: readonly CardCopy[] };
+  process: { eyebrow: string; heading: HeadingCopy; body: string; linkLabel: string; linkHref: string };
+};
+export type ContactCopy = PlaceholderPageCopy & {
+  eyebrow: string;
+  fields: readonly ContactFieldCopy[];
+  formTitle: string;
+  formBody: string;
+  formCardTitle: string;
+  requiredNote: string;
+  honeypotName: string;
+  submitLabel: string;
+  sendingLabel: string;
+  success: string;
+  error: string;
+  next: { heading: string; steps: readonly CardCopy[] };
+  direct: { heading: string; body: string; email: string };
+  privacyNote: string;
+  privacyLinkLabel: string;
+  privacyHref: string;
+  faqs: { eyebrow: string; heading: HeadingCopy; items: readonly FaqCopy[] };
+  cta: { heading: HeadingCopy; body: string; ctaLabel: string; ctaHref: string };
+  validation: { required: string; email: string; tooLong: string; option: string; summary: string; rateLimited: string };
+};
+export type NotFoundCopy = {
+  seo: SeoCopy;
+  eyebrow: string;
+  h1: HeadingCopy;
+  body: string;
+  primaryCta: NavItem;
+  secondaryCta: NavItem;
+  links: { eyebrow: string; heading: HeadingCopy; items: readonly { title: string; body: string; href: string }[] };
+};
 export type ServiceDetailCopy = {
   navLabel: string;
   nav: { overview: string; includes: string; process: string; faqs: string; related: string };
@@ -132,8 +163,9 @@ export type SiteCopy = {
       detail: ServiceDetailCopy;
     };
     approach: PlaceholderPageCopy & { steps: readonly ExpandedStepCopy[]; reporting: { eyebrow: string; heading: HeadingCopy; note: string; cadences: readonly CardCopy[] } };
-    about: PlaceholderPageCopy & { story: string; principles: { heading: HeadingCopy; items: readonly CardCopy[] }; team: { heading: HeadingCopy; copy: string } };
-    contact: PlaceholderPageCopy & { fields: readonly ContactFieldCopy[]; honeypotName: string; submitLabel: string; sendingLabel: string; success: string; error: string; privacyNote: string; privacyLinkLabel: string; privacyHref: string; validation: { required: string; email: string; tooLong: string; rateLimited: string } };
+    about: AboutCopy;
+    contact: ContactCopy;
+    notFound: NotFoundCopy;
   };
   home: HomeCopy;
   foundations: { eyebrow: string; title: string; intro: string; signature: HeadingCopy; palette: { eyebrow: string; title: string; note: string; swatches: readonly unknown[] }; typography: { eyebrow: string; title: string; note: string; specimens: readonly unknown[] }; logo: { eyebrow: string; title: string; note: string; darkLabel: string; creamLabel: string; fullLabel: string; markLabel: string }; footer: string };
@@ -162,6 +194,7 @@ export const siteCopy = {
       { label: "Approach", href: "/approach" },
       { label: "Packages", href: "/packages" },
       { label: "About", href: "/about" },
+      { label: "White-label", href: "/white-label" },
       { label: "Contact", href: "/contact" },
     ],
   },
@@ -224,36 +257,105 @@ export const siteCopy = {
       reporting: { eyebrow: "HOW WE REPORT", heading: { before: "How we report" }, note: "Reporting cadence can be adjusted to your needs.", cadences: [{ title: "Weekly", body: "Optimization and budget moves" }, { title: "Monthly", body: "Results against your business targets in plain language" }, { title: "Quarterly", body: "Strategy and budget reset" }] },
     },
     about: {
+      eyebrow: "ABOUT OUTGROW NETWORKS",
       h1: { before: "A growth partner, not another ", accent: "vendor." },
-      intro: "A growth partner, not another vendor.",
-      seo: { title: "About | Outgrow Networks", description: "A growth partner, not another vendor." },
-      story: demoAboutStory,
-      principles: { heading: { before: "Principles" }, items: [{ title: "Accountable to outcomes", body: "We measure work against business goals, not vanity metrics." }, { title: "Clear in plain language", body: "You get direct explanations of what is working and what comes next." }, { title: "Strategic before tactical", body: "We decide why, where, and for whom before we build." }, { title: "Built for the long term", body: "We plan for sustainable growth, not short bursts." }] },
-      team: { heading: { before: "Team" }, copy: demoTeamCopy },
+      intro: "Outgrow Networks brings advertising, web builds, and search together as one practical growth partner for businesses that want clear outcomes.",
+      seo: { title: "About | Outgrow Networks", description: "How Outgrow Networks works as a growth partner for advertising, websites, apps, and search." },
+      // TODO(owner): add a verified founder/company story and team bio once provided; do not publish demo copy.
+      principles: {
+        eyebrow: "OUR PRINCIPLES",
+        heading: { before: "The commitments behind ", accent: "every engagement." },
+        items: [
+          { title: "Accountable to outcomes", body: "We measure work against business goals, not vanity metrics." },
+          { title: "Clear in plain language", body: "You get direct explanations of what is working and what comes next." },
+          { title: "Strategic before tactical", body: "We decide why, where, and for whom before we build." },
+          { title: "Built for the long term", body: "We plan for sustainable growth, not short bursts." },
+        ],
+      },
+      process: {
+        eyebrow: "HOW WE WORK",
+        heading: { before: "A clear process, ", accent: "start to finish." },
+        body: "Every engagement follows the same four steps, whether we are running ads, building a site, or growing search visibility.",
+        linkLabel: "See the full approach",
+        linkHref: "/approach",
+      },
     },
     contact: {
+      eyebrow: "CONTACT",
       h1: { before: "Let's talk about your ", accent: "growth." },
-      intro: `Tell us about your business. We reply within ${demoResponseTime}.`,
-      seo: { title: "Contact | Outgrow Networks", description: "Tell us about your business and goals." },
+      intro: "Tell us where your business stands today and what you want to achieve next. We'll review your request and reply with the right next step.",
+      seo: { title: "Contact | Outgrow Networks", description: "Tell us about your business, your goals, and the services you are interested in." },
       fields: [
-        { id: "name", label: "Name", type: "text", required: true, autoComplete: "name" },
-        { id: "email", label: "Work email", type: "email", required: true, autoComplete: "email" },
-        { id: "company", label: "Company", type: "text", required: true, autoComplete: "organization" },
-        { id: "website", label: "Website", type: "url", autoComplete: "url" },
-        { id: "role", label: "Role / job title", type: "text", required: true, autoComplete: "organization-title" },
-        { id: "phone", label: "Contact number", type: "tel", required: true, autoComplete: "tel" },
-        { id: "budget", label: "Monthly ad budget", type: "select", options: demoBudgetRanges },
-        { id: "goal", label: "What are you trying to achieve?", type: "textarea", required: true },
+        { id: "name", label: "Name", type: "text", required: true, autoComplete: "name", placeholder: "Your name" },
+        { id: "email", label: "Work email", type: "email", required: true, autoComplete: "email", placeholder: "you@company.com" },
+        { id: "company", label: "Company", type: "text", required: true, autoComplete: "organization", placeholder: "Company name" },
+        { id: "role", label: "Role / job title", type: "text", autoComplete: "organization-title", placeholder: "Owner, marketing lead..." },
+        { id: "website", label: "Website", type: "url", autoComplete: "url", placeholder: "yourwebsite.com" },
+        { id: "serviceInterest", label: "Service of interest", type: "select", options: [...services.map((service) => service.name), "Not sure yet"], placeholder: "Select a service" },
+        { id: "budget", label: "Monthly ad budget", type: "select", options: demoBudgetRanges, placeholder: "Select a range" },
+        { id: "goal", label: "What are you trying to achieve?", type: "textarea", required: true, placeholder: "Share your goals, timing, or current challenges." },
       ],
+      formTitle: "Start a conversation.",
+      formBody: "Share where you are today and what you want next. The more context you give us, the more useful our reply will be.",
+      formCardTitle: "Project details",
+      requiredNote: "Fields marked with * are required.",
       honeypotName: "company_website_confirm",
       submitLabel: "Request a strategy call",
       sendingLabel: "Sending...",
       success: "Thanks, we have your message and will be in touch shortly.",
-      error: demoContactError,
+      error: "Something went wrong. Please try again in a moment.",
+      next: {
+        heading: "What happens next",
+        steps: [
+          { title: "We read your note", body: "Your request goes to our team by email with the details you share." },
+          { title: "We reply with next steps", body: "We follow up with questions or a clear recommendation on where to start." },
+          { title: "We scope the work", body: "If it looks like a fit, we agree on scope, timeline, and pricing before anything starts." },
+        ],
+      },
+      direct: {
+        heading: "Prefer email?",
+        body: "Send your question directly and we'll take it from there.",
+        email: demoEmail,
+      },
       privacyNote: "By submitting, you agree to our Privacy Policy.",
       privacyLinkLabel: "Privacy Policy",
       privacyHref: "/privacy",
-      validation: { required: "Please complete this field.", email: "Please enter a valid work email address.", tooLong: "This field is too long.", rateLimited: "Too many requests. Please try again shortly." },
+      faqs: {
+        eyebrow: "BEFORE YOU WRITE",
+        heading: { before: "Questions before you ", accent: "reach out?" },
+        items: [
+          { question: "What happens after I submit the form?", answer: "Your details are sent to our team by email. We review your request and reply with follow-up questions or the right next step." },
+          { question: "Do I need to know which service I need?", answer: "No. Choose \"Not sure yet\" for service interest and tell us what you want to achieve. We'll recommend a starting point." },
+          { question: "What information should I include?", answer: "Tell us about your business, what you are trying to achieve, and any timing you have in mind. Website, role, budget range, and service interest are optional." },
+          { question: "Is ad spend included in your fees?", answer: "No. Ad spend is paid directly to the platform and is separate from our management fees." },
+          { question: "Can I email you instead?", answer: "Yes. Use the email address on this page and we'll take it from there." },
+        ],
+      },
+      cta: {
+        heading: { before: "Tell us what you're ", accent: "building." },
+        body: "Share your goals and where you are today. We'll take it from there.",
+        ctaLabel: "Start a request",
+        ctaHref: "#contact-form",
+      },
+      validation: { required: "Please complete this field.", email: "Enter a valid email address, like name@company.com.", tooLong: "This field is too long.", option: "Choose one of the listed options.", summary: "Please check the highlighted fields and try again.", rateLimited: "Too many requests. Please try again shortly." },
+    },
+    notFound: {
+      seo: { title: "Page not found | Outgrow Networks", description: "The page you requested could not be found." },
+      eyebrow: "404",
+      h1: { before: "This page took a ", accent: "wrong turn." },
+      body: "The link may be outdated, or the page may have moved. Use one of the paths below to get back to what you need.",
+      primaryCta: { label: "Back to home", href: "/" },
+      secondaryCta: { label: "Contact us", href: "/contact" },
+      links: {
+        eyebrow: "POPULAR PAGES",
+        heading: { before: "Find your way ", accent: "back." },
+        items: [
+          { title: "Services", body: "Explore advertising, web, app, search, and design services.", href: "/services" },
+          { title: "Portfolio", body: "See live websites, app builds, and concept projects.", href: "/portfolio" },
+          { title: "Packages", body: "Compare starting prices across Advertise, Build, and Grow.", href: "/packages" },
+          { title: "Approach", body: "See the four-step process behind every engagement.", href: "/approach" },
+        ],
+      },
     },
   },
   home: {

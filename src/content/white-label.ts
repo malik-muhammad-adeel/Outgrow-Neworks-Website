@@ -23,6 +23,7 @@ export type PartnershipModel = {
 
 export const whiteLabelCopy: {
   seo: SeoCopy;
+  eyebrow: string;
   h1: HeadingCopy;
   intro: string;
   primaryCtaLabel: string;
@@ -39,7 +40,15 @@ export const whiteLabelCopy: {
     items: readonly WhiteLabelCapability[];
   };
   process: { eyebrow: string; heading: HeadingCopy; body: string; steps: readonly WhiteLabelStep[] };
-  partnership: { eyebrow: string; heading: HeadingCopy; body: string; models: readonly PartnershipModel[] };
+  partnership: {
+    eyebrow: string;
+    heading: HeadingCopy;
+    body: string;
+    note: string;
+    ctaLabel: string;
+    ctaHref: string;
+    models: readonly PartnershipModel[];
+  };
   faqs: { eyebrow: string; heading: HeadingCopy; items: readonly FaqCopy[] };
 } = {
   seo: {
@@ -47,6 +56,7 @@ export const whiteLabelCopy: {
     description:
       "White-label websites, stores, apps, and design delivered under your agency's brand with clear scopes and wholesale rates.",
   },
+  eyebrow: "WHITE-LABEL PARTNERSHIPS",
   h1: { before: "An extra delivery team behind your ", accent: "agency." },
   intro:
     "Outgrow Networks partners with marketing, creative, and digital agencies as a white-label design and development team. You own the client relationship; we deliver the work under your brand.",
@@ -192,6 +202,9 @@ export const whiteLabelCopy: {
     eyebrow: "PARTNERSHIP MODELS",
     heading: { before: "Two ways to ", accent: "work together." },
     body: "Choose the arrangement that matches how your agency sells and delivers work.",
+    note: "Every project and capacity plan is quoted from the scope you send. You approve the wholesale quote before work starts.",
+    ctaLabel: "Get a quote",
+    ctaHref: "/contact",
     models: [
       {
         name: "Project partnerships",

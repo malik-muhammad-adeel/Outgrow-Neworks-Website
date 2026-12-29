@@ -60,7 +60,7 @@ export default function WhiteLabelPage() {
       <Section className="pt-40 lg:pt-48">
         <Container>
           <Reveal>
-            <p className="text-eyebrow font-medium uppercase text-[#9EC2F0]">{copy.model.eyebrow}</p>
+            <p className="text-eyebrow font-medium uppercase text-[#9EC2F0]">{copy.eyebrow}</p>
             <PageHeading copy={copy.h1} className="mt-5" />
             <p className="mt-8 max-w-[62ch] text-body text-white/76">{copy.intro}</p>
             <div className="mt-10 flex flex-wrap gap-3">
@@ -183,6 +183,9 @@ export default function WhiteLabelPage() {
               className="mt-5"
             />
             <p className="mt-5 max-w-[60ch] text-body text-primary/78">{copy.partnership.body}</p>
+            <p className="mt-4 max-w-[60ch] text-sm leading-relaxed text-primary/70">
+              {copy.partnership.note}
+            </p>
           </Reveal>
           <ul className="mt-12 grid gap-4 md:grid-cols-2">
             {copy.partnership.models.map((model, index) => (
@@ -209,6 +212,9 @@ export default function WhiteLabelPage() {
               </Reveal>
             ))}
           </ul>
+          <Reveal className="mt-10">
+            <Button href={copy.partnership.ctaHref}>{copy.partnership.ctaLabel}</Button>
+          </Reveal>
         </Container>
       </Section>
 

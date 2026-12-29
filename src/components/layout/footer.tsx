@@ -12,7 +12,7 @@ type Panel = "project" | "newsletter";
 export function Footer() {
   const [open, setOpen] = useState<Panel>("project");
   const footerLinks = [
-    ...siteCopy.header.nav,
+    ...siteCopy.header.nav.filter((item) => item.href !== "/white-label"),
     { label: siteCopy.footer.whiteLabelLabel, href: "/white-label" },
     { label: siteCopy.footer.privacyLabel, href: "/privacy" },
     { label: siteCopy.footer.termsLabel, href: "/terms" },
@@ -76,7 +76,7 @@ export function Footer() {
             <p className="text-eyebrow font-semibold uppercase text-[#9EC2F0]">{siteCopy.footer.navLabel}</p>
             <ul className="mt-4 space-y-1">
               {footerLinks.map((item) => (
-                <li key={item.href}><Link href={item.href} className="inline-flex min-h-11 items-center py-2 text-sm text-white/72 transition-colors hover:text-white">{item.label}</Link></li>
+                <li key={item.href}><Link href={item.href} className="inline-flex min-h-11 min-w-11 items-center py-2 text-sm text-white/72 transition-colors hover:text-white">{item.label}</Link></li>
               ))}
             </ul>
           </nav>

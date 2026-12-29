@@ -4,9 +4,9 @@ export const FIELD_LIMITS = {
   name: 120,
   email: 254,
   company: 160,
-  website: 500,
   role: 120,
-  phone: 40,
+  website: 500,
+  serviceInterest: 120,
   budget: 120,
   goal: 2000,
 } as const;
@@ -38,6 +38,14 @@ export function validateLead(values: LeadValues): LeadErrors {
 
     if (field.id === "email" && value && !EMAIL_PATTERN.test(value)) {
       errors[field.id] = siteCopy.pages.contact.validation.email;
+      continue;
+    }
+
+    const options: readonly string[] | undefined =
+      "options" in field ? field.options : undefined;
+
+    if (options && value && !options.includes(value)) {
+      errors[field.id] = siteCopy.pages.contact.validation.option;
     }
   }
 
