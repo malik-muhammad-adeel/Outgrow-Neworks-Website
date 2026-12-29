@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { FaqSection } from "@/components/sections/faq-section";
 import { PricingPreview } from "@/components/sections/pricing-preview";
 import { Approach } from "@/components/sections/approach";
@@ -18,16 +19,16 @@ export const metadata = createPageMetadata("/", siteCopy.global.seo);
 
 export default function Home() {
   return (
-    <main id="main-content" className="min-h-dvh">
+    <main id="main-content" className="home-page min-h-dvh">
       <Hero />
       <PlatformStrip />
       <Philosophy />
-      <ServicesOverview />
-      <SpeedSection />
-      <Approach />
+      <Suspense><ServicesOverview /></Suspense>
+      <Suspense><SpeedSection /></Suspense>
+      <Suspense><Approach /></Suspense>
       <Audience />
-      <PortfolioShelf />
-      <PricingPreview />
+      <Suspense><PricingPreview /></Suspense>
+      <Suspense><PortfolioShelf /></Suspense>
       <Testimonials />
       <FaqSection
         id="home-faq"

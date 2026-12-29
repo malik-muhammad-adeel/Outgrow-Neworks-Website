@@ -88,7 +88,7 @@ export function Header() {
       <div className="border-b border-white/10 bg-primary text-white">
         <Container className="flex min-h-11 items-center justify-between gap-4 py-2 text-xs sm:text-sm">
           <p className="text-white/80">{siteCopy.announcement.text}</p>
-          <Link href={siteCopy.announcement.href} onClick={() => { setMenuOpen(false); setDesktopServicesOpen(false); }} className="inline-flex min-h-11 shrink-0 items-center whitespace-nowrap font-semibold text-[#B9D7FF] hover:text-white">
+          <Link prefetch={false} href={siteCopy.announcement.href} onClick={() => { setMenuOpen(false); setDesktopServicesOpen(false); }} className="inline-flex min-h-11 shrink-0 items-center whitespace-nowrap font-semibold text-[#B9D7FF] hover:text-white">
             {siteCopy.announcement.ctaLabel}
           </Link>
         </Container>
@@ -96,7 +96,7 @@ export function Header() {
 
       <div className={`border-b transition-colors ${scrolled || menuOpen ? "border-border/80 bg-background/95 backdrop-blur" : "border-transparent bg-background/90"}`}>
         <Container className="flex h-20 items-center justify-between gap-4">
-          <Link href="/" aria-label={siteCopy.global.brandName} onClick={() => { setMenuOpen(false); setDesktopServicesOpen(false); }} className="inline-flex min-h-11 shrink-0 items-center text-primary">
+          <Link prefetch={false} href="/" aria-label={siteCopy.global.brandName} onClick={() => { setMenuOpen(false); setDesktopServicesOpen(false); }} className="inline-flex min-h-11 shrink-0 items-center text-primary">
             <Logo />
           </Link>
 

@@ -11,7 +11,7 @@ import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { getService, services, type Service } from "@/content/services";
 import { siteCopy } from "@/content/site";
-import { createPageMetadata } from "@/lib/seo";
+import { absoluteUrl, createPageMetadata } from "@/lib/seo";
 
 const copy = siteCopy.pages.services;
 const detail = copy.detail;
@@ -57,6 +57,17 @@ export default async function ServicePage({ params }: ServicePageProps) {
 
   return (
     <main id="main-content" className="min-h-dvh">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Service",
+          name: service.name,
+          description: service.description,
+          url: absoluteUrl(service.href),
+          provider: { "@id": absoluteUrl("/#organization") },
+        }).replace(/</g, "\\u003c") }}
+      />
       <Section className="pt-40 lg:pt-48">
         <Container>
           <Reveal>

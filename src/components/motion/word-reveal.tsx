@@ -1,8 +1,5 @@
-﻿"use client";
-
-import { m } from "motion/react";
+import type { CSSProperties } from "react";
 import type { HeadingCopy } from "@/content/site";
-import { EASE, REVEAL_DISTANCE, REVEAL_DURATION } from "./config";
 
 type WordRevealProps = {
   copy: HeadingCopy;
@@ -31,15 +28,13 @@ export function WordReveal({ copy, level = 1, tone = "dark", className = "" }: W
     <Tag className={`font-serif ${level === 1 ? "text-h1" : "text-h2"} ${headingClass} ${className}`}>
       {segments.map((segment, index) => (
         <span key={`${segment.text}-${index}`}>
-          <m.span
+          <span
             data-motion-word
             className="inline-block"
-            initial={{ opacity: 0, y: REVEAL_DISTANCE }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: REVEAL_DURATION, delay: index * 0.06, ease: EASE }}
+            style={{ "--word-delay": index * 0.06 + "s" } as CSSProperties}
           >
             {segment.accent ? <em className={accentClass}>{segment.text}</em> : segment.text}
-          </m.span>
+          </span>
           {index < segments.length - 1 ? " " : ""}
         </span>
       ))}

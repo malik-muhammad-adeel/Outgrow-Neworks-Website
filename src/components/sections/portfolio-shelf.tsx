@@ -91,6 +91,7 @@ export function PortfolioShelf() {
     const row = rowRef.current;
     const tab = tabRefs.current[activeIndex];
     if (!row || !tab) return;
+    if (activeIndex === 0 && row.scrollLeft === 0) return;
     const target = tab.offsetLeft - (row.clientWidth - tab.clientWidth) / 2;
     row.scrollTo({ left: Math.max(0, target), behavior: reduce ? "auto" : "smooth" });
   }, [activeIndex, reduce]);
@@ -205,7 +206,7 @@ export function PortfolioShelf() {
                     className={`group relative flex h-[17rem] w-11 shrink-0 snap-start flex-col items-center justify-between overflow-hidden rounded-b-md rounded-t-2xl px-1 pb-3 pt-4 text-white shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface motion-safe:transition-[transform,opacity,box-shadow] motion-safe:duration-300 motion-safe:ease-out sm:h-[20rem] sm:w-16 sm:pb-4 sm:pt-5 lg:h-[21rem] lg:w-14 xl:h-[22rem] xl:w-16 ${spineTone(project.slug)} ${
                       isActive
                         ? "translate-y-0 opacity-100 shadow-lg motion-safe:-translate-y-3"
-                        : "translate-y-0 opacity-90 shadow-sm hover:opacity-100 motion-safe:hover:-translate-y-1.5"
+                        : "translate-y-0 shadow-sm motion-safe:hover:-translate-y-1.5"
                     }`}
                   >
                     <span aria-hidden="true" className="flex flex-col items-center gap-1.5">
@@ -223,7 +224,7 @@ export function PortfolioShelf() {
                     </span>
 
                     <span aria-hidden="true" className="flex flex-col items-center gap-1.5">
-                      <span className="text-[0.65rem] font-semibold leading-none tracking-[0.18em] opacity-80">
+                      <span className="text-[0.65rem] font-semibold leading-none tracking-[0.18em]">
                         {String(index + 1).padStart(2, "0")}
                       </span>
                       <span className="h-2 w-2 rounded-full border border-current opacity-70" />

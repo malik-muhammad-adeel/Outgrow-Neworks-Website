@@ -27,6 +27,13 @@ export function TiltCard({ children, className = "", maxTilt = 4 }: TiltCardProp
     };
   }, []);
 
+  if (!active) {
+    return <div data-tilt-card="" data-tilt-active="false" className={className}>{children}</div>;
+  }
+  return <InteractiveTiltCard className={className} maxTilt={maxTilt}>{children}</InteractiveTiltCard>;
+}
+
+function InteractiveTiltCard({ children, className, maxTilt = 4 }: TiltCardProps) {
   const rawRotateX = useMotionValue(0);
   const rawRotateY = useMotionValue(0);
   const rawGlowX = useMotionValue(0);
@@ -40,7 +47,7 @@ export function TiltCard({ children, className = "", maxTilt = 4 }: TiltCardProp
   const glowOpacity = useSpring(rawGlowOpacity, { stiffness: 220, damping: 26 });
 
   function handlePointerMove(event: ReactPointerEvent<HTMLDivElement>) {
-    if (!active || event.pointerType === "touch") return;
+    if (event.pointerType === "touch") return;
     const rect = event.currentTarget.getBoundingClientRect();
     if (rect.width === 0 || rect.height === 0) return;
     const px = (event.clientX - rect.left) / rect.width;
@@ -62,16 +69,12 @@ export function TiltCard({ children, className = "", maxTilt = 4 }: TiltCardProp
   return (
     <m.div
       data-tilt-card=""
-      data-tilt-active={active ? "true" : "false"}
+      data-tilt-active="true"
       onPointerMove={handlePointerMove}
       onPointerLeave={reset}
       onPointerCancel={reset}
       className={`relative isolate ${className}`}
-      style={
-        active
-          ? { rotateX, rotateY, transformPerspective: 900, transformStyle: "preserve-3d" }
-          : undefined
-      }
+      style={{ rotateX, rotateY, transformPerspective: 900, transformStyle: "preserve-3d" }}
     >
       <m.div
         aria-hidden="true"

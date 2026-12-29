@@ -227,3 +227,45 @@ h1, h2, h3, h4, h5, h6 {
   clip: auto;
   white-space: normal;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion-page] {
+    animation: page-enter 280ms ease-out;
+  }
+  [data-motion-word] {
+    animation: word-enter 420ms ease-out var(--word-delay, 0s) backwards;
+  }
+  [data-motion-reveal] {
+    transition: opacity 500ms ease-out var(--reveal-delay, 0s), transform 500ms ease-out var(--reveal-delay, 0s);
+  }
+  [data-reveal-pending]:not(:focus-within) {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+@keyframes page-enter {
+  from { transform: translateY(4px); }
+  to { transform: translateY(0); }
+}
+@keyframes word-enter {
+  from { transform: translateY(0.12em); }
+  to { transform: translateY(0); }
+}
+
+/* Let the browser defer layout and paint of the long home sections off screen. */
+.home-page > section:nth-child(n + 3) {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 700px;
+}
+
+[data-motion-progress] { transform: scaleX(0); }
+@supports (animation-timeline: scroll()) {
+  [data-motion-progress] {
+    animation: reading-progress linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+@keyframes reading-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}

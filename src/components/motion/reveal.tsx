@@ -1,8 +1,4 @@
-"use client";
-
-import { m } from "motion/react";
-import type { ReactNode } from "react";
-import { EASE, REVEAL_DISTANCE, REVEAL_DURATION, VIEWPORT } from "./config";
+import type { CSSProperties, ReactNode } from "react";
 
 type RevealProps = {
   as?: "div" | "li";
@@ -11,19 +7,10 @@ type RevealProps = {
   delay?: number;
 };
 
-export function Reveal({ as = "div", children, className = "", delay = 0 }: RevealProps) {
-  const Component = as === "li" ? m.li : m.div;
-
+export function Reveal({ as: Tag = "div", children, className = "", delay = 0 }: RevealProps) {
   return (
-    <Component
-      data-motion-reveal
-      className={className}
-      initial={{ opacity: 0, y: REVEAL_DISTANCE }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={VIEWPORT}
-      transition={{ duration: REVEAL_DURATION, ease: EASE, delay }}
-    >
+    <Tag data-motion-reveal className={className} style={{ "--reveal-delay": `${delay}s` } as CSSProperties}>
       {children}
-    </Component>
+    </Tag>
   );
 }

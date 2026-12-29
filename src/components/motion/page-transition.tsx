@@ -1,18 +1,28 @@
 "use client";
 
-import { m } from "motion/react";
-import type { ReactNode } from "react";
-import { EASE } from "./config";
+import { useEffect, useRef, type ReactNode } from "react";
 
 export function PageTransition({ children }: { children: ReactNode }) {
-  return (
-    <m.div
-      data-motion-page=""
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4, ease: EASE }}
-    >
-      {children}
-    </m.div>
-  );
+  const root = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const container = root.current;
+    if (!container || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) {
+          entry.target.setAttribute("data-reveal-pending", "");
+          continue;
+        }
+        entry.target.removeAttribute("data-reveal-pending");
+        observer.unobserve(entry.target);
+      }
+    });
+    for (const element of container.querySelectorAll("[data-motion-reveal]")) {
+      observer.observe(element);
+    }
+    return () => observer.disconnect();
+  }, []);
+
+  return <div ref={root} data-motion-page>{children}</div>;
 }

@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import { siteCopy } from "@/content/site";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const configuredUrl = process.env.NEXT_PUBLIC_SITE_URL;
+const fallbackUrl = "https://outgrownetworks.com";
+const origin = new URL(configuredUrl || fallbackUrl);
+const isLoopback = ["localhost", "127.0.0.1", "[::1]"].includes(origin.hostname);
+const siteUrl = process.env.NODE_ENV === "production" && isLoopback ? fallbackUrl : origin.origin;
 
 export function absoluteUrl(path = "/") {
   return new URL(path, siteUrl).toString();
@@ -52,8 +56,6 @@ export function organizationJsonLd() {
     url: absoluteUrl("/"),
     logo: absoluteUrl("/brand/logo-mark-navy.svg"),
     description: siteCopy.global.footerLine,
-    email: siteCopy.global.footerContact.email,
-    telephone: siteCopy.global.footerContact.phone,
-    sameAs: siteCopy.global.footerContact.socials.map((social) => social.href),
+    "@id": absoluteUrl("/#organization"),
   };
 }
