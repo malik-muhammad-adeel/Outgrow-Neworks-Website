@@ -1,10 +1,6 @@
 ﻿import type { Metadata } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { MotionProvider } from "@/components/layout/motion-provider";
-import { SiteLayout } from "@/components/layout/site-layout";
-import { ScrollProgress } from "@/components/motion/scroll-progress";
-import { SoundProvider } from "@/components/motion/sound-provider";
-import { CustomCursor } from "@/components/ui/custom-cursor";
 import { siteCopy } from "@/content/site";
 import { createPageMetadata, organizationJsonLd } from "@/lib/seo";
 import "@/styles/globals.css";
@@ -35,13 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           {siteCopy.global.skipLink}
         </a>
-        <MotionProvider>
-          <SoundProvider>
-            <ScrollProgress />
-            <SiteLayout>{children}</SiteLayout>
-          </SoundProvider>
-        </MotionProvider>
-        <CustomCursor />
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );

@@ -151,7 +151,7 @@ export type SiteCopy = {
     copyright: (year: number) => string; seo: { title: string; description: string; ogImage: string; ogTagline: string };
     sound: { label: string; onLabel: string; offLabel: string };
   };
-  announcement: { text: string; ctaLabel: string; href: string };
+  announcement: { label: string; text: string; ctaLabel: string; href: string };
   header: { primaryLabel: string; menuLabel: string; openMenuLabel: string; closeMenuLabel: string; servicesLabel: string; nav: readonly NavItem[] };
   footer: { navLabel: string; contactLabel: string; socialLabel: string; privacyLabel: string; termsLabel: string; whiteLabelLabel: string; vaultCtaTitle: string; vaultCtaBody: string; vaultCtaLabel: string; vaultCtaHref: string; vaultNewsletterTitle: string; vaultNewsletterBody: string; newsletterLabel: string; newsletterPlaceholder: string; newsletterSubmit: string; newsletterSuccess: string; newsletterError: string };
   pages: {
@@ -183,7 +183,7 @@ export const siteCopy = {
     seo: { title: "Outgrow Networks | Performance Growth Partner", description: demoSeoDescription, ogImage: demoOgImage, ogTagline: "Build. Advertise. Grow." },
     sound: { label: "Interface sounds", onLabel: "Turn sounds on", offLabel: "Turn sounds off" },
   },
-  announcement: { text: "Accepting select web, app, ads, and SEO projects.", ctaLabel: "Start a project", href: "/contact" },
+  announcement: { label: "Site announcement", text: "Accepting select web, app, ads, and SEO projects.", ctaLabel: "Start a project", href: "/contact" },
   header: {
     primaryLabel: "Primary navigation",
     menuLabel: "Mobile navigation",

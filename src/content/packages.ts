@@ -52,6 +52,7 @@ export const packagesPageCopy: {
     body: string;
     caption: string;
     criteriaLabel: string;
+    scrollHint: string;
     tabLabel: string;
     groups: readonly ComparisonGroupCopy[];
   };
@@ -238,6 +239,7 @@ export const packagesPageCopy: {
     body: "Switch between Advertise, Build, and Grow to see what each package covers.",
     caption: "Package comparison",
     criteriaLabel: "Feature",
+    scrollHint: "Swipe sideways to compare all three packages. Feature names stay pinned.",
     tabLabel: "Package category to compare",
     groups: [
       {

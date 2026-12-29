@@ -1,4 +1,4 @@
-﻿import { Reveal } from "@/components/motion/reveal";
+import { Reveal } from "@/components/motion/reveal";
 import { STAGGER } from "@/components/motion/config";
 import { FinalCta } from "@/components/sections/final-cta";
 import { AccentHeading } from "@/components/ui/accent-heading";
@@ -15,7 +15,7 @@ export const metadata = createPageMetadata("/approach", copy.seo);
 export default function ApproachPage() {
   return (
     <main id="main-content" className="min-h-dvh">
-      <Section className="pt-40 lg:pt-48">
+      <Section className="pt-16 lg:pt-48">
         <Container>
           <Reveal>
             <PageHeading copy={copy.h1} />

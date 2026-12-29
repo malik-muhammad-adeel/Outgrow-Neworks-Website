@@ -1,4 +1,4 @@
-﻿import { Reveal } from "@/components/motion/reveal";
+import { Reveal } from "@/components/motion/reveal";
 import { ContactForm } from "@/components/forms/contact-form";
 import { FaqSection } from "@/components/sections/faq-section";
 import { AccentHeading } from "@/components/ui/accent-heading";
@@ -16,7 +16,7 @@ export const metadata = createPageMetadata("/contact", copy.seo);
 export default function ContactPage() {
   return (
     <main id="main-content" className="min-h-dvh">
-      <Section className="pt-40 lg:pt-48">
+      <Section className="pt-16 lg:pt-48">
         <Container>
           <Reveal className="max-w-[52rem]">
             <p className="text-eyebrow font-medium uppercase text-[#9EC2F0]">{copy.eyebrow}</p>

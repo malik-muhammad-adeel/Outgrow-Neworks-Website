@@ -128,7 +128,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   return (
     <main id="main-content" className="min-h-dvh">
-      <Section className="pt-40 lg:pt-48">
+      <Section className="pt-16 lg:pt-48">
         <Container>
           <div
             className={

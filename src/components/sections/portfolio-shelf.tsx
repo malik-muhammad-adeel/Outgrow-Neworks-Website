@@ -224,7 +224,7 @@ export function PortfolioShelf() {
                     </span>
 
                     <span aria-hidden="true" className="flex flex-col items-center gap-1.5">
-                      <span className="text-[0.65rem] font-semibold leading-none tracking-[0.18em]">
+                      <span className="text-xs font-semibold leading-none tracking-[0.18em]">
                         {String(index + 1).padStart(2, "0")}
                       </span>
                       <span className="h-2 w-2 rounded-full border border-current opacity-70" />

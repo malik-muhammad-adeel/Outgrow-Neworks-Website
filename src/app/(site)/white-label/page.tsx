@@ -57,7 +57,7 @@ export default function WhiteLabelPage() {
 
   return (
     <main id="main-content" className="min-h-dvh">
-      <Section className="pt-40 lg:pt-48">
+      <Section className="pt-16 lg:pt-48">
         <Container>
           <Reveal>
             <p className="text-eyebrow font-medium uppercase text-[#9EC2F0]">{copy.eyebrow}</p>

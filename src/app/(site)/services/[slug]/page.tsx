@@ -8,6 +8,7 @@ import { FinalCta } from "@/components/sections/final-cta";
 import { AccentHeading } from "@/components/ui/accent-heading";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
+import { ScrollNav } from "@/components/ui/scroll-nav";
 import { Section } from "@/components/ui/section";
 import { getService, services, type Service } from "@/content/services";
 import { siteCopy } from "@/content/site";
@@ -68,7 +69,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
           provider: { "@id": absoluteUrl("/#organization") },
         }).replace(/</g, "\\u003c") }}
       />
-      <Section className="pt-40 lg:pt-48">
+      <Section className="pt-16 lg:pt-48">
         <Container>
           <Reveal>
             <p className="flex flex-wrap items-center gap-x-4 gap-y-2 text-eyebrow font-medium uppercase text-[#9EC2F0]">
@@ -93,7 +94,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
         className="sticky top-[var(--header-height)] z-30 border-y border-border bg-surface/95 backdrop-blur"
       >
         <Container>
-          <ul className="flex gap-6 overflow-x-auto">
+          <ScrollNav>
             {navItems.map((item) => (
               <li key={item.id} className="shrink-0">
                 <Link
@@ -104,7 +105,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
                 </Link>
               </li>
             ))}
-          </ul>
+          </ScrollNav>
         </Container>
       </nav>
 

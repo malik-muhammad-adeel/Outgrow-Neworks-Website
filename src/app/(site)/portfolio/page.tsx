@@ -18,7 +18,7 @@ export const metadata = createPageMetadata("/portfolio", copy.seo);
 export default function PortfolioPage() {
   return (
     <main id="main-content" className="min-h-dvh">
-      <Section className="pt-40 lg:pt-48">
+      <Section className="pt-16 lg:pt-48">
         <Container>
           <Reveal>
             <PageHeading copy={copy.h1} />

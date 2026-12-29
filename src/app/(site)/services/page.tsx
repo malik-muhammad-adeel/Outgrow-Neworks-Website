@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { Fragment } from "react";
 import { STAGGER } from "@/components/motion/config";
 import { Reveal } from "@/components/motion/reveal";
@@ -61,7 +61,7 @@ function ServicesInterlude() {
 export default function ServicesPage() {
   return (
     <main id="main-content" className="min-h-dvh">
-      <Section className="pt-40 lg:pt-48">
+      <Section className="pt-16 lg:pt-48">
         <Container>
           <Reveal>
             <p className="text-eyebrow font-medium uppercase text-[#9EC2F0]">{copy.index.eyebrow}</p>

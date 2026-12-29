@@ -1,4 +1,4 @@
-import type { MetadataRoute } from "next";
+﻿import type { MetadataRoute } from "next";
 import { portfolioProjects } from "@/content/portfolio";
 import { services } from "@/content/services";
 import { absoluteUrl } from "@/lib/seo";

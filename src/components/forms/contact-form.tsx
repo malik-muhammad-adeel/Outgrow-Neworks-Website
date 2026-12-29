@@ -24,7 +24,7 @@ function Field({ field, error, onEdit }: FieldProps) {
   const errorId = `${field.id}-error`;
   const limit = FIELD_LIMITS[field.id as keyof typeof FIELD_LIMITS];
   const baseClass =
-    "mt-2 w-full rounded-2xl border bg-surface px-4 py-3 text-sm text-primary outline-none transition-colors placeholder:text-text-muted/60 focus:border-accent focus:ring-1 focus:ring-accent";
+    "mt-2 w-full rounded-2xl border bg-surface px-4 py-3 text-base text-primary outline-none transition-colors placeholder:text-text-muted/60 focus:border-accent focus:ring-1 focus:ring-accent";
   const fieldClass = `${baseClass} ${
     error ? "border-accent ring-1 ring-accent/25" : "border-border"
   }`;

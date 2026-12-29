@@ -10,7 +10,7 @@ export function LegalDocument({ copy }: { copy: LegalDocumentCopy }) {
 
   return (
     <>
-      <Section className="pt-40 lg:pt-48">
+      <Section className="pt-16 lg:pt-48">
         <Container>
           <Reveal className="max-w-[52rem]">
             <PageHeading copy={copy.h1} />

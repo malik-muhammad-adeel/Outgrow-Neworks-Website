@@ -89,7 +89,7 @@ function ScoreRing({
       </svg>
       <div aria-hidden="true" className="absolute inset-0 flex flex-col items-center justify-center">
         <span className="font-serif text-[2.35rem] leading-none text-primary">{clamped}</span>
-        <span className="mt-1 text-[0.68rem] font-medium leading-none text-text-muted">{unitLabel}</span>
+        <span className="mt-1 text-xs font-medium leading-none text-text-muted">{unitLabel}</span>
       </div>
     </div>
   );
@@ -239,7 +239,7 @@ export function SpeedTestForm({ copy, errors }: SpeedTestFormProps) {
             placeholder={copy.placeholder}
             aria-invalid={fieldIsInvalid || undefined}
             aria-describedby={describedBy}
-            className={`min-h-11 w-full flex-1 rounded-2xl border bg-surface px-4 py-3 text-sm text-primary outline-none transition-colors placeholder:text-text-muted/60 focus:border-accent focus:ring-1 focus:ring-accent disabled:opacity-60 ${
+            className={`min-h-11 w-full flex-1 rounded-2xl border bg-surface px-4 py-3 text-base text-primary outline-none transition-colors placeholder:text-text-muted/60 focus:border-accent focus:ring-1 focus:ring-accent disabled:opacity-60 ${
               fieldIsInvalid ? "border-accent-hover" : "border-border"
             }`}
           />

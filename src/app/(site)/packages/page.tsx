@@ -8,6 +8,7 @@ import { FinalCta } from "@/components/sections/final-cta";
 import { AccentHeading } from "@/components/ui/accent-heading";
 import { Container } from "@/components/ui/container";
 import { PageHeading } from "@/components/ui/page-heading";
+import { ScrollNav } from "@/components/ui/scroll-nav";
 import { Section } from "@/components/ui/section";
 import { Tabs } from "@/components/ui/tabs";
 import {
@@ -30,68 +31,108 @@ function priceLabel(pkg: PackageCopy) {
 
 function ComparisonTable({ group }: { group: ComparisonGroupCopy }) {
   const { comparison, labels } = copy;
+  const hintId = `compare-hint-${group.tab.toLowerCase()}`;
+  const lastRowIndex = group.rows.length - 1;
 
   return (
-    <div
-      role="region"
-      aria-label={`${comparison.caption}: ${group.tab}`}
-      tabIndex={0}
-      className="relative overflow-x-auto rounded-3xl border border-border bg-surface"
-    >
-      <table className="w-full min-w-[46rem] border-collapse text-left text-sm">
-        <caption className="sr-only">
-          {comparison.caption}: {group.tab}
-        </caption>
-        <thead>
-          <tr className="border-b border-border bg-background/70">
-            <th scope="col" className="w-[21%] px-5 py-4">
-              <span className="sr-only">{comparison.criteriaLabel}</span>
-            </th>
-            {group.columns.map((column) => (
-              <th key={column} scope="col" className="px-5 py-4 font-serif text-base text-primary">
-                {column}
+    <div>
+      <p
+        id={hintId}
+        className="mb-3 flex items-start gap-2 text-xs font-medium text-text-muted md:hidden"
+      >
+        <svg
+          aria-hidden="true"
+          className="mt-0.5 h-4 w-4 shrink-0 text-accent"
+          viewBox="0 0 20 20"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M3 10h14M6.5 6.5 3 10l3.5 3.5M13.5 6.5 17 10l-3.5 3.5" />
+        </svg>
+        <span>{comparison.scrollHint}</span>
+      </p>
+      <div
+        role="region"
+        aria-label={`${comparison.caption}: ${group.tab}`}
+        aria-describedby={hintId}
+        tabIndex={0}
+        className="max-h-[min(65vh,30rem)] overflow-auto overscroll-x-contain rounded-3xl border border-border bg-surface [contain:paint] md:max-h-none md:overflow-visible"
+      >
+        <table className="w-full min-w-[42rem] border-separate border-spacing-0 text-left text-sm">
+          <caption className="sr-only">
+            {comparison.caption}: {group.tab}
+          </caption>
+          <thead>
+            <tr>
+              <th
+                scope="col"
+                className="sticky left-0 top-0 z-30 w-[24%] border-b border-border bg-background px-4 py-4 md:static md:w-[21%] md:bg-background/70 md:px-5"
+              >
+                <span className="sr-only">{comparison.criteriaLabel}</span>
               </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {group.rows.map((row) => (
-            <tr key={row.label} className="border-b border-border last:border-b-0">
-              <th scope="row" className="px-5 py-4 align-top font-medium text-primary">
-                {row.label}
-              </th>
-              {row.values.map((value, index) => (
-                <td key={`${row.label}-${index}`} className="px-5 py-4 align-top text-primary/78">
-                  {value === packageComparisonMarkers.included ? (
-                    <span className="inline-flex items-center gap-2 text-primary">
-                      <svg
-                        aria-hidden="true"
-                        className="h-4 w-4 shrink-0 text-accent"
-                        viewBox="0 0 20 20"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.75"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <path d="M4 10.5l4 4 8-9" />
-                      </svg>
-                      {labels.included}
-                    </span>
-                  ) : value === packageComparisonMarkers.notIncluded ? (
-                    <>
-                      <span aria-hidden="true">{value}</span>
-                      <span className="sr-only">{labels.notIncluded}</span>
-                    </>
-                  ) : (
-                    value
-                  )}
-                </td>
+              {group.columns.map((column) => (
+                <th
+                  key={column}
+                  scope="col"
+                  className="sticky top-0 z-20 border-b border-border bg-background px-4 py-4 font-serif text-base text-primary md:static md:bg-background/70 md:px-5"
+                >
+                  {column}
+                </th>
               ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {group.rows.map((row, rowIndex) => (
+              <tr key={row.label}>
+                <th
+                  scope="row"
+                  className={`sticky left-0 z-10 bg-surface px-4 py-4 align-top font-medium text-primary md:static md:px-5 ${
+                    rowIndex === lastRowIndex ? "" : "border-b border-border"
+                  }`}
+                >
+                  {row.label}
+                </th>
+                {row.values.map((value, index) => (
+                  <td
+                    key={`${row.label}-${index}`}
+                    className={`bg-surface px-4 py-4 align-top text-primary/78 md:px-5 ${
+                      rowIndex === lastRowIndex ? "" : "border-b border-border"
+                    }`}
+                  >
+                    {value === packageComparisonMarkers.included ? (
+                      <span className="inline-flex items-center gap-2 text-primary">
+                        <svg
+                          aria-hidden="true"
+                          className="h-4 w-4 shrink-0 text-accent"
+                          viewBox="0 0 20 20"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.75"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          <path d="M4 10.5l4 4 8-9" />
+                        </svg>
+                        {labels.included}
+                      </span>
+                    ) : value === packageComparisonMarkers.notIncluded ? (
+                      <>
+                        <span aria-hidden="true">{value}</span>
+                        <span className="sr-only">{labels.notIncluded}</span>
+                      </>
+                    ) : (
+                      value
+                    )}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }
@@ -113,7 +154,7 @@ export default function PackagesPage() {
 
   return (
     <main id="main-content" className="min-h-dvh">
-      <Section className="pt-40 lg:pt-48">
+      <Section className="pt-16 lg:pt-48">
         <Container>
           <Reveal>
             <PageHeading copy={copy.h1} />
@@ -127,7 +168,7 @@ export default function PackagesPage() {
         className="sticky top-[var(--header-height)] z-30 border-y border-border bg-surface/95 backdrop-blur"
       >
         <Container>
-          <ul className="flex gap-6 overflow-x-auto">
+          <ScrollNav>
             {jumpLinks.map((link) => (
               <li key={link.href} className="shrink-0">
                 <Link
@@ -138,7 +179,7 @@ export default function PackagesPage() {
                 </Link>
               </li>
             ))}
-          </ul>
+          </ScrollNav>
         </Container>
       </nav>
 

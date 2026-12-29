@@ -1,4 +1,4 @@
-﻿import { Reveal } from "@/components/motion/reveal";
+import { Reveal } from "@/components/motion/reveal";
 import { Container } from "@/components/ui/container";
 import { siteCopy } from "@/content/site";
 
@@ -14,9 +14,7 @@ export function PlatformStrip() {
             {platforms.names.map((name, index) => (
               <li key={name} className="flex items-center gap-3 text-sm text-white/85">
                 {index > 0 ? (
-                  <span aria-hidden="true" className="text-[#9EC2F0]/60">
-                    Â·
-                  </span>
+                  <span aria-hidden="true" className="h-1 w-1 rounded-full bg-[#9EC2F0]/60" />
                 ) : null}
                 {name}
               </li>

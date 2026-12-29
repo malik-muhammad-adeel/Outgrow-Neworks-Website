@@ -1,4 +1,4 @@
-﻿import { STAGGER } from "@/components/motion/config";
+import { STAGGER } from "@/components/motion/config";
 import { Reveal } from "@/components/motion/reveal";
 import { FinalCta } from "@/components/sections/final-cta";
 import { AccentHeading } from "@/components/ui/accent-heading";
@@ -17,7 +17,7 @@ export const metadata = createPageMetadata("/about", copy.seo);
 export default function AboutPage() {
   return (
     <main id="main-content" className="min-h-dvh">
-      <Section className="pt-40 lg:pt-48">
+      <Section className="pt-16 lg:pt-48">
         <Container>
           <Reveal className="max-w-[52rem]">
             <p className="text-eyebrow font-medium uppercase text-[#9EC2F0]">{copy.eyebrow}</p>

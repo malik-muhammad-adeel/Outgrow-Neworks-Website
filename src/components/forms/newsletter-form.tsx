@@ -39,7 +39,7 @@ export function NewsletterForm() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder={siteCopy.footer.newsletterPlaceholder}
-          className="mt-2 min-h-11 w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/35 outline-none focus:border-[#9EC2F0]"
+          className="mt-2 min-h-11 w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-base text-white placeholder:text-white/35 outline-none focus:border-[#9EC2F0]"
           autoComplete="email"
         />
       </label>

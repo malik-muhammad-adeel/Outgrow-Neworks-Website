@@ -26,12 +26,13 @@ export function Header() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [menuTop, setMenuTop] = useState(80);
   const [desktopServicesOpen, setDesktopServicesOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const servicesRef = useRef<HTMLDivElement>(null);
-  const headerRef = useRef<HTMLElement>(null);
+  const headerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const header = headerRef.current;
@@ -57,6 +58,12 @@ export function Header() {
     if (!menuOpen) return;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    const syncMenuTop = () => {
+      const bar = headerRef.current;
+      if (bar) setMenuTop(Math.round(bar.getBoundingClientRect().bottom));
+    };
+    syncMenuTop();
+    window.addEventListener("resize", syncMenuTop);
     const focusableItems = () => Array.from(menuRef.current?.querySelectorAll<HTMLElement>("a[href], button:not([disabled])") ?? []);
     focusableItems()[0]?.focus();
     const onKeyDown = (event: KeyboardEvent) => {
@@ -69,7 +76,11 @@ export function Header() {
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
     };
     document.addEventListener("keydown", onKeyDown);
-    return () => { document.body.style.overflow = previousOverflow; document.removeEventListener("keydown", onKeyDown); };
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("resize", syncMenuTop);
+    };
   }, [menuOpen]);
 
   useEffect(() => {
@@ -84,8 +95,8 @@ export function Header() {
   const nav = siteCopy.header.nav.filter((i) => i.label !== "Services");
 
   return (
-    <header ref={headerRef} className="sticky top-0 z-50">
-      <div className="border-b border-white/10 bg-primary text-white">
+    <>
+      <div role="region" aria-label={siteCopy.announcement.label} className="border-b border-white/10 bg-primary text-white">
         <Container className="flex min-h-11 items-center justify-between gap-4 py-2 text-xs sm:text-sm">
           <p className="text-white/80">{siteCopy.announcement.text}</p>
           <Link prefetch={false} href={siteCopy.announcement.href} onClick={() => { setMenuOpen(false); setDesktopServicesOpen(false); }} className="inline-flex min-h-11 shrink-0 items-center whitespace-nowrap font-semibold text-[#B9D7FF] hover:text-white">
@@ -94,6 +105,7 @@ export function Header() {
         </Container>
       </div>
 
+      <header ref={headerRef} className="sticky top-0 z-50">
       <div className={`border-b transition-colors ${scrolled || menuOpen ? "border-border/80 bg-background/95 backdrop-blur" : "border-transparent bg-background/90"}`}>
         <Container className="flex h-20 items-center justify-between gap-4">
           <Link prefetch={false} href="/" aria-label={siteCopy.global.brandName} onClick={() => { setMenuOpen(false); setDesktopServicesOpen(false); }} className="inline-flex min-h-11 shrink-0 items-center text-primary">
@@ -153,7 +165,7 @@ export function Header() {
             <div className="hidden xl:block">
               <Button href="/contact" tone="cream" className="whitespace-nowrap">{siteCopy.global.navCta}</Button>
             </div>
-            <button ref={toggleRef} type="button" className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-primary/20 text-primary xl:hidden" aria-label={menuOpen ? siteCopy.header.closeMenuLabel : siteCopy.header.openMenuLabel} aria-expanded={menuOpen} aria-controls="site-mobile-menu" onClick={() => setMenuOpen((open) => !open)}>
+            <button ref={toggleRef} type="button" className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-primary/20 text-primary xl:hidden" aria-label={menuOpen ? siteCopy.header.closeMenuLabel : siteCopy.header.openMenuLabel} aria-expanded={menuOpen} aria-controls="site-mobile-menu" onClick={() => { if (!menuOpen) { const bar = headerRef.current; if (bar) setMenuTop(Math.round(bar.getBoundingClientRect().bottom)); } setMenuOpen((open) => !open); }}>
               <MenuIcon open={menuOpen} />
             </button>
           </div>
@@ -161,7 +173,7 @@ export function Header() {
       </div>
 
       {menuOpen ? (
-        <div id="site-mobile-menu" ref={menuRef} aria-label={siteCopy.header.menuLabel} className="fixed inset-x-0 bottom-0 top-[var(--header-height)] z-40 overflow-y-auto bg-background px-6 pb-10 xl:hidden">
+        <div id="site-mobile-menu" ref={menuRef} aria-label={siteCopy.header.menuLabel} style={{ top: menuTop }} className="fixed inset-x-0 bottom-0 z-40 overflow-y-auto bg-background px-6 pb-10 xl:hidden">
           <nav aria-label={siteCopy.header.menuLabel} className="flex flex-col">
             <div className="border-b border-border">
               <button type="button" className="flex min-h-11 w-full items-center justify-between py-4 font-serif text-[1.75rem] text-primary" aria-expanded={mobileServicesOpen} onClick={() => setMobileServicesOpen((v) => !v)}>
@@ -193,7 +205,8 @@ export function Header() {
           <div className="mt-8"><Button href="/contact" tone="cream" onClick={() => setMenuOpen(false)}>{siteCopy.global.navCta}</Button></div>
         </div>
       ) : null}
-    </header>
+      </header>
+    </>
   );
 }
 
