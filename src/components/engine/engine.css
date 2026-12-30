@@ -5,3 +5,5 @@
 @media(max-height:500px){.engine-header{padding-top:8px;padding-bottom:8px}.engine-spatial{top:auto}}
 
 .engine-intro .engine-scene{animation:engine-assemble .9s ease-out both}@keyframes engine-assemble{from{opacity:0;transform:scale(.86) rotate(-5deg)}to{opacity:1;transform:scale(1) rotate(0)}}@media(prefers-reduced-motion:reduce){.engine-intro .engine-scene{animation:none}}
+
+.engine-canvas{cursor:grab;touch-action:none}.engine-canvas:active{cursor:grabbing}.engine-rotate-help{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:12px;font-size:11px;color:#c2cddd}.engine-rotate-help button{padding:8px;font-size:11px}

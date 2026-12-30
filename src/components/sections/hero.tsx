@@ -1,62 +1,35 @@
-import { HeroArt } from "@/components/motion/hero-art";
-import { Reveal } from "@/components/motion/reveal";
-import { WordReveal } from "@/components/motion/word-reveal";
+﻿import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
+import { Logo } from "@/components/ui/logo";
 import { siteCopy } from "@/content/site";
-
-function ReportingPanel() {
-  const { panel } = siteCopy.home.hero;
-
-  return (
-    <Reveal delay={0.2}>
-      <div className="w-full max-w-[22rem] rounded-3xl border border-white/12 bg-[#0B1426]/72 p-6 shadow-[0_30px_80px_rgba(11,20,38,0.35)] backdrop-blur-md lg:ml-auto">
-        <p className="text-eyebrow font-semibold uppercase text-[#9EC2F0]">{panel.label}</p>
-        <ul className="mt-5">
-          {panel.items.map((item, index) => (
-            <li
-              key={item.title}
-              className={`border-white/12 py-4 ${index > 0 ? "border-t" : "pt-0"} ${
-                index === panel.items.length - 1 ? "pb-0" : ""
-              }`}
-            >
-              <p className="font-serif text-h3 text-white">{item.title}</p>
-              <p className="mt-1 text-sm leading-relaxed text-white/72">{item.body}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </Reveal>
-  );
-}
+import "./hero.css";
 
 export function Hero() {
   const { hero } = siteCopy.home;
-
   return (
-    <section className="relative overflow-hidden border-b border-white/10 bg-primary pb-20 pt-16 lg:pb-28 lg:pt-24">
-      <HeroArt />
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(16,29,53,0.92)_0%,rgba(16,29,53,0.72)_38%,rgba(16,29,53,0.35)_72%,rgba(16,29,53,0.2)_100%)]" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#0B1426] to-transparent" />
-      <Container className="relative z-10">
-        <div className="grid gap-14 lg:grid-cols-[1.4fr_0.8fr] lg:items-end">
-          <Reveal className="max-w-[48rem]">
-            <p className="text-eyebrow font-semibold uppercase text-[#9EC2F0]">{hero.eyebrow}</p>
-            <WordReveal
-              copy={hero.heading}
-              className="mt-6 max-w-[17ch] text-white sm:max-w-[18ch] [text-wrap:balance]"
-            />
-            <p className="mt-8 max-w-[54ch] text-base leading-7 text-white/78 sm:text-body">{hero.sub}</p>
-            <div className="mt-10 flex flex-wrap gap-3">
+    <section className="home-hero" aria-labelledby="hero-heading">
+      <Container>
+        <div className="home-hero-grid">
+          <div className="home-hero-copy">
+            <p className="home-hero-positioning">{hero.eyebrow}</p>
+            <h1 id="hero-heading">{hero.headlineLines.map(line => <span key={line}>{line}</span>)}</h1>
+            <p className="home-hero-description">{hero.sub}</p>
+            <div className="home-hero-actions">
               <Button href="/contact">{hero.primaryCta}</Button>
-              <Button href="/services" variant="secondary" tone="dark">
-                {hero.secondaryCta}
-              </Button>
+              <Button href="/services" variant="secondary" tone="dark">{hero.secondaryCta}</Button>
             </div>
-          </Reveal>
-          <div className="lg:pb-4">
-            <ReportingPanel />
           </div>
+          <div className="home-hero-sculpture" aria-hidden="true">
+            <div className="home-hero-orbit orbit-one" />
+            <div className="home-hero-orbit orbit-two" />
+            <div className="home-hero-mark mark-shadow"><Logo variant="mark" /></div>
+            <div className="home-hero-mark mark-face"><Logo variant="mark" /></div>
+            <div className="home-hero-signature">{hero.artCaption}</div>
+          </div>
+        </div>
+        <div className="home-hero-services" aria-label={hero.servicesLabel}>
+          {hero.serviceLinks.map(item => <Link href={item.href} key={item.href}><span>{item.name}</span><span>{item.description}</span><span aria-hidden="true">&#8599;</span></Link>)}
         </div>
       </Container>
     </section>
