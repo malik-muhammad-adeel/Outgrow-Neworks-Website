@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -96,7 +96,7 @@ export function Header() {
 
   return (
     <>
-      <div role="region" aria-label={siteCopy.announcement.label} className="border-b border-white/10 bg-primary text-white">
+      <div role="region" aria-label={siteCopy.announcement.label} className="bg-primary text-white">
         <Container className="flex min-h-11 items-center justify-between gap-4 py-2 text-xs sm:text-sm">
           <p className="text-white/80">{siteCopy.announcement.text}</p>
           <Link prefetch={false} href={siteCopy.announcement.href} onClick={() => { setMenuOpen(false); setDesktopServicesOpen(false); }} className="inline-flex min-h-11 shrink-0 items-center whitespace-nowrap font-semibold text-[#B9D7FF] hover:text-white">
@@ -105,18 +105,18 @@ export function Header() {
         </Container>
       </div>
 
-      <header ref={headerRef} className="sticky top-0 z-50">
+      <header ref={headerRef} className="site-navigation sticky top-0 z-50">
       <div className={`border-b transition-colors ${scrolled || menuOpen ? "border-border/80 bg-background/95 backdrop-blur" : "border-transparent bg-background/90"}`}>
         <Container className="flex h-20 items-center justify-between gap-4">
           <Link prefetch={false} href="/" aria-label={siteCopy.global.brandName} onClick={() => { setMenuOpen(false); setDesktopServicesOpen(false); }} className="inline-flex min-h-11 shrink-0 items-center text-primary">
             <Logo />
           </Link>
 
-          <nav aria-label={siteCopy.header.primaryLabel} className="hidden items-center gap-1 xl:flex">
+          <nav aria-label={siteCopy.header.primaryLabel} className="hidden items-center gap-1 rounded-full bg-[#EAF0F7] p-1 xl:flex">
             <div ref={servicesRef} className="relative" onMouseEnter={() => setDesktopServicesOpen(true)} onMouseLeave={() => setDesktopServicesOpen(false)}>
               <button
                 type="button"
-                className={`inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap px-3 text-sm font-medium transition-colors ${isActive("/services") ? "text-accent" : "text-primary/80 hover:text-primary"}`}
+                className={`inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap px-3 text-sm font-medium transition-colors ${isActive("/services") ? "rounded-full bg-primary text-white" : "rounded-full text-primary/80 hover:bg-primary/5 hover:text-primary"}`}
                 aria-expanded={desktopServicesOpen}
                 aria-haspopup="true"
                 onClick={() => setDesktopServicesOpen((v) => !v)}
@@ -154,7 +154,7 @@ export function Header() {
             </div>
 
             {nav.map((item) => (
-              <Link key={item.href} href={item.href} aria-current={isActive(item.href) ? "page" : undefined} className={`inline-flex min-h-11 items-center whitespace-nowrap px-3 text-sm font-medium transition-colors ${isActive(item.href) ? "text-accent" : "text-primary/80 hover:text-primary"}`}>
+              <Link key={item.href} href={item.href} aria-current={isActive(item.href) ? "page" : undefined} className={`inline-flex min-h-11 items-center whitespace-nowrap px-3 text-sm font-medium transition-colors ${isActive(item.href) ? "rounded-full bg-primary text-white" : "rounded-full text-primary/80 hover:bg-primary/5 hover:text-primary"}`}>
                 {item.label}
               </Link>
             ))}
@@ -209,6 +209,3 @@ export function Header() {
     </>
   );
 }
-
-
-

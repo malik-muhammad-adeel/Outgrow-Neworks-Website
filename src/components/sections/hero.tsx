@@ -1,4 +1,4 @@
-﻿import { HeroArt } from "@/components/motion/hero-art";
+import { HeroArt } from "@/components/motion/hero-art";
 import { Reveal } from "@/components/motion/reveal";
 import { WordReveal } from "@/components/motion/word-reveal";
 import { Button } from "@/components/ui/button";
@@ -39,12 +39,12 @@ export function Hero() {
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(16,29,53,0.92)_0%,rgba(16,29,53,0.72)_38%,rgba(16,29,53,0.35)_72%,rgba(16,29,53,0.2)_100%)]" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#0B1426] to-transparent" />
       <Container className="relative z-10">
-        <div className="grid gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
+        <div className="grid gap-14 lg:grid-cols-[1.4fr_0.8fr] lg:items-end">
           <Reveal className="max-w-[48rem]">
             <p className="text-eyebrow font-semibold uppercase text-[#9EC2F0]">{hero.eyebrow}</p>
             <WordReveal
               copy={hero.heading}
-              className="mt-6 max-w-[12ch] text-white sm:max-w-[14ch] [text-wrap:balance]"
+              className="mt-6 max-w-[17ch] text-white sm:max-w-[18ch] [text-wrap:balance]"
             />
             <p className="mt-8 max-w-[54ch] text-base leading-7 text-white/78 sm:text-body">{hero.sub}</p>
             <div className="mt-10 flex flex-wrap gap-3">
@@ -62,6 +62,3 @@ export function Hero() {
     </section>
   );
 }
-
-
-

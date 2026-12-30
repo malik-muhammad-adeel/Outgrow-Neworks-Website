@@ -60,7 +60,7 @@ function BrowserMock({
         <span className="h-1.5 w-1.5 rounded-full bg-white/25" />
         <span className="h-1.5 w-1.5 rounded-full bg-white/25" />
         <span className="h-1.5 w-1.5 rounded-full bg-white/25" />
-        <span className="ml-2 h-2 min-w-0 max-w-28 flex-1 rounded-full bg-white/10" />
+        <span className="ml-2 min-w-0 flex-1 truncate text-[10px] text-white/80">{fast ? "Outgrow Networks" : "Fictional example site"}</span>
       </div>
 
       <div className="relative h-44 px-4 pb-8 pt-4 sm:h-48">

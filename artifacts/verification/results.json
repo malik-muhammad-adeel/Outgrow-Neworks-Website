@@ -1,0 +1,11 @@
+{
+  "results": [
+    "1440x900: Engine journey, feedback, simulator, reload, entry/exit, history, tools, overflow passed",
+    "768x1024: Engine journey, feedback, simulator, reload, entry/exit, history, tools, overflow passed",
+    "390x844: Engine journey, feedback, simulator, reload, entry/exit, history, tools, overflow passed",
+    "844x390: Engine journey, feedback, simulator, reload, entry/exit, history, tools, overflow passed",
+    "Forced fallback and reduced motion: passed",
+    "Disk-backed production artifacts: live HTTP and API verification blocked by local network access restrictions"
+  ],
+  "errors": []
+}

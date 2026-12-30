@@ -1,3 +1,5 @@
+import Link from 'next/link';
+import { EngineLaunch } from '@/components/engine/engine-launch';
 import { Suspense } from "react";
 import { FaqSection } from "@/components/sections/faq-section";
 import { PricingPreview } from "@/components/sections/pricing-preview";
@@ -21,6 +23,7 @@ export default function Home() {
   return (
     <main id="main-content" className="home-page min-h-dvh">
       <Hero />
+      <div className="bg-primary px-6 py-8 text-center text-white"><EngineLaunch className="home" /></div>
       <PlatformStrip />
       <Philosophy />
       <Suspense><ServicesOverview /></Suspense>
@@ -41,6 +44,7 @@ export default function Home() {
           {siteCopy.home.faq.linkLabel}
         </TextLink>
       </FaqSection>
+      <section className="bg-background px-6 py-16 text-primary"><div className="mx-auto max-w-6xl"><h2 className="font-serif text-h2">Make your next decision clearer.</h2><p className="mt-5 max-w-[60ch] text-body">Build a conversation agenda, explore service fit, and inspect existing project work.</p><Link href="/explore" className="mt-6 inline-flex min-h-11 items-center rounded-full bg-primary px-6 py-3 text-white">Explore five practical tools</Link></div></section>
       <FinalCta />
     </main>
   );

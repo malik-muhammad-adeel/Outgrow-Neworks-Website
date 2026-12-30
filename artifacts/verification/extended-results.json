@@ -1,0 +1,15 @@
+{
+  "results": [
+    "Home does not request the WebGL renderer chunk",
+    "Keyboard activation, Escape focus restoration, and 40 rapid system changes: passed",
+    "Browser simulator zero spend, blank input, 0% and 100%: passed",
+    "Hidden rendering pause, WebGL context-loss fallback, and renderer cleanup: passed",
+    "Speed form success and seven error states tested with intercepted fixtures; no live request sent",
+    "Built public routes, detail pages, 404 content, sitemap and Engine metadata inspected",
+    "360/390/768/1440 overflow and mobile navigation keyboard checks: passed"
+  ],
+  "errors": [],
+  "rendererFiles": [
+    "5032.b5eed90ef9aa3427.js"
+  ]
+}

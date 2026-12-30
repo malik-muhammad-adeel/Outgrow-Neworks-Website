@@ -8,7 +8,11 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "check:placeholders": "node scripts/check-placeholders.mjs"
+    "check:placeholders": "node scripts/check-placeholders.mjs",
+    "test:engine": "node --experimental-strip-types --test scripts/engine-simulator.test.mjs",
+    "test:browser:offline": "node scripts/verify-browser.mjs && node scripts/verify-extended.mjs && node scripts/verify-restoration.mjs",
+    "build:offline": "node scripts/run-offline.mjs",
+    "dev:offline": "node scripts/run-offline.mjs --dev"
   },
   "dependencies": {
     "motion": "14.14.0",

@@ -1,6 +1,7 @@
-﻿"use client";
+"use client";
 
 import Link from "next/link";
+import { EngineLaunch } from '@/components/engine/engine-launch';
 import { useState } from "react";
 import { Container } from "@/components/ui/container";
 import { Logo } from "@/components/ui/logo";
@@ -12,6 +13,7 @@ type Panel = "project" | "newsletter";
 export function Footer() {
   const [open, setOpen] = useState<Panel>("project");
   const footerLinks = [
+    { label: "Explore planning tools", href: "/explore" },
     ...siteCopy.header.nav.filter((item) => item.href !== "/white-label"),
     { label: siteCopy.footer.whiteLabelLabel, href: "/white-label" },
     { label: siteCopy.footer.privacyLabel, href: "/privacy" },
@@ -38,7 +40,7 @@ export function Footer() {
               onClick={() => setOpen((v) => (v === "project" ? "newsletter" : "project"))}
             >
               <span className="font-serif text-2xl text-white">Start a project</span>
-              <span className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-lg" aria-hidden="true">{open === "project" ? "−" : "+"}</span>
+              <span className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-lg" aria-hidden="true">{open === "project" ? "-" : "+"}</span>
             </button>
             <div id="vault-project" className={open === "project" ? "px-6 pb-6" : "hidden px-6 pb-6"}>
               <p className="max-w-[44ch] text-body text-white/72">{siteCopy.footer.vaultCtaBody}</p>
@@ -58,7 +60,7 @@ export function Footer() {
               onClick={() => setOpen((v) => (v === "newsletter" ? "project" : "newsletter"))}
             >
               <span className="font-serif text-2xl text-white">Newsletter</span>
-              <span className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-lg" aria-hidden="true">{open === "newsletter" ? "−" : "+"}</span>
+              <span className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-lg" aria-hidden="true">{open === "newsletter" ? "-" : "+"}</span>
             </button>
             <div id="vault-newsletter" className={open === "newsletter" ? "px-6 pb-6" : "hidden px-6 pb-6"}>
               <p className="max-w-[44ch] text-body text-white/72">{siteCopy.footer.vaultNewsletterBody}</p>
@@ -70,6 +72,7 @@ export function Footer() {
         <div className="mt-12 grid gap-10 border-t border-white/10 pt-10 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
             <Logo />
+            <div className="mt-6"><EngineLaunch /></div>
             <p className="mt-6 max-w-[52ch] text-body text-white/72">{siteCopy.global.footerLine}</p>
           </div>
           <nav aria-label={siteCopy.footer.navLabel}>
@@ -97,4 +100,3 @@ export function Footer() {
     </footer>
   );
 }
-

@@ -269,3 +269,7 @@ h1, h2, h3, h4, h5, h6 {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
 }
+
+.site-navigation > div { box-shadow: 0 8px 28px rgba(16,29,53,.06); }
+.site-navigation nav[aria-label] { gap: 3px; }
+.site-navigation a:focus-visible,.site-navigation button:focus-visible { outline: 2px solid #4D83C5; outline-offset: 3px; }

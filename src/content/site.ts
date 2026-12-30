@@ -1,4 +1,4 @@
-﻿import {
+import {
   demoBudgetRanges,
   demoEmail,
   demoOgImage,
@@ -361,7 +361,7 @@ export const siteCopy = {
     },
   },
   home: {
-    hero: { eyebrow: "BUILD. ADVERTISE. GROW.", heading: { before: "Advertising and digital products that turn attention into ", accent: "growth." }, sub: "Outgrow Networks helps businesses run paid media, build fast websites and apps, and grow with search and brand systems.", primaryCta: "Book a strategy call", secondaryCta: "Explore services", panel: { label: "How we work", items: [{ title: "Strategy first", body: "Decisions tied to your goals and margins." }, { title: "Build + media", body: "Creative, pages, and campaigns that work together." }, { title: "Clear reporting", body: "Plain-language updates on what is working." }] } },
+    hero: { eyebrow: "BUILD. ADVERTISE. GROW.", heading: { before: "Paid media. Digital products. Built for growth." }, sub: "Outgrow Networks helps businesses run paid media, build fast websites and apps, and grow with search and brand systems.", primaryCta: "Book a strategy call", secondaryCta: "Explore services", panel: { label: "How we work", items: [{ title: "Strategy first", body: "Decisions tied to your goals and margins." }, { title: "Build + media", body: "Creative, pages, and campaigns that work together." }, { title: "Clear reporting", body: "Plain-language updates on what is working." }] } },
     platforms: { label: "Platforms and channels", names: ["Meta", "Google", "YouTube", "TikTok", "LinkedIn", "SEO"] },
     philosophy: { eyebrow: "OUR PHILOSOPHY", heading: { before: "Every move should serve a clear ", accent: "business purpose." }, body: "We focus on work that contributes to qualified leads, sales, and sustainable growth.", linkLabel: "Our approach", linkHref: "/approach" },
     services: { eyebrow: "SERVICES", heading: { before: "Ads, builds, and growth systems under one roof." }, cards: [{ title: "Meta Ads", body: "Reach buyers on Facebook and Instagram.", href: "/services/meta-ads" }, { title: "Google Search & Display", body: "Capture demand and stay visible.", href: "/services/google-search-display" }, { title: "Custom Websites", body: "Fast sites built to convert.", href: "/services/custom-websites" }, { title: "Mobile Apps", body: "iOS and Android products built for real use.", href: "/services/mobile-apps" }, { title: "SEO & AI Search", body: "Visibility across search and AI answers.", href: "/services/seo-ai-search" }, { title: "Brand Identity", body: "A brand people recognize and trust.", href: "/services/brand-identity" }], cardLinkLabel: "View service", linkLabel: "All services", linkHref: "/services" },
@@ -370,11 +370,11 @@ export const siteCopy = {
       heading: { before: "Fast pages feel ", accent: "effortless." },
       body: "Nobody enjoys waiting for a page to load. See how a quick load compares with a slow one, then test a real URL with Google PageSpeed Insights.",
       illustration: {
-        label: "Illustration",
-        title: "Same page, two different waits.",
-        note: "A visual comparison only. Not measured data.",
-        fastLabel: "Fast page",
-        slowLabel: "Slow page",
+        label: "Compare the experience",
+        title: "Outgrow and an example slow site.",
+        note: "Illustrative timelines, not measured load times or a controlled benchmark. The slow site is fictional. Use the URL test for real measurements.",
+        fastLabel: "Outgrow website",
+        slowLabel: "Example slow site",
         loadingLabel: "Loading",
         loadedLabel: "Loaded",
         replayLabel: "Replay",

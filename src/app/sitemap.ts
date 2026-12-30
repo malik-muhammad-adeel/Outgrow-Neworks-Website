@@ -1,9 +1,11 @@
-﻿import type { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
 import { portfolioProjects } from "@/content/portfolio";
 import { services } from "@/content/services";
 import { absoluteUrl } from "@/lib/seo";
 
 const staticRoutes = [
+  { path: "/explore", priority: 0.7 },
+  { path: "/engine", priority: 0.7 },
   { path: "/", priority: 1 },
   { path: "/services", priority: 0.9 },
   { path: "/portfolio", priority: 0.9 },
